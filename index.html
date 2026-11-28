@@ -1112,6 +1112,7 @@
         white-space: nowrap;
       }
       .mode-tab small { display: none; }
+      .mode-tab .mode-icon { display: none; }
       .progress-track { margin-bottom: 12px; height: 6px; }
 
       /* 2. 扁平化手機卡片：移除外層 main-panel 雙重框線與留白 */
@@ -1258,19 +1259,19 @@
   <!-- 4 Mode Tabs -->
   <div class="mode-tabs" id="modeTabs">
     <button class="mode-tab active" data-mode="lyric_basic" onclick="setMode('lyric_basic')">
-      <span>🎤 含歌詞初階</span>
+      <span><span class="mode-icon">🎤 </span>含歌詞初階</span>
       <small>快速曲風與詞曲生成</small>
     </button>
     <button class="mode-tab" data-mode="inst_basic" onclick="setMode('inst_basic')">
-      <span>🎻 純音樂初階</span>
+      <span><span class="mode-icon">🎻 </span>純音樂初階</span>
       <small>四大體系純演奏配器</small>
     </button>
     <button class="mode-tab" data-mode="lyric_adv" onclick="setMode('lyric_adv')">
-      <span>🧠 含歌詞高階</span>
+      <span><span class="mode-icon">🧠 </span>含歌詞高階</span>
       <small>音檔解析 ＋ 28 項全參數</small>
     </button>
     <button class="mode-tab" data-mode="inst_adv" onclick="setMode('inst_adv')">
-      <span>🎼 純音樂高階</span>
+      <span><span class="mode-icon">🎼 </span>純音樂高階</span>
       <small>音檔解析 ＋ 交響聲場</small>
     </button>
   </div>
