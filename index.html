@@ -581,15 +581,25 @@
       border-color: var(--miro-yellow);
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
-    /* All dropdown menus: strict black text on white background */
+    /* All dropdown menus: strict black text on white background (Desktop + iOS Safari) */
     select, .select-input, .api-key-inline select,
     body.sand-miro select, body.sand-miro .select-input, body.sand-miro .api-key-inline select {
+      background: #FFFFFF !important;
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+      color-scheme: light;
+    }
+    select option, select optgroup {
       background-color: #FFFFFF !important;
       color: #000000 !important;
     }
-    select option, select optgroup {
-      background-color: #FFFFFF;
-      color: #000000;
+    /* Sub-genre dropdown label: white in 星夜米羅, Miro Red in 暖沙畫布 */
+    .subgenre-select-label {
+      color: #FFFFFF;
+    }
+    body.sand-miro .subgenre-select-label {
+      color: var(--miro-red);
     }
     .textarea-input {
       min-height: 120px;
@@ -3529,7 +3539,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               `).join("")}
             </div>
 
-            <div class="section-label" style="margin-top:12px; color:var(--miro-red);">
+            <div class="section-label subgenre-select-label" style="margin-top:12px;">
               ${!isAdvMode() ? `請選擇「${sys.name}」經典編曲子流派（共 ${sys.presets.length} 種常用選項）` : `請選擇「${sys.name}」經典編曲子流派（共 ${sys.presets.length} 種常用選項／或匯入 JSON）`}
             </div>
             <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
