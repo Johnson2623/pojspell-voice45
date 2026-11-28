@@ -581,6 +581,16 @@
       border-color: var(--miro-yellow);
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
+    /* All dropdown menus: strict black text on white background */
+    select, .select-input, .api-key-inline select,
+    body.sand-miro select, body.sand-miro .select-input, body.sand-miro .api-key-inline select {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    select option, select optgroup {
+      background-color: #FFFFFF;
+      color: #000000;
+    }
     .textarea-input {
       min-height: 120px;
       resize: vertical;
@@ -703,7 +713,8 @@
       font-size: 12.5px;
       font-family: var(--font-mono);
       width: auto;
-      background: var(--bg-input);
+      background: #FFFFFF;
+      color: #000000;
     }
     .byok-notice {
       margin-top: 12px;
@@ -3519,7 +3530,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             </div>
 
             <div class="section-label" style="margin-top:12px; color:var(--miro-red);">
-              ${!isAdvMode() ? `選擇「${sys.name}」經典編曲子流派（共 ${sys.presets.length} 種常用選項）` : `選擇「${sys.name}」經典編曲子流派（共 ${sys.presets.length} 種常用選項／或匯入 JSON）`}
+              ${!isAdvMode() ? `請選擇「${sys.name}」經典編曲子流派（共 ${sys.presets.length} 種常用選項）` : `請選擇「${sys.name}」經典編曲子流派（共 ${sys.presets.length} 種常用選項／或匯入 JSON）`}
             </div>
             <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
               <select class="select-input" style="flex:1; min-width:240px; margin-bottom:0;"
