@@ -581,18 +581,164 @@
       border-color: var(--miro-yellow);
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
-    /* All dropdown menus: strict black text on white background (Desktop + iOS Safari) */
+    /* All dropdown menus: strict black text on white background (Desktop + Mobile iOS/Android) */
     select, .select-input, .api-key-inline select,
     body.sand-miro select, body.sand-miro .select-input, body.sand-miro .api-key-inline select {
-      background: #FFFFFF !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
       background-color: #FFFFFF !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 12px center !important;
+      background-size: 14px 14px !important;
+      padding-right: 36px !important;
       color: #000000 !important;
       -webkit-text-fill-color: #000000 !important;
+      border: 1.5px solid #333333 !important;
+      opacity: 1 !important;
       color-scheme: light;
     }
     select option, select optgroup {
       background-color: #FFFFFF !important;
       color: #000000 !important;
+    }
+
+    /* Mobile Custom Dropdown Trigger & Pure White/Black Option Sheet (Overrides OS Dark Mode Pickers) */
+    .mobile-select-trigger {
+      display: none;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 38px 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #333333 !important;
+      background-color: #FFFFFF !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 12px center !important;
+      background-size: 14px 14px !important;
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+      font-size: 16px !important;
+      font-family: inherit;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 2px 2px 0 #000000;
+      color-scheme: light;
+    }
+    .api-key-inline .mobile-select-trigger {
+      flex: 1;
+      min-width: 200px;
+      font-family: var(--font-mono);
+      font-size: 15px !important;
+    }
+    @media (max-width: 1024px) {
+      select.has-mobile-sheet {
+        display: none !important;
+      }
+      .mobile-select-trigger {
+        display: block !important;
+      }
+    }
+
+    .mobile-select-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      color-scheme: light;
+    }
+    .mobile-select-backdrop.open {
+      display: flex;
+    }
+    .mobile-select-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 76vh;
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+      border-top: 3px solid #000000;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.35);
+    }
+    .mobile-select-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+      border-bottom: 1.5px solid #CCCCCC;
+      gap: 10px;
+    }
+    .mobile-select-sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+    }
+    .mobile-select-sheet-close {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+      border: 1.5px solid #333333 !important;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mobile-select-sheet-list {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: #FFFFFF !important;
+      padding: 4px 0 18px;
+    }
+    .mobile-select-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+      border: none;
+      border-bottom: 1px solid #CCCCCC;
+      font-size: 16px !important;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+    }
+    .mobile-select-option:active {
+      background-color: #CCCCCC !important;
+    }
+    .mobile-select-option.selected {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+      font-weight: 800;
+      border-left: 5px solid #000000;
+      padding-left: 11px;
+    }
+    .mobile-select-check {
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
     }
     /* Sub-genre dropdown label: white in 星夜米羅, Miro Red in 暖沙畫布 */
     .subgenre-select-label {
@@ -1405,6 +1551,17 @@
     </div>
 
     <div id="guideBody"></div>
+  </div>
+</div>
+
+<!-- Mobile Pure Black-on-White Dropdown Sheet -->
+<div class="mobile-select-backdrop" id="mobileSelectBackdrop" onclick="if(event.target===this) closeMobileSelectSheet()">
+  <div class="mobile-select-sheet" role="dialog" aria-modal="true" aria-labelledby="mobileSelectSheetTitle">
+    <div class="mobile-select-sheet-header">
+      <span class="mobile-select-sheet-title" id="mobileSelectSheetTitle">請選擇項目</span>
+      <button type="button" class="mobile-select-sheet-close" onclick="closeMobileSelectSheet()">✕ 關閉</button>
+    </div>
+    <div class="mobile-select-sheet-list" id="mobileSelectSheetList"></div>
   </div>
 </div>
 
@@ -4588,6 +4745,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
+        if (typeof closeMobileSelectSheet === "function") closeMobileSelectSheet();
         if (typeof closeJsonModal === "function") closeJsonModal();
         if (typeof closeGuideModal === "function") closeGuideModal();
       } else if (e.altKey && e.key === "ArrowRight") {
@@ -4962,6 +5120,83 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
         });
         box.insertAdjacentElement("afterend", btn);
       });
+
+      // D. Bind pure Black-on-White Mobile Dropdown Sheet to every <select> in the app
+      document.querySelectorAll("select").forEach(sel => {
+        let trigger = sel.nextElementSibling;
+        if (!trigger || !trigger.classList.contains("mobile-select-trigger")) {
+          trigger = document.createElement("button");
+          trigger.type = "button";
+          trigger.className = "mobile-select-trigger";
+          if (sel.style.flex) trigger.style.flex = sel.style.flex;
+          if (sel.style.minWidth) trigger.style.minWidth = sel.style.minWidth;
+          sel.classList.add("has-mobile-sheet");
+          sel.insertAdjacentElement("afterend", trigger);
+          trigger.addEventListener("click", function() {
+            openMobileSelectSheet(sel, trigger);
+          });
+          sel.addEventListener("change", function() {
+            syncMobileSelectTriggerLabel(sel, trigger);
+          });
+        }
+        syncMobileSelectTriggerLabel(sel, trigger);
+      });
+    }
+
+    function syncMobileSelectTriggerLabel(sel, trigger) {
+      if (!sel || !trigger) return;
+      const selectedOpt = sel.options[sel.selectedIndex];
+      trigger.textContent = selectedOpt ? selectedOpt.textContent.trim() : "請選擇";
+    }
+
+    window.closeMobileSelectSheet = function() {
+      const bd = document.getElementById("mobileSelectBackdrop");
+      if (bd) bd.classList.remove("open");
+    };
+
+    function openMobileSelectSheet(sel, trigger) {
+      const bd = document.getElementById("mobileSelectBackdrop");
+      const titleEl = document.getElementById("mobileSelectSheetTitle");
+      const listEl = document.getElementById("mobileSelectSheetList");
+      if (!bd || !listEl) return;
+
+      const sheetTitle = sel.getAttribute("aria-label") || sel.getAttribute("title") || "請選擇項目";
+      if (titleEl) titleEl.textContent = sheetTitle;
+
+      listEl.innerHTML = "";
+      Array.from(sel.options).forEach((opt, idx) => {
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        const isSel = (idx === sel.selectedIndex);
+        itemBtn.className = "mobile-select-option" + (isSel ? " selected" : "");
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = opt.textContent.trim();
+        itemBtn.appendChild(labelSpan);
+
+        if (isSel) {
+          const checkSpan = document.createElement("span");
+          checkSpan.className = "mobile-select-check";
+          checkSpan.textContent = "✓";
+          itemBtn.appendChild(checkSpan);
+        }
+
+        itemBtn.addEventListener("click", function() {
+          sel.selectedIndex = idx;
+          sel.value = opt.value;
+          syncMobileSelectTriggerLabel(sel, trigger);
+          closeMobileSelectSheet();
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        listEl.appendChild(itemBtn);
+      });
+
+      bd.classList.add("open");
+      // Scroll selected option into view
+      const activeItem = listEl.querySelector(".mobile-select-option.selected");
+      if (activeItem) {
+        requestAnimationFrame(() => activeItem.scrollIntoView({ block: "center" }));
+      }
     }
 
     // Hook enhanceMobilePanelUX into relocateDnaSummaryBox so it runs on every render & resize
