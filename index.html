@@ -1060,12 +1060,167 @@
       .two-col { grid-template-columns: 1fr; }
     }
 
+    .mobile-menu-toggle { display: none; }
+    .mobile-code-expand-btn { display: none; }
+    .mobile-acc-indicator { display: none; }
+
     @media (max-width: 640px) {
-      body { padding: 10px 10px 84px; }
-      .utility-bar { position: static; padding: 12px; }
-      .main-panel { padding: 18px 14px; border-radius: var(--radius-lg); }
-      .panel-title { font-size: 19px; }
-      .genre-cards-grid { grid-template-columns: 1fr; }
+      body { padding: 8px 8px 86px; }
+
+      /* 1. 精簡頂部首屏：工具列收納為 ☰ 選單、隱藏重複 5 步驟條、四模式改精簡單行 */
+      .utility-bar {
+        position: static;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        gap: 8px;
+      }
+      .miro-logo-mark { width: 32px; height: 32px; }
+      .brand-title-line { font-size: 15px; }
+      .mobile-menu-toggle {
+        display: inline-flex;
+        padding: 7px 12px;
+        font-size: 13.5px;
+      }
+      .utility-actions {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border-subtle);
+      }
+      .utility-actions.open { display: flex; }
+      .utility-actions button { justify-content: center; width: 100%; min-height: 42px; }
+
+      /* 隱藏頂部重複的 5 步驟橫向列（統一由底部固定列切換） */
+      .sidebar-nav-card { display: none !important; }
+
+      /* 四大模式改為精簡橫向單行切換條，隱藏副標 */
+      .mode-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        margin-bottom: 10px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .mode-tab {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        font-size: 13.5px;
+        white-space: nowrap;
+      }
+      .mode-tab small { display: none; }
+      .progress-track { margin-bottom: 12px; height: 6px; }
+
+      /* 2. 扁平化手機卡片：移除外層 main-panel 雙重框線與留白 */
+      .main-panel {
+        padding: 12px 4px;
+        background: transparent;
+        border: none;
+        border-top: 5px solid var(--step-color);
+        border-radius: 0;
+        box-shadow: none;
+        min-height: auto;
+      }
+      .panel-header {
+        background: var(--bg-panel);
+        border: 1.5px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+      .panel-title { font-size: 18px; }
+      .panel-subtitle { font-size: 13px; }
+      .info-card { padding: 14px 12px; border-radius: var(--radius-md); }
+      .genre-cards-grid { grid-template-columns: 1fr; gap: 8px; }
+      .genre-card { padding: 11px 12px; }
+
+      /* 3. 放大輸入框至 16px（徹底防止 iOS Safari 點擊自動放大）與觸控按鈕 */
+      .text-input, .textarea-input, .select-input,
+      input[type="text"], input[type="password"], textarea, select {
+        font-size: 16px !important;
+      }
+      .btn-primary, .btn-secondary, .btn-accent-outline, .btn-miro-blue, .btn-miro-green {
+        min-height: 40px;
+      }
+      .pill-btn {
+        padding: 8px 12px;
+        font-size: 13.5px;
+      }
+
+      /* 步驟 4 曲式時間軸：手機版改為單行列表卡片，放大 ◀ ▶ ✕ 觸控目標 */
+      .pill-btn.active[style*="display:inline-flex"] {
+        width: 100%;
+        justify-content: space-between;
+        border-radius: var(--radius-md);
+        padding: 9px 10px !important;
+      }
+      .pill-btn.active[style*="display:inline-flex"] button {
+        min-width: 34px;
+        min-height: 34px;
+        font-size: 14px !important;
+        padding: 4px 8px !important;
+      }
+
+      /* 4. 手機版折疊區塊（Accordion） */
+      .mobile-acc-header {
+        cursor: pointer;
+        user-select: none;
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .mobile-acc-indicator {
+        display: inline-block;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--bg-pill);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        margin-left: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-acc-collapsed > :not(.mobile-acc-header):not(.dna-summary-title) {
+        display: none !important;
+      }
+
+      /* 5. 表格轉垂直卡片（免左右滑動）＆ 輸出框展開全文 */
+      .guide-table, .guide-table tbody, .guide-table tr, .guide-table td {
+        display: block;
+        width: 100%;
+      }
+      .guide-table thead { display: none; }
+      .guide-table tr {
+        margin-bottom: 10px;
+        border: 1.5px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 8px 10px;
+        background: var(--bg-panel);
+      }
+      .guide-table td {
+        border: none;
+        padding: 4px 0;
+        font-size: 13px;
+      }
+      .code-box {
+        max-height: 220px;
+        font-size: 13px;
+      }
+      .code-box.expanded-full {
+        max-height: none !important;
+      }
+      .mobile-code-expand-btn {
+        display: inline-flex;
+        margin-top: 8px;
+        width: 100%;
+        justify-content: center;
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+
       .mobile-bottom-bar { display: flex; }
       .toast { bottom: 74px; right: 12px; left: 12px; text-align: center; }
     }
@@ -1092,7 +1247,8 @@
         </div>
       </div>
     </div>
-    <div class="utility-actions">
+    <button class="btn-secondary mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileUtilityMenu()" aria-expanded="false">☰ 選單</button>
+    <div class="utility-actions" id="utilityActions">
       <button class="btn-secondary" id="themeToggleBtn" onclick="toggleMiroTheme()" title="切換暖沙畫布 / 深藍星夜網路安全色">星夜米羅</button>
       <button class="btn-accent-outline" onclick="openGuideModal('prompt')">使用指南 / 指令庫</button>
       <button class="btn-secondary" onclick="openJsonModal()">JSON 匯入匯出</button>
@@ -4599,6 +4755,100 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     } else {
       relocateDnaSummaryBox();
     }
+
+    
+    // =========================================================================
+    // Mobile-Only UX Optimizations (<= 640px; Desktop > 640px Untouched)
+    // =========================================================================
+    window.toggleMobileUtilityMenu = function() {
+      const actions = document.getElementById("utilityActions");
+      const btn = document.getElementById("mobileMenuToggle");
+      if (!actions || !btn) return;
+      const isOpen = actions.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.textContent = isOpen ? "✕ 收合" : "☰ 選單";
+    };
+
+    function enhanceMobilePanelUX() {
+      const isPhone = window.innerWidth <= 640;
+
+      // A. Make #dnaSummaryBox collapsible on mobile (default collapsed to save vertical space)
+      const dnaBox = _dnaBoxRef || document.getElementById("dnaSummaryBox");
+      if (dnaBox) {
+        const titleEl = dnaBox.querySelector(".dna-summary-title");
+        if (titleEl && !titleEl.dataset.accBound) {
+          titleEl.dataset.accBound = "1";
+          titleEl.classList.add("mobile-acc-header");
+          const ind = document.createElement("span");
+          ind.className = "mobile-acc-indicator";
+          ind.textContent = "展開 ▾";
+          titleEl.appendChild(ind);
+          titleEl.addEventListener("click", function() {
+            if (window.innerWidth > 640) return;
+            const collapsed = dnaBox.classList.toggle("mobile-acc-collapsed");
+            ind.textContent = collapsed ? "展開 ▾" : "收合 ▴";
+          });
+          if (isPhone) {
+            dnaBox.classList.add("mobile-acc-collapsed");
+          }
+        }
+        if (!isPhone) {
+          dnaBox.classList.remove("mobile-acc-collapsed");
+        }
+      }
+
+      // B. Make heavy secondary info-cards collapsible on mobile (e.g., Article-to-Lyrics studio)
+      const panel = document.getElementById("panelContent");
+      if (!panel) return;
+      panel.querySelectorAll(".info-card").forEach(card => {
+        const h4 = card.querySelector("h4");
+        if (!h4) return;
+        const headerWrap = h4.parentElement && h4.parentElement !== card ? h4.parentElement : h4;
+        if (!headerWrap.dataset.accBound && (
+          h4.textContent.includes("轉歌詞工作室") ||
+          h4.textContent.includes("高階混音") ||
+          h4.textContent.includes("原曲風格定位")
+        )) {
+          headerWrap.dataset.accBound = "1";
+          headerWrap.classList.add("mobile-acc-header");
+          const ind = document.createElement("span");
+          ind.className = "mobile-acc-indicator";
+          ind.textContent = "展開 ▾";
+          headerWrap.appendChild(ind);
+          headerWrap.addEventListener("click", function(e) {
+            if (window.innerWidth > 640) return;
+            if (e.target.tagName === "BUTTON") return;
+            const collapsed = card.classList.toggle("mobile-acc-collapsed");
+            ind.textContent = collapsed ? "展開 ▾" : "收合 ▴";
+          });
+          if (isPhone) {
+            card.classList.add("mobile-acc-collapsed");
+          }
+        }
+      });
+
+      // C. Add "展開全文 / 收合預覽" button below each .code-box on mobile
+      panel.querySelectorAll(".code-box").forEach(box => {
+        if (box.nextElementSibling && box.nextElementSibling.classList.contains("mobile-code-expand-btn")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-secondary mobile-code-expand-btn";
+        btn.textContent = "⤢ 展開全文檢視";
+        btn.addEventListener("click", function() {
+          const expanded = box.classList.toggle("expanded-full");
+          btn.textContent = expanded ? "⤡ 收合預覽高度" : "⤢ 展開全文檢視";
+        });
+        box.insertAdjacentElement("afterend", btn);
+      });
+    }
+
+    // Hook enhanceMobilePanelUX into relocateDnaSummaryBox so it runs on every render & resize
+    const _prevRelocate = relocateDnaSummaryBox;
+    relocateDnaSummaryBox = function() {
+      _prevRelocate();
+      enhanceMobilePanelUX();
+    };
+    enhanceMobilePanelUX();
 
         applyStepColorAccent(1);
   })();
