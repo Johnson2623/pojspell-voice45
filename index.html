@@ -2774,6 +2774,12 @@
         GENRE_SYSTEMS[sysId].timeSignatureOptions = GENRE_TIME_SIGS[sysId];
       }
     });
+    const GENRE_MOODS = {"mandopop": ["深沉哀婉", "懷舊電影感", "克制深情", "都會浪漫", "古今交錯", "戲劇衝突", "青春悸動", "清新微甜", "深夜告白", "微醺放鬆", "真摯靈魂", "史詩悲壯", "輕盈通透", "高能量爆發", "宿命感", "慵懶性感", "細膩含蓄", "霸氣自信", "微醺狂歡", "午夜馳騁", "Y2K 復古夢幻"], "kpop": ["霸氣自信", "未來賽博感", "Y2K 復古夢幻", "午夜馳騁", "青春悸動", "高能量爆發", "復古摩登", "慵懶性感", "夢幻暗黑", "戲劇反轉", "微醺狂歡", "詩意唯美", "清新微甜", "細膩含蓄", "深沉哀婉", "克制深情", "懷舊電影感", "輕盈通透", "都會浪漫", "戲劇衝突", "史詩悲壯", "微醺放鬆"], "uspop": ["午夜馳騁", "復古摩登", "慵懶性感", "深夜告白", "高能量爆發", "懷舊電影感", "真摯靈魂", "微醺狂歡", "都會浪漫", "青春悸動", "史詩悲壯", "微醺放鬆", "細膩含蓄", "清新微甜", "霸氣自信", "深沉哀婉", "未來賽博感", "Y2K 復古夢幻", "輕盈通透", "戲劇衝突", "崇高輝煌"], "classical": ["史詩悲壯", "莊嚴理性", "崇高輝煌", "詩意唯美", "建築般精密", "莊重輝煌", "深邃詩意", "輕盈通透", "靈動跳躍", "深沉哀婉", "戲劇衝突", "克制深情", "清新微甜", "細膩含蓄", "懷舊電影感", "微醺狂歡", "高能量爆發"]};
+    Object.keys(GENRE_MOODS).forEach(sysId => {
+      if (GENRE_SYSTEMS[sysId]) {
+        GENRE_SYSTEMS[sysId].moodOptions = GENRE_MOODS[sysId];
+      }
+    });
   })();
 
   // =========================================================================
@@ -2826,6 +2832,7 @@
     timeSignature: "4/4 拍（Rubato 彈性律動）",
     groovePocket: "延遲後拍（Laid-back）＋副歌前微漸慢（Ritardando）",
     moods: ["深沉哀婉", "懷舊電影感"],
+    moodDropdownVal: "深沉哀婉",
     emotionalArc: "低吟壓抑 → 副歌八度爆發 → 尾奏留白餘韻",
     keyHarmony: "B 大調轉關係小調（Modal Mixture）",
     chordProgression: "I - V/7 - vi - IV - ii7 - V7sus4 - V7",
@@ -4583,12 +4590,36 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             <div class="info-card">
               <h4>🎭 ${renderAppliedFieldLabel('核心情緒氛圍（可複選）', 9)}</h4>
               ${renderOptionAiBadge([9, 10])}
-              <div class="pill-group" style="margin-bottom:12px;">
-                ${allMoods.map(m => {
-                  const active = state.moods.includes(m);
-                  return `<button class="pill-btn ${active ? 'active' : ''}" onclick="toggleArrayItem('moods', '${m}')">${m}</button>`;
-                }).join("")}
-              </div>
+              ${(() => {
+                const moodOpts = (sys.moodOptions && sys.moodOptions.length) ? sys.moodOptions : allMoods;
+                const currMood = (state.moodDropdownVal && moodOpts.includes(state.moodDropdownVal))
+                  ? state.moodDropdownVal
+                  : (moodOpts.find(m => !state.moods.includes(m)) || moodOpts[0]);
+                return `
+                  <div class="section-label subgenre-select-label" style="font-size:13px; margin-top:4px;">
+                    請選擇「${escapeHtml(sys.name)}」常用情緒氛圍（共 ${moodOpts.length} 種選項，選取即加入複選）
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+                    <select id="moodSelectDropdown" class="select-input" style="flex:1; min-width:210px; margin-bottom:0;"
+                            aria-label="請選擇「${escapeAttr(sys.name)}」常用情緒氛圍"
+                            onchange="addMoodFromDropdown(this.value)">
+                      ${moodOpts.map((m, i) => {
+                        const active = state.moods.includes(m);
+                        return `<option value="${escapeAttr(m)}" ${currMood === m ? 'selected' : ''}>${String(i + 1).padStart(2, '0')}. ${active ? '✓ ' : ''}${escapeHtml(m)}</option>`;
+                      }).join("")}
+                    </select>
+                    <button type="button" class="btn-secondary" style="white-space:nowrap;" onclick="addCurrentDropdownMood()">
+                      ➕ 加入情緒
+                    </button>
+                  </div>
+                  <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                    <span style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">已選情緒氛圍（點擊可移除）：</span>
+                    ${state.moods.length
+                      ? state.moods.map(m => `<button type="button" class="pill-btn active" style="padding:5px 11px; font-size:12.5px;" onclick="toggleArrayItem('moods', '${escapeAttr(m)}')" title="點擊移除此情緒">✓ ${escapeHtml(m)} ✕</button>`).join("")
+                      : '<span style="font-size:12.5px; color:var(--text-muted);">（尚未選取，請從上方選單挑選情緒氛圍）</span>'}
+                  </div>
+                `;
+              })()}
               ${isAdvMode() ? `
                 <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('全曲情緒張力推進曲線（Emotional Arc）', 10)}</div>
                 <input type="text" class="text-input" value="${escapeHtml(state.emotionalArc)}" oninput="state.emotionalArc=this.value;" />
@@ -5037,6 +5068,26 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     state.timeSignature = tsVal;
     updateSummaryBox();
     showToast(`已更新拍號與基礎律動：${tsVal}`);
+  }
+
+  function addMoodFromDropdown(moodVal) {
+    if (!moodVal) return;
+    state.moodDropdownVal = moodVal;
+    if (!state.moods.includes(moodVal)) {
+      state.moods.push(moodVal);
+      renderPanel();
+      updateSummaryBox();
+      showToast(`✅ 已加入情緒氛圍「${moodVal}」`);
+    } else {
+      renderPanel();
+      showToast(`✓ 「${moodVal}」已在已選情緒中（點擊下方標籤可移除）`);
+    }
+  }
+
+  function addCurrentDropdownMood() {
+    const sel = document.getElementById("moodSelectDropdown");
+    const moodVal = sel ? sel.value : state.moodDropdownVal;
+    if (moodVal) addMoodFromDropdown(moodVal);
   }
 
   function toggleArrayItem(key, item) {
