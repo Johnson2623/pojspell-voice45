@@ -1089,9 +1089,9 @@
       </div>
     </div>
     <div class="utility-actions">
-      <button class="btn-secondary" id="themeToggleBtn" onclick="toggleMiroTheme()" title="切換暖沙畫布 / 深藍星夜網路安全色">🌙 星夜米羅</button>
-      <button class="btn-accent-outline" onclick="openGuideModal('prompt')">📖 使用指南 / 指令庫</button>
-      <button class="btn-secondary" onclick="openJsonModal()">🧬 JSON 匯入匯出</button>
+      <button class="btn-secondary" id="themeToggleBtn" onclick="toggleMiroTheme()" title="切換暖沙畫布 / 深藍星夜網路安全色">星夜米羅</button>
+      <button class="btn-accent-outline" onclick="openGuideModal('prompt')">使用指南 / 指令庫</button>
+      <button class="btn-secondary" onclick="openJsonModal()">JSON 匯入匯出</button>
     </div>
   </div>
 
@@ -4241,7 +4241,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       const isSand = document.body.classList.toggle("sand-miro");
       localStorage.setItem("music_ws_v33_miro_websafe_theme_v8", isSand ? "sand" : "night");
       const btn = document.getElementById("themeToggleBtn");
-      if (btn) btn.textContent = isSand ? "🌙 星夜米羅" : "🏜️ 暖沙畫布";
+      if (btn) btn.textContent = isSand ? "星夜米羅" : "🏜️ 暖沙畫布";
       if (typeof showToast === "function") {
         showToast(isSand ? "🏜️ 已切換為網路安全色「暖沙畫布」(#CCCC99)" : "🌙 已切換為網路安全色「星夜米羅」(#000033)");
       }
@@ -4255,7 +4255,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     } else {
       document.body.classList.add("sand-miro");
       const btn = document.getElementById("themeToggleBtn");
-      if (btn) btn.textContent = "🌙 星夜米羅";
+      if (btn) btn.textContent = "星夜米羅";
     }
 
     window.quickCopyStylePrompt = function() {
