@@ -2765,9 +2765,13 @@
   }
 };
 
+    const GENRE_TIME_SIGS = {"mandopop": ["4/4 拍（Rubato 彈性律動）", "4/4 拍（抒情敘事穩健拍）", "4/4 拍（都會 R&B 延遲後拍）", "4/4 拍（City Pop 復古放克律動）", "3/4 拍（華爾滋電影感律動）", "6/8 拍（搖籃曲／慢板律動）"], "kpop": ["4/4 拍（UK Garage 2-Step 碎拍）", "4/4 拍（高能量刀群舞重拍）", "4/4 拍（Disco-Pop 復古律動）", "4/4 拍（Jersey Club 跳躍律動）", "4/4 拍（Afrobeats 切分律動）", "3/4 拍（暗黑優雅圓舞曲）"], "uspop": ["4/4 拍（Billboard 流行大氣律動）", "4/4 拍（慵懶 Swing 搖擺感）", "4/4 拍（80s Synth 脈衝節拍）", "4/4 拍（Trap 808 切分律動）", "4/4 拍（民謠原聲溫暖律動）", "6/8 拍（靈魂抒情搖擺律動）"], "classical": ["3/4 拍（浪漫派圓舞曲感）", "4/4 拍（交響莊嚴進行律動）", "6/8 拍（船歌／田園搖曳律動）", "2/2 拍（巴洛克賦格／對位律動）", "4/4 拍（印象派光影流動律動）", "5/4 拍（現代極簡不對稱律動）"]};
     Object.keys(TAILORED_THEMES).forEach(sysId => {
       if (GENRE_SYSTEMS[sysId]) {
         GENRE_SYSTEMS[sysId].themeCategories = TAILORED_THEMES[sysId];
+      }
+      if (GENRE_SYSTEMS[sysId] && GENRE_TIME_SIGS[sysId]) {
+        GENRE_SYSTEMS[sysId].timeSignatureOptions = GENRE_TIME_SIGS[sysId];
       }
     });
   })();
@@ -3601,7 +3605,8 @@
     state.sourceLabel = preset.label.split("（")[0];
     if (preset.eraAesthetics) state.eraAesthetics = preset.eraAesthetics;
     state.bpm = preset.bpm;
-    state.timeSignature = preset.timeSignature;
+    const _tsList = (sys.timeSignatureOptions && sys.timeSignatureOptions.length) ? sys.timeSignatureOptions : null;
+    state.timeSignature = (_tsList && _tsList.includes(preset.timeSignature)) ? preset.timeSignature : (_tsList ? _tsList[0] : preset.timeSignature);
     if (preset.groovePocket) state.groovePocket = preset.groovePocket;
     state.keyHarmony = preset.keyHarmony;
     if (preset.chordProgression) state.chordProgression = preset.chordProgression;
@@ -4551,15 +4556,24 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
                 <input type="range" min="50" max="165" value="${state.bpm}"
                        oninput="state.bpm=Number(this.value); this.previousElementSibling.lastElementChild.textContent=this.value+' BPM'; updateSummaryBox();" />
               </div>
-              <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('拍號與基礎律動', 7)}</div>
-              <div class="pill-group" style="margin-bottom:12px;">
-                ${["4/4 拍（Rubato 彈性律動）", "4/4 拍（UK Garage 2-Step 碎拍）", "4/4 拍（Disco-Pop 律動）", "4/4 拍（慵懶 Swing 搖擺感）", "3/4 拍（浪漫派圓舞曲感）"].map(ts => `
-                  <button class="pill-btn ${state.timeSignature === ts ? 'active' : ''}"
-                          onclick="state.timeSignature='${ts}'; renderPanel();">
-                    ${ts}
-                  </button>
-                `).join("")}
-              </div>
+              ${(() => {
+                const tsOpts = (sys.timeSignatureOptions && sys.timeSignatureOptions.length)
+                  ? sys.timeSignatureOptions
+                  : ["4/4 拍（Rubato 彈性律動）", "4/4 拍（UK Garage 2-Step 碎拍）", "4/4 拍（Disco-Pop 律動）", "4/4 拍（慵懶 Swing 搖擺感）", "3/4 拍（浪漫派圓舞曲感）"];
+                const activeTs = tsOpts.includes(state.timeSignature) ? state.timeSignature : tsOpts[0];
+                return `
+                  <div class="section-label subgenre-select-label" style="font-size:13px; margin-top:4px;">
+                    ${renderAppliedFieldLabel(`請選擇「${escapeHtml(sys.name)}」拍號與基礎律動（共 ${tsOpts.length} 種選項）`, 7)}
+                  </div>
+                  <select id="timeSignatureSelect" class="select-input" style="margin-bottom:12px;"
+                          aria-label="請選擇「${escapeAttr(sys.name)}」拍號與基礎律動"
+                          onchange="setTimeSignatureFromDropdown(this.value)">
+                    ${tsOpts.map((ts, i) => `
+                      <option value="${escapeAttr(ts)}" ${activeTs === ts ? 'selected' : ''}>${String(i + 1).padStart(2, '0')}. ${escapeHtml(ts)}</option>
+                    `).join("")}
+                  </select>
+                `;
+              })()}
               ${isAdvMode() ? `
                 <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('微時間律動感（Groove Pocket）', 8)}</div>
                 <input type="text" class="text-input" value="${escapeHtml(state.groovePocket)}" oninput="state.groovePocket=this.value;" />
@@ -5016,6 +5030,13 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     const sel = document.getElementById("themeKeywordSelect");
     const word = sel ? sel.value : state.themeDropdownWord;
     if (word) addThemeKeywordFromDropdown(word);
+  }
+
+  function setTimeSignatureFromDropdown(tsVal) {
+    if (!tsVal) return;
+    state.timeSignature = tsVal;
+    updateSummaryBox();
+    showToast(`已更新拍號與基礎律動：${tsVal}`);
   }
 
   function toggleArrayItem(key, item) {
