@@ -1767,6 +1767,106 @@
     }
   };
 
+
+  // =========================================================================
+  // 1B. EXPAND EACH OF THE 4 GENRE SYSTEMS TO 20 CURATED SUB-GENRE PRESETS
+  // =========================================================================
+  (function populate20PresetsPerGenre() {
+    const EXTRA_PRESETS = {
+      mandopop: [
+        { id: "mando_citypop", label: "都會 City Pop（80s 復古放克＋霓虹夜色）", bpm: 108, keyHarmony: "F 大調（Maj7 / 9 都會爵士和弦）", moods: ["都會浪漫", "懷舊電影感", "輕盈通透"], leadInstrument: "Rhodes 電鋼琴 ＆ 放克切分電吉他", instruments: ["Rhodes 電鋼琴", "放克電貝斯", "切分電吉他", "復古合成器銅管", "80s 爵士鼓組"] },
+        { id: "mando_campus_folk", label: "校園民歌（木吉他指彈＋清新敘事）", bpm: 96, keyHarmony: "G 大調（溫暖原聲三和弦進行）", moods: ["青春悸動", "清新微甜", "懷舊電影感"], leadInstrument: "原聲木吉他指彈 ＆ 口琴獨奏", instruments: ["原聲木吉他", "口琴", "溫暖電貝斯", "沙鈴與輕打擊", "原聲鋼琴"] },
+        { id: "mando_rock_ballad", label: "華語搖滾情歌（電吉他破音＋撕裂高音）", bpm: 78, keyHarmony: "E 小調（搖滾力量和弦與戲劇轉調）", moods: ["史詩悲壯", "克制深情", "高能量爆發"], leadInstrument: "破音電吉他獨奏 ＆ 原聲鋼琴", instruments: ["破音電吉他", "原聲平台鋼琴", "搖滾爵士鼓", "厚實電貝斯", "大型弦樂群"] },
+        { id: "mando_indie_band", label: "台灣獨立樂團（草東／告五人式迷幻民謠搖滾）", bpm: 112, keyHarmony: "A 小調（開放和弦＋微失真空間感）", moods: ["深沉哀婉", "戲劇衝突", "都會浪漫"], leadInstrument: "空間系殘響電吉他 ＆ 復古合成器", instruments: ["殘響電吉他", "獨立搖滾鼓組", "溫暖電貝斯", "類比合成器", "原聲木吉他"] },
+        { id: "mando_hk_cantopop", label: "港樂黃金年代（90s 粵語電影感抒情）", bpm: 86, keyHarmony: "Bb 大調（經典港式弦樂編制與屬七轉折）", moods: ["懷舊電影感", "深沉哀婉", "宿命感"], leadInstrument: "原聲平台鋼琴 ＆ 薩克斯風獨奏", instruments: ["原聲平台鋼琴", "中音薩克斯風", "大型弦樂群", "溫暖電貝斯", "爵士鼓"] },
+        { id: "mando_taiwanese_enka", label: "台語經典演歌抒情（五聲音階＋顫音轉折）", bpm: 74, keyHarmony: "D 小調（日本演歌與台語七字仔轉調）", moods: ["深沉哀婉", "宿命感", "克制深情"], leadInstrument: "中音薩克斯風 ＆ 尼龍弦木吉他", instruments: ["尼龍弦吉他", "中音薩克斯風", "手風琴", "大型弦樂群", "慢板爵士鼓"] },
+        { id: "mando_taiwanese_modern", label: "新台語搖滾／民謠（茄子蛋式熱血浪子情）", bpm: 102, keyHarmony: "C 大調（藍調五聲＋搖滾大合唱）", moods: ["真摯靈魂", "懷舊電影感", "高能量爆發"], leadInstrument: "藍調過載電吉他 ＆ 哈蒙德電風琴", instruments: ["過載電吉他", "電風琴 Organ", "搖滾鼓組", "電貝斯", "木吉他"] },
+        { id: "mando_urban_rnb", label: "都會療癒 R&B（陶喆／方大同式靈魂律動）", bpm: 88, keyHarmony: "Eb 大調（Maj9 / Min11 爵士靈魂和弦）", moods: ["慵懶性感", "都會浪漫", "真摯靈魂"], leadInstrument: "Fender Rhodes 電鋼琴 ＆ 爵士電吉他", instruments: ["Fender Rhodes 電鋼琴", "爵士電吉他", "現代 R&B 鼓組", "溫暖電貝斯", "弦樂四重奏"] },
+        { id: "mando_piano_solo_pop", label: "極簡鋼琴敘事（純鋼琴與貼耳人聲獨白）", bpm: 72, keyHarmony: "F 大調（留白空間與延音踏板共鳴）", moods: ["克制深情", "深夜告白", "細膩含蓄"], leadInstrument: "史坦威平台鋼琴", instruments: ["史坦威平台鋼琴", "獨奏大提琴（尾奏點綴）"] },
+        { id: "mando_lofi_chill", label: "華語 Lo-Fi 弛放（黑膠沙沙聲＋深夜電台）", bpm: 78, keyHarmony: "D 大調（爵士七和弦循環）", moods: ["微醺放鬆", "深夜告白", "懷舊電影感"], leadInstrument: "Lo-Fi 電鋼琴 ＆ 悶音電吉他", instruments: ["Lo-Fi 電鋼琴", "卡帶沙沙聲鼓組", "溫暖次低音", "悶音電吉他"] },
+        { id: "mando_bossa", label: "華語輕爵士 Bossa Nova（午後咖啡館慵懶風）", bpm: 104, keyHarmony: "C 大調（Maj7 / Dim7 巴西爵士和聲）", moods: ["清新微甜", "微醺放鬆", "輕盈通透"], leadInstrument: "尼龍弦古典吉他 ＆ 長笛", instruments: ["尼龍弦木吉他", "長笛", "爵士刷鼓", "低音大提琴", "電鋼琴"] },
+        { id: "mando_drama_ost", label: "戲劇主題曲大歌（弦樂鋪陳＋副歌催淚爆發）", bpm: 80, keyHarmony: "Ab 大調（副歌升半音轉調催淚設計）", moods: ["史詩悲壯", "克制深情", "戲劇衝突"], leadInstrument: "史坦威平台鋼琴 ＆ 獨奏大提琴", instruments: ["原聲平台鋼琴", "獨奏大提琴", "大型弦樂群", "定音鼓與吊鈸", "原聲木吉他"] },
+        { id: "mando_pop_dance", label: "華語動感舞曲（蔡依林式時尚電音節拍）", bpm: 124, keyHarmony: "G 小調（舞曲四四拍＋合成器重擊）", moods: ["霸氣自信", "高能量爆發", "微醺狂歡"], leadInstrument: "現代電子合成器 ＆ 放克貝斯", instruments: ["合成器主奏", "現代 EDM 鼓組", "重低音合成貝斯", "人聲切片 Vocal Chops"] },
+        { id: "mando_hiphop_melodic", label: "華語旋律饒舌（Melodic Rap＋Trap 808）", bpm: 94, keyHarmony: "C# 小調（Trap 808 滑音與鋼琴循環）", moods: ["午夜馳騁", "霸氣自信", "都會浪漫"], leadInstrument: "暗色鋼琴循環 ＆ 808 重低音", instruments: ["808 次低音", "Trap 碎拍鼓組", "氛圍合成器", "原聲鋼琴"] },
+        { id: "mando_opera_fusion", label: "戲曲跨界流行（京劇／歌仔戲唱腔＋現代搖滾）", bpm: 98, keyHarmony: "D 徵調式（五聲音階＋電吉他強力和弦）", moods: ["古今交錯", "戲劇衝突", "史詩悲壯"], leadInstrument: "二胡／嗩吶 ＆ 破音電吉他", instruments: ["二胡", "嗩吶點綴", "京劇鑼鼓", "破音電吉他", "現代搖滾鼓組"] },
+        { id: "mando_acoustic_healing", label: "療癒系木吉他民謠（溫暖指彈＋和聲陪伴）", bpm: 86, keyHarmony: "E 大調（開放弦共鳴進行）", moods: ["清新微甜", "微醺放鬆", "真摯靈魂"], leadInstrument: "指彈木吉他 ＆ 烏克麗麗", instruments: ["原聲木吉他", "烏克麗麗", "手鼓 Cajon", "溫暖大提琴"] },
+        { id: "mando_synth_retro", label: "千禧年復古電子（2000s 夢幻合成器流行）", bpm: 116, keyHarmony: "A 大調（閃亮合成器琶音進行）", moods: ["Y2K 復古夢幻", "青春悸動", "都會浪漫"], leadInstrument: "千禧年數位合成器 ＆ 電吉他", instruments: ["復古數位合成器", "電子鼓組", "電貝斯", "清亮電吉他"] },
+        { id: "mando_youth_rock", label: "熱血青春龐克搖滾（五月天式大合唱能量）", bpm: 136, keyHarmony: "D 大調（明快強力和弦進行）", moods: ["青春悸動", "高能量爆發", "真摯靈魂"], leadInstrument: "雙破音電吉他 ＆ 滿編搖滾鼓", instruments: ["雙破音電吉他", "搖滾爵士鼓", "高能電貝斯", "合成器鋪底"] }
+      ],
+      kpop: [
+        { id: "kpop_synth_retro", label: "復古 Synth-Pop（80s 霓虹合成器＋洗腦副歌）", bpm: 122, keyHarmony: "F# 小調（80s 類比合成器琶音進行）", moods: ["午夜馳騁", "復古摩登", "高能量爆發"], leadInstrument: "Juno 復古合成器 ＆ 放克電貝斯", instruments: ["復古類比合成器", "放克電貝斯", "門控殘響軍鼓", "切分電吉他"] },
+        { id: "kpop_teen_fresh", label: "清新元氣女團（青春校園＋明快銅管律動）", bpm: 126, keyHarmony: "C 大調（活力大調進行＋升調終極副歌）", moods: ["青春悸動", "清新微甜", "高能量爆發"], leadInstrument: "明亮合成器銅管 ＆ 清脆電吉他", instruments: ["合成器銅管", "清脆電吉他", "動感流行鼓組", "彈性電貝斯", "拍手音效"] },
+        { id: "kpop_boy_performance", label: "男團刀群舞重拍（Noise Music＋工業風 Trap）", bpm: 134, keyHarmony: "E 弗里吉亞調式（重低音半音張力）", moods: ["霸氣自信", "未來賽博感", "高能量爆發"], leadInstrument: "失真合成器主奏 ＆ 工業金屬打擊", instruments: ["失真 808 重低音", "工業風重擊鼓組", "超鋸齒波合成器", "銅管重音"] },
+        { id: "kpop_rnb_velvet", label: "絲絨 R&B（Red Velvet 式夢幻和聲＋爵士轉調）", bpm: 92, keyHarmony: "Eb 大調（豐富九和弦與十一和弦進行）", moods: ["慵懶性感", "夢幻暗黑", "細膩含蓄"], leadInstrument: "Fender Rhodes 電鋼琴 ＆ 絲滑貝斯", instruments: ["電鋼琴 Rhodes", "現代 R&B 鼓組", "808 次低音", "多層女聲合音"] },
+        { id: "kpop_ost_ballad", label: "韓劇 OST 催淚抒情（鋼琴弦樂＋撕心副歌）", bpm: 74, keyHarmony: "G 大調（經典韓劇催淚下行低音進行）", moods: ["深沉哀婉", "克制深情", "懷舊電影感"], leadInstrument: "史坦威平台鋼琴 ＆ 獨奏大提琴", instruments: ["原聲平台鋼琴", "大型弦樂群", "原聲木吉他", "慢板爵士鼓"] },
+        { id: "kpop_hyperpop", label: "未來賽博 Hyperpop（aespa 式金屬質感＋反轉結構）", bpm: 138, keyHarmony: "G# 小調（實驗性電子轉調與變速）", moods: ["未來賽博感", "戲劇反轉", "霸氣自信"], leadInstrument: "金屬質感 FM 合成器 ＆ 失真貝斯", instruments: ["FM 金屬合成器", "重度失真 808", "電子碎拍鼓", "人聲切片"] },
+        { id: "kpop_tropical_house", label: "夏日熱帶浩室（Tropical House＋馬林巴琴）", bpm: 108, keyHarmony: "A 小調（陽光海灘和弦循環）", moods: ["輕盈通透", "清新微甜", "微醺狂歡"], leadInstrument: "馬林巴琴合成音色 ＆ 排笛 Pluck", instruments: ["馬林巴合成器", "Tropical 排笛", "浩室四四拍鼓組", "溫暖次低音"] },
+        { id: "kpop_disco_funk", label: "復古迪斯可放克（BTS Dynamite 式快樂舞曲）", bpm: 114, keyHarmony: "C# 小調（放克銅管與八度貝斯推進）", moods: ["微醺狂歡", "復古摩登", "高能量爆發"], leadInstrument: "放克切分電吉他 ＆ 真人銅管組", instruments: ["放克電貝斯", "切分電吉他", "真人銅管組", "迪斯可鼓組", "弦樂滑音"] },
+        { id: "kpop_afrobeats", label: "K-Pop × Afrobeats（非洲節奏切分＋微醺律動）", bpm: 104, keyHarmony: "D 小調（Afrobeats 切分鼓與溫暖吉他）", moods: ["慵懶性感", "輕盈通透", "都會浪漫"], leadInstrument: "非洲清音電吉他 ＆ Log Drum 低音", instruments: ["Afrobeats 鼓組", "Log Drum 貝斯", "清音電吉他", "氛圍合成墊音"] },
+        { id: "kpop_dnb", label: "高速液態鼓打貝斯（Liquid Drum & Bass 清新感）", bpm: 162, keyHarmony: "F# 大調（高速碎拍配夢幻人聲）", moods: ["青春悸動", "輕盈通透", "未來賽博感"], leadInstrument: "液態合成墊音 ＆ 高速 Amen 碎拍", instruments: ["高速 DnB 碎拍鼓", "深沉 Sub Bass", "夢幻合成墊音", "清亮鋼琴"] },
+        { id: "kpop_pop_punk", label: "韓系流行龐克（青春搖滾吉他＋雙倍速副歌）", bpm: 148, keyHarmony: "B 大調（熱血龐克強力和弦進行）", moods: ["青春悸動", "高能量爆發", "霸氣自信"], leadInstrument: "破音龐克電吉他 ＆ 疾走爵士鼓", instruments: ["破音電吉他", "龐克鼓組", "電貝斯", "合音吶喊"] },
+        { id: "kpop_dark_elegant", label: "暗黑優雅圓舞曲（3/4 拍哥德弦樂＋神祕感）", bpm: 112, timeSignature: "3/4 拍（暗黑圓舞曲律動）", keyHarmony: "C 小調（和聲小調＋管弦撥弦）", moods: ["戲劇衝突", "深沉哀婉", "史詩悲壯"], leadInstrument: "管弦弦樂群 ＆ 大鍵琴點綴", instruments: ["大型弦樂群", "大鍵琴", "現代重拍鼓組", "808 低音"] },
+        { id: "kpop_latin_reggaeton", label: "拉丁雷鬼頓舞曲（Reggaeton 節拍＋佛朗明哥吉他）", bpm: 100, keyHarmony: "E 小調（弗里吉亞拉丁和聲）", moods: ["慵懶性感", "霸氣自信", "微醺狂歡"], leadInstrument: "尼龍弦佛朗明哥吉他 ＆ Reggaeton 鼓組", instruments: ["尼龍弦吉他", "Reggaeton 鼓組", "深沉 808", "拉丁打擊樂"] },
+        { id: "kpop_city_night", label: "首爾深夜 City Pop（霓虹合成器＋微醺都會感）", bpm: 106, keyHarmony: "G 大調（都會爵士七和弦）", moods: ["都會浪漫", "懷舊電影感", "微醺放鬆"], leadInstrument: "復古電鋼琴 ＆ 放克貝斯", instruments: ["電鋼琴 Rhodes", "放克電貝斯", "80s 合成器", "柔和鼓組"] },
+        { id: "kpop_hiphop_boom", label: "90s 復古嘻哈（Old School Boom-Bap＋刷碟）", bpm: 94, keyHarmony: "A 小調（爵士取樣循環＋厚實鼓點）", moods: ["霸氣自信", "復古摩登", "高能量爆發"], leadInstrument: "黑膠刷碟音效 ＆ 銅管取樣", instruments: ["Boom-Bap 鼓組", "黑膠刷碟", "厚實次低音", "爵士銅管取樣"] },
+        { id: "kpop_jersey_club", label: "Jersey Club 跳躍舞曲（五連音底鼓＋切分人聲）", bpm: 140, keyHarmony: "D 大調（高能量舞池循環）", moods: ["青春悸動", "高能量爆發", "Y2K 復古夢幻"], leadInstrument: "Jersey Club 跳躍底鼓 ＆ 人聲切片", instruments: ["Jersey Club 鼓組", "人聲切片 Vocal Chops", "明亮合成器", "彈性貝斯"] },
+        { id: "kpop_dreamy_synth", label: "夢幻仙氣女團（Oh My Girl 式星光交響電子）", bpm: 120, keyHarmony: "Ab 大調（星光豎琴與弦樂電子融合）", moods: ["詩意唯美", "輕盈通透", "青春悸動"], leadInstrument: "豎琴琶音 ＆ 夢幻弦樂合成器", instruments: ["豎琴琶音", "大型弦樂群", "閃亮合成器", "輕快流行鼓組"] },
+        { id: "kpop_acoustic_indie", label: "韓系咖啡館獨立民謠（IU 式溫暖木吉他與口哨）", bpm: 98, keyHarmony: "F 大調（清新原聲和弦進行）", moods: ["清新微甜", "微醺放鬆", "細膩含蓄"], leadInstrument: "原聲木吉他 ＆ 溫暖原聲鋼琴", instruments: ["原聲木吉他", "原聲鋼琴", "輕刷爵士鼓", "低音大提琴"] }
+      ],
+      uspop: [
+        { id: "uspop_billboard_anthem", label: "Billboard 冠軍流行（Taylor Swift 式大氣副歌）", bpm: 118, keyHarmony: "C 大調（I-V-vi-IV 冠軍四和弦進行）", moods: ["高能量爆發", "青春悸動", "都會浪漫"], leadInstrument: "明亮合成器 ＆ 滿編流行鼓組", instruments: ["流行合成器", "原聲木吉他", "現代流行鼓組", "飽滿電貝斯"] },
+        { id: "uspop_folk_pop", label: "美式民謠流行（Indie Folk＋溫暖原聲敘事）", bpm: 92, keyHarmony: "G 大調（溫暖原聲分解和弦）", moods: ["懷舊電影感", "真摯靈魂", "細膩含蓄"], leadInstrument: "原聲木吉他 ＆ 柔和原聲鋼琴", instruments: ["原聲木吉他", "原聲鋼琴", "大提琴鋪底", "輕打擊樂"] },
+        { id: "uspop_country_pop", label: "現代鄉村流行（Country Pop＋公路自由感）", bpm: 110, keyHarmony: "D 大調（美式鄉村大調進行）", moods: ["午夜馳騁", "真摯靈魂", "清新微甜"], leadInstrument: "斑鳩琴 Banjo ＆ 滑棒電吉他", instruments: ["原聲木吉他", "斑鳩琴", "滑棒電吉他", "鄉村爵士鼓", "電貝斯"] },
+        { id: "uspop_trap_pop", label: "美式 Trap-Pop（Ariana Grande 式 808＋高音轉音）", bpm: 106, keyHarmony: "F# 小調（深沉 808＋高速 Hi-Hat 滾奏）", moods: ["霸氣自信", "慵懶性感", "都會浪漫"], leadInstrument: "808 重低音 ＆ 撥弦合成器", instruments: ["808 次低音", "Trap 碎拍鼓組", "氛圍合成墊音", "弦樂撥奏"] },
+        { id: "uspop_dark_alt", label: "暗黑另類流行（Billie Eilish 式貼耳耳語＋極簡重低音）", bpm: 84, keyHarmony: "C 小調（極簡暗黑半音張力）", moods: ["深沉哀婉", "深夜告白", "未來賽博感"], leadInstrument: "超深沉 Sub Bass ＆ 極簡指響", instruments: ["超深沉 Sub Bass", "極簡指響與鼓點", "暗黑氛圍合成器", "原聲鋼琴"] },
+        { id: "uspop_disco_funk", label: "復古靈魂放克（Bruno Mars 式 70s 真人銅管律動）", bpm: 112, keyHarmony: "D 小調（放克九和弦與切分律動）", moods: ["微醺狂歡", "復古摩登", "高能量爆發"], leadInstrument: "真人銅管組 ＆ Slap 放克貝斯", instruments: ["Slap 放克電貝斯", "真人銅管組", "切分電吉他", "70s 真人鼓組", "電鋼琴"] },
+        { id: "uspop_edm_festival", label: "電音音樂節國歌（Progressive House＋大氣 Drop）", bpm: 128, keyHarmony: "A 小調（漸強 Build-up 與滿編 Supersaw Drop）", moods: ["高能量爆發", "微醺狂歡", "史詩悲壯"], leadInstrument: "超鋸齒波合成器 Supersaw ＆ 鋼琴和弦", instruments: ["Supersaw 合成器", "EDM 四四拍鼓組", "重低音貝斯", "明亮鋼琴"] },
+        { id: "uspop_neo_soul", label: "新靈魂樂（Neo-Soul＋慵懶爵士搖擺感）", bpm: 82, keyHarmony: "Ab 大調（延伸爵士和弦＋Dilla 延遲拍）", moods: ["慵懶性感", "微醺放鬆", "真摯靈魂"], leadInstrument: "Fender Rhodes 電鋼琴 ＆ 爵士電吉他", instruments: ["電鋼琴 Rhodes", "溫暖電貝斯", "慵懶爵士鼓", "爵士電吉他"] },
+        { id: "uspop_pop_rock", label: "美式流行搖滾（Imagine Dragons 式史詩戰鼓）", bpm: 122, keyHarmony: "E 小調（史詩大鼓＋電吉他強力和弦）", moods: ["史詩悲壯", "高能量爆發", "霸氣自信"], leadInstrument: "史詩戰鼓 ＆ 過載電吉他", instruments: ["史詩重擊戰鼓", "過載電吉他", "厚實合成貝斯", "合音吶喊"] },
+        { id: "uspop_bedroom_pop", label: "臥室流行（Bedroom Pop＋復古磁帶 Lo-Fi 夢幻感）", bpm: 96, keyHarmony: "E 大調（夢幻合唱效果電吉他）", moods: ["Y2K 復古夢幻", "微醺放鬆", "深夜告白"], leadInstrument: "合唱效果電吉他 ＆ Lo-Fi 合成器", instruments: ["合唱效果電吉他", "Lo-Fi 鼓機", "溫暖電貝斯", "類比墊音"] },
+        { id: "uspop_power_ballad", label: "美式鐵肺抒情大歌（Adele 式鋼琴＋福音合唱爆發）", bpm: 72, keyHarmony: "C 小調（深沉鋼琴與副歌福音大合唱）", moods: ["深沉哀婉", "真摯靈魂", "史詩悲壯"], leadInstrument: "史坦威平台鋼琴 ＆ 大型弦樂群", instruments: ["史坦威平台鋼琴", "大型弦樂群", "福音合唱團", "厚重慢板鼓組"] },
+        { id: "uspop_westcoast_hiphop", label: "西岸復古嘻哈（G-Funk 合成器＋陽光律動）", bpm: 95, keyHarmony: "G 小調（高音滑音合成器＋彈性貝斯）", moods: ["午夜馳騁", "霸氣自信", "復古摩登"], leadInstrument: "G-Funk 滑音合成器 ＆ 放克貝斯", instruments: ["G-Funk 合成器", "彈性放克貝斯", "經典嘻哈鼓組", "切分電吉他"] },
+        { id: "uspop_jazz_pop", label: "美式爵士流行（Norah Jones / Laufey 式微醺復古）", bpm: 88, keyHarmony: "Bb 大調（傳統爵士 II-V-I 和弦進行）", moods: ["微醺放鬆", "都會浪漫", "懷舊電影感"], leadInstrument: "原聲鋼琴 ＆ 低音大提琴", instruments: ["原聲平台鋼琴", "低音大提琴", "爵士刷鼓", "室內弦樂群"] },
+        { id: "uspop_latin_pop", label: "美式拉丁流行（熱帶吉他＋動感拉丁節拍）", bpm: 104, keyHarmony: "A 小調（拉丁切分節奏進行）", moods: ["微醺狂歡", "慵懶性感", "輕盈通透"], leadInstrument: "尼龍弦吉他 ＆ 拉丁打擊樂", instruments: ["尼龍弦吉他", "拉丁打擊樂", "現代流行鼓組", "溫暖電貝斯"] },
+        { id: "uspop_house_pop", label: "時尚舞池浩室（Deep House / Vogue 伸展台感）", bpm: 124, keyHarmony: "F 小調（經典 House 鋼琴和弦切分）", moods: ["霸氣自信", "微醺狂歡", "復古摩登"], leadInstrument: "90s House 鋼琴 ＆ 深沉浩室貝斯", instruments: ["House 鋼琴", "深沉浩室貝斯", "四四拍舞池鼓組", "開合鈸節奏"] },
+        { id: "uspop_emo_punk", label: "美式流行龐克（Olivia Rodrigo 式青春叛逆吉他）", bpm: 152, keyHarmony: "A 大調（高能龐克電吉他與疾走鼓點）", moods: ["青春悸動", "戲劇衝突", "高能量爆發"], leadInstrument: "雙破音電吉他 ＆ 高速龐克鼓", instruments: ["破音電吉他", "龐克爵士鼓", "電貝斯", "原聲木吉他開場"] },
+        { id: "uspop_gospel_soul", label: "福音靈魂流行（溫暖管風琴＋滿溢希望大合唱）", bpm: 86, keyHarmony: "Eb 大調（福音四度進行與豐富和聲）", moods: ["真摯靈魂", "崇高輝煌", "高能量爆發"], leadInstrument: "哈蒙德管風琴 ＆ 原聲鋼琴", instruments: ["哈蒙德管風琴", "原聲鋼琴", "福音合唱團", "靈魂樂鼓組"] },
+        { id: "uspop_cinematic_pop", label: "電影感夢幻流行（Lana Del Rey 式復古好萊塢）", bpm: 76, keyHarmony: "D 小調（復古弦樂＋黑膠殘響空間）", moods: ["懷舊電影感", "深沉哀婉", "都會浪漫"], leadInstrument: "復古電影弦樂群 ＆ 顫音電吉他", instruments: ["電影弦樂群", "顫音電吉他", "慢板鼓組", "原聲鋼琴"] }
+      ],
+      classical: [
+        { id: "class_impressionist", label: "印象派鋼琴與管弦（德布西／拉威爾式光影水色）", bpm: 68, keyHarmony: "全音音階與九和弦色彩（色彩性和聲）", moods: ["詩意唯美", "輕盈通透", "深邃詩意"], leadInstrument: "史坦威平台鋼琴 ＆ 長笛豎琴", instruments: ["史坦威平台鋼琴", "豎琴琶音", "長笛獨奏", "柔和弦樂群"] },
+        { id: "class_classical_symphony", label: "古典樂派交響曲（莫札特／海頓式明朗典雅）", bpm: 116, keyHarmony: "C 大調（嚴謹奏鳴曲式與清晰主屬和聲）", moods: ["莊嚴理性", "靈動跳躍", "清新微甜"], leadInstrument: "古典編制管弦樂團 ＆ 弦樂群", instruments: ["古典弦樂團", "雙簧管", "法國號", "定音鼓", "長笛"] },
+        { id: "class_beethoven_heroic", label: "英雄交響與戲劇序曲（貝多芬式命運動機衝突）", bpm: 104, keyHarmony: "C 小調轉 C 大調（命運四音動機與壯闊發展）", moods: ["史詩悲壯", "戲劇衝突", "崇高輝煌"], leadInstrument: "全編制交響樂團 ＆ 銅管齊奏", instruments: ["全編制交響弦樂團", "法國號", "小號與長號", "定音鼓", "木管組"] },
+        { id: "class_violin_concerto", label: "浪漫派小提琴協奏曲（炫技華彩＋深情歌唱）", bpm: 78, keyHarmony: "D 大調（獨奏與樂團戲劇對話）", moods: ["深邃詩意", "史詩悲壯", "崇高輝煌"], leadInstrument: "獨奏小提琴 ＆ 全編制交響樂團", instruments: ["獨奏小提琴", "全編制交響弦樂團", "木管組", "法國號", "定音鼓"] },
+        { id: "class_cello_solo", label: "大提琴無伴奏與室內樂（巴赫／艾爾加式深沉醇厚）", bpm: 64, keyHarmony: "G 大調（醇厚低音弦樂歌唱線條）", moods: ["深沉哀婉", "深邃詩意", "克制深情"], leadInstrument: "獨奏大提琴", instruments: ["獨奏大提琴", "室內弦樂團（輕柔鋪底）"] },
+        { id: "class_string_quartet", label: "弦樂四重奏（四聲部精緻室內樂對話）", bpm: 92, keyHarmony: "F 大調（嚴謹四聲部室內樂對位）", moods: ["莊嚴理性", "細膩含蓄", "詩意唯美"], leadInstrument: "第一小提琴 ＆ 大提琴", instruments: ["第一小提琴", "第二小提琴", "中提琴", "大提琴"] },
+        { id: "class_chopin_nocturne", label: "浪漫派鋼琴夜曲（蕭邦式左手琶音＋彈性速度）", bpm: 62, timeSignature: "3/4 拍（浪漫派夜曲彈性律動）", keyHarmony: "Eb 大調（歌唱性裝飾音與細膩半音轉調）", moods: ["深邃詩意", "懷舊電影感", "克制深情"], leadInstrument: "史坦威平台鋼琴獨奏", instruments: ["史坦威平台鋼琴獨奏"] },
+        { id: "class_waltz", label: "維也納華麗圓舞曲（小約翰史特勞斯式宮廷舞會）", bpm: 132, timeSignature: "3/4 拍（維也納圓舞曲律動）", keyHarmony: "D 大調（華麗大調旋轉進行）", moods: ["靈動跳躍", "莊重輝煌", "微醺狂歡"], leadInstrument: "交響弦樂群 ＆ 圓舞曲銅管", instruments: ["交響弦樂群", "長笛與單簧管", "法國號", "豎琴", "三角鐵與定音鼓"] },
+        { id: "class_belcanto_opera", label: "義大利歌劇美聲詠嘆調（普契尼式極致戲劇張力）", bpm: 66, keyHarmony: "Ab 大調（歌劇管弦烘托與高音華彩）", moods: ["史詩悲壯", "戲劇衝突", "克制深情"], leadInstrument: "歌劇管弦樂團 ＆ 獨奏雙簧管", instruments: ["全編制交響弦樂團", "雙簧管", "豎琴", "法國號", "定音鼓"] },
+        { id: "class_requiem_choir", label: "莊嚴安魂曲與交響合唱（神聖史詩混聲合唱）", bpm: 72, keyHarmony: "D 小調（神聖複音合唱與震撼銅管）", moods: ["史詩悲壯", "莊嚴理性", "崇高輝煌"], leadInstrument: "交響混聲合唱團 ＆ 管風琴", instruments: ["交響混聲合唱團", "教堂管風琴", "全編制交響弦樂團", "銅管組", "定音鼓"] },
+        { id: "class_minimalism", label: "現代極簡主義室內樂（菲利普格拉斯／久石讓式循環）", bpm: 112, keyHarmony: "A 小調（重複琶音動機層層堆疊）", moods: ["深邃詩意", "建築般精密", "懷舊電影感"], leadInstrument: "原聲鋼琴 ＆ 極簡弦樂群", instruments: ["原聲鋼琴", "室內弦樂團", "馬林巴木琴", "大提琴"] },
+        { id: "class_neoclassical_film", label: "新古典電影配樂（Max Richter／坂本龍一式唯美）", bpm: 74, keyHarmony: "F 小調（極簡哀婉和弦＋貼耳毛氈鋼琴）", moods: ["深沉哀婉", "懷舊電影感", "詩意唯美"], leadInstrument: "毛氈柔音鋼琴 ＆ 獨奏大提琴", instruments: ["毛氈鋼琴", "獨奏大提琴", "室內弦樂群", "細微類比合成墊音"] },
+        { id: "class_organ_toccata", label: "巴洛克教堂管風琴觸技曲（壯闊哥德式共鳴）", bpm: 100, keyHarmony: "D 小調（管風琴低音踏板與華麗音階跑動）", moods: ["莊重輝煌", "戲劇衝突", "建築般精密"], leadInstrument: "大型教堂管風琴", instruments: ["大型教堂管風琴"] },
+        { id: "class_harp_flute", label: "豎琴與長笛田園室內樂（晨曦微光自然氣息）", bpm: 84, keyHarmony: "G 大調（清澈五聲與田園調式）", moods: ["輕盈通透", "詩意唯美", "清新微甜"], leadInstrument: "獨奏長笛 ＆ 音樂會豎琴", instruments: ["獨奏長笛", "音樂會豎琴", "柔和室內弦樂"] },
+        { id: "class_spanish_guitar", label: "西班牙古典吉他協奏（阿蘭胡埃斯式熱情哀愁）", bpm: 88, keyHarmony: "D 小調（安達盧西亞弗里吉亞調式）", moods: ["深邃詩意", "戲劇衝突", "克制深情"], leadInstrument: "西班牙古典尼龍弦吉他 ＆ 室內樂團", instruments: ["古典尼龍弦吉他", "室內弦樂團", "英國管", "響板點綴"] },
+        { id: "class_ballet_suite", label: "俄國浪漫派芭蕾組曲（柴可夫斯基式夢幻童話）", bpm: 108, keyHarmony: "E 大調（鋼片琴星光＋華麗交響弦樂）", moods: ["靈動跳躍", "詩意唯美", "崇高輝煌"], leadInstrument: "鋼片琴 Celesta ＆ 交響弦樂群", instruments: ["鋼片琴 Celesta", "全編制交響弦樂團", "豎琴", "長笛與單簧管"] },
+        { id: "class_brass_fanfare", label: "交響銅管號角與進行曲（凱旋慶典史詩氣勢）", bpm: 118, keyHarmony: "Bb 大調（宏偉四度五度銅管號角進行）", moods: ["崇高輝煌", "莊重輝煌", "高能量爆發"], leadInstrument: "小號與法國號齊奏 ＆ 定音鼓", instruments: ["小號組", "法國號組", "長號與低音號", "定音鼓與小鼓"] },
+        { id: "class_nordic_ambient", label: "北歐極簡現代交響（極光冰川空靈大氣）", bpm: 60, keyHarmony: "D 多利亞調式（綿長弦樂持續音與空靈泛音）", moods: ["深邃詩意", "輕盈通透", "莊嚴理性"], leadInstrument: "高音泛音弦樂群 ＆ 慢板法國號", instruments: ["高音弦樂群", "低音大提琴持續音", "法國號", "管鐘與豎琴"] }
+      ]
+    };
+
+    Object.keys(EXTRA_PRESETS).forEach(sysId => {
+      const sys = GENRE_SYSTEMS[sysId];
+      if (!sys || !sys.presets || !sys.presets.length) return;
+      const base = sys.presets[0];
+      EXTRA_PRESETS[sysId].forEach(extra => {
+        if (!sys.presets.some(p => p.id === extra.id)) {
+          sys.presets.push({ ...base, ...extra });
+        }
+      });
+    });
+  })();
+
   // =========================================================================
   // 2. UNIVERSAL PROMPT & GUIDE CONTENT
   // =========================================================================
@@ -3418,14 +3518,20 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               `).join("")}
             </div>
 
-            <div class="section-label" style="margin-top:12px;">${!isAdvMode() ? '選擇該體系的經典編曲子流派' : '選擇該體系的經典編曲子流派（或匯入 JSON）'}</div>
-            <div class="pill-group">
-              ${sys.presets.map(p => `
-                <button class="pill-btn ${state.presetId === p.id ? 'active' : ''}" onclick="loadGenrePreset('${sys.id}', false, '${p.id}')">
-                  ${p.label}
-                </button>
-              `).join("")}
-              ${isAdvMode() ? '<button class="pill-btn" onclick="openJsonModal()">📥 匯入 / 檢視 JSON 元素</button>' : ''}
+            <div class="section-label" style="margin-top:12px;">
+              ${!isAdvMode() ? `選擇「${sys.name}」經典編曲子流派（共 ${sys.presets.length} 種常用選項）` : `選擇「${sys.name}」經典編曲子流派（共 ${sys.presets.length} 種常用選項／或匯入 JSON）`}
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <select class="select-input" style="flex:1; min-width:240px; margin-bottom:0;"
+                      aria-label="選擇經典編曲子流派"
+                      onchange="loadGenrePreset('${sys.id}', false, this.value)">
+                ${sys.presets.map((p, idx) => `
+                  <option value="${escapeAttr(p.id)}" ${state.presetId === p.id ? 'selected' : ''}>
+                    ${String(idx + 1).padStart(2, '0')}. ${escapeHtml(p.label)}
+                  </option>
+                `).join("")}
+              </select>
+              ${isAdvMode() ? '<button class="btn-secondary" style="white-space:nowrap;" onclick="openJsonModal()">📥 匯入 / 檢視 JSON 元素</button>' : ''}
             </div>
           </div>
 
