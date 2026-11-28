@@ -4216,9 +4216,9 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderPanel);
+    document.addEventListener("DOMContentLoaded", function() { window.renderPanel(); });
   } else {
-    renderPanel();
+    window.renderPanel();
   }
 </script>
 
@@ -4543,9 +4543,12 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       if (typeof showToast === "function") showToast("↩️ 已恢復為中文原版內容");
     };
 
+    // Keep a persistent reference to #dnaSummaryBox so innerHTML updates can never destroy it
+    const _dnaBoxRef = document.getElementById("dnaSummaryBox");
+
     // Relocate "🧬 即時音樂元素快照" (#dnaSummaryBox) below "主題靈感庫" on mobile (<= 1024px)
     function relocateDnaSummaryBox() {
-      const dnaBox = document.getElementById("dnaSummaryBox");
+      const dnaBox = _dnaBoxRef || document.getElementById("dnaSummaryBox");
       const sidebar = document.querySelector(".sidebar");
       if (!dnaBox || !sidebar) return;
 
@@ -4553,6 +4556,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       if (isMobile) {
         const slot = document.getElementById("mobileDnaSlot");
         if (slot) {
+          dnaBox.style.marginTop = "0";
           slot.appendChild(dnaBox);
         } else {
           const panel = document.getElementById("panelContent");
@@ -4561,6 +4565,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             dnaBox.style.marginTop = "16px";
             panel.insertBefore(dnaBox, footer);
           } else if (panel) {
+            dnaBox.style.marginTop = "16px";
             panel.appendChild(dnaBox);
           }
         }
@@ -4576,7 +4581,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     if (typeof window.renderPanel === "function") {
       const _origRenderPanel = window.renderPanel;
       window.renderPanel = function() {
-        const dnaBox = document.getElementById("dnaSummaryBox");
+        const dnaBox = _dnaBoxRef || document.getElementById("dnaSummaryBox");
         const sidebar = document.querySelector(".sidebar");
         if (dnaBox && sidebar && dnaBox.parentElement !== sidebar) {
           sidebar.appendChild(dnaBox);
@@ -4589,7 +4594,11 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     }
 
     window.addEventListener("resize", relocateDnaSummaryBox);
-    relocateDnaSummaryBox();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", relocateDnaSummaryBox);
+    } else {
+      relocateDnaSummaryBox();
+    }
 
         applyStepColorAccent(1);
   })();
