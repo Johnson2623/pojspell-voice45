@@ -1039,6 +1039,10 @@
       border: 1.5px solid #333333 !important;
     }
 
+    .mobile-dna-slot:not(:empty) {
+      margin-bottom: 20px;
+    }
+
     @media (max-width: 1024px) {
       .workspace-grid { grid-template-columns: 1fr; }
       .sidebar { position: static; }
@@ -1148,7 +1152,7 @@
       </div>
 
       <!-- Live DNA Monitor -->
-      <div class="dna-summary-box">
+      <div class="dna-summary-box" id="dnaSummaryBox">
         <div class="dna-summary-title">
           <span>🧬 即時音樂元素快照</span>
           <span id="modeLabelTag" style="font-size:11px; color:var(--text-secondary);">含歌詞初階</span>
@@ -3335,6 +3339,8 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             </div>
           </div>
 
+          <div id="mobileDnaSlot" class="mobile-dna-slot"></div>
+
           ${renderFooterNav(false, true)}
         `;
         requestAnimationFrame(drawWaveformCanvas);
@@ -4537,15 +4543,53 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       if (typeof showToast === "function") showToast("↩️ 已恢復為中文原版內容");
     };
 
-    // Reset cached originals whenever panel re-renders so edits stay in sync
+    // Relocate "🧬 即時音樂元素快照" (#dnaSummaryBox) below "主題靈感庫" on mobile (<= 1024px)
+    function relocateDnaSummaryBox() {
+      const dnaBox = document.getElementById("dnaSummaryBox");
+      const sidebar = document.querySelector(".sidebar");
+      if (!dnaBox || !sidebar) return;
+
+      const isMobile = window.innerWidth <= 1024;
+      if (isMobile) {
+        const slot = document.getElementById("mobileDnaSlot");
+        if (slot) {
+          slot.appendChild(dnaBox);
+        } else {
+          const panel = document.getElementById("panelContent");
+          const footer = panel ? panel.querySelector(".panel-footer") : null;
+          if (panel && footer) {
+            dnaBox.style.marginTop = "16px";
+            panel.insertBefore(dnaBox, footer);
+          } else if (panel) {
+            panel.appendChild(dnaBox);
+          }
+        }
+      } else {
+        dnaBox.style.marginTop = "";
+        if (dnaBox.parentElement !== sidebar) {
+          sidebar.appendChild(dnaBox);
+        }
+      }
+    }
+
+    // Reset cached originals & rescue/relocate #dnaSummaryBox whenever panel re-renders
     if (typeof window.renderPanel === "function") {
       const _origRenderPanel = window.renderPanel;
       window.renderPanel = function() {
+        const dnaBox = document.getElementById("dnaSummaryBox");
+        const sidebar = document.querySelector(".sidebar");
+        if (dnaBox && sidebar && dnaBox.parentElement !== sidebar) {
+          sidebar.appendChild(dnaBox);
+        }
         delete _outputOriginals.stylePromptBox;
         delete _outputOriginals.fullOutputBox;
         _origRenderPanel();
+        relocateDnaSummaryBox();
       };
     }
+
+    window.addEventListener("resize", relocateDnaSummaryBox);
+    relocateDnaSummaryBox();
 
         applyStepColorAccent(1);
   })();
