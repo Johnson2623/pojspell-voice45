@@ -1,0 +1,4324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 跨界音樂元素工作站 v33 | Joan Miró 網路安全色護眼版</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <style>
+    /* =========================================================================
+       JOAN MIRÓ i FERRÀ — 216 WEB-SAFE COLORS (網路安全色) EYE-COMFORT EDITION
+       All hex colors strictly use standard Web-Safe channels: 00, 33, 66, 99, CC, FF
+       ========================================================================= */
+    :root {
+      /* Miró Core Functional Colors (Strict 216 Web-Safe) */
+      --miro-red: #CC3333;        /* 米羅紅：主要執行 / 生成 / 下一步 / 步驟 1 */
+      --miro-red-hover: #FF3333;
+      --miro-blue: #3366CC;       /* 鈷藍：AI 解析 / 樂理資訊 / 指南 / 步驟 2 */
+      --miro-blue-soft: #003366;
+      --miro-yellow: #FFCC33;     /* 太陽黃：已選中 / 靈感焦點 / 步驟 3 */
+      --miro-yellow-soft: #666633;
+      --miro-orange: #FF6633;     /* 赤陶橘：詞曲結構 / 格律 / 步驟 4 */
+      --miro-green: #339966;      /* 翠綠：試聽 / 完成與輸出 / 步驟 5 */
+      --miro-green-soft: #003333;
+
+      /* Default: Eye-Comfort Miró Night Sky (Strict 216 Web-Safe, Zero Glare) */
+      --bg-main: #000033;         /* 極深星夜藍畫布 */
+      --bg-panel: #000066;        /* 深海皇家藍主工作區 */
+      --bg-card: #000033;         /* 內嵌深夜藍卡片 */
+      --bg-elevated: #003366;     /* 懸停與強調深藍層 */
+      --bg-pill: #000033;         /* 深藍標籤底色 */
+      --bg-pill-hover: #003366;   /* 深藍標籤懸停 */
+      --bg-input: #000000;        /* 墨黑輸入框 */
+      --bg-code: #000000;         /* 程式碼墨黑底 */
+
+      /* Borders & Ink Shadows (Strict 216 Web-Safe) */
+      --border-subtle: #333366;
+      --border-strong: #336699;
+      --border-ink: #000000;
+      --border-active: #FFCC33;
+      --accent: #FFCC33;
+      --accent-hover: #FFFF66;
+      --accent-glow: rgba(255, 204, 51, 0.2);
+
+      /* Soft High-Legibility Typography (Strict 216 Web-Safe, No Harsh #FFFFFF) */
+      --text-primary: #FFFFCC;    /* 柔和暖米白主字 */
+      --text-secondary: #CCCCCC;  /* 柔灰副字 */
+      --text-muted: #9999CC;      /* 淡靛輔助字 */
+
+      --shadow-miro: 4px 4px 0px #000000;
+      --shadow-miro-sm: 2px 2px 0px #000000;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --step-color: #CC3333;
+    }
+
+    /* Alternate Low-Glare Warm Sand Canvas (Strict 216 Web-Safe, No #FFFFFF) */
+    body.sand-miro {
+      --bg-main: #CCCC99;         /* 暖沙亞麻底 */
+      --bg-panel: #FFFFCC;        /* 柔羊皮紙主區 */
+      --bg-card: #CCCC99;         /* 沙色卡片 */
+      --bg-elevated: #999966;     /* 深沙強調層 */
+      --bg-pill: #FFFFCC;
+      --bg-pill-hover: #FFCC66;
+      --bg-input: #FFFFCC;
+      --bg-code: #000033;
+
+      --border-subtle: #333333;
+      --border-strong: #000000;
+      --border-ink: #000000;
+      --miro-red: #CC3333;
+      --miro-red-hover: #990000;
+      --miro-blue: #003399;
+      --miro-blue-soft: #CCCCFF;
+      --miro-yellow: #FFCC33;
+      --miro-yellow-soft: #FFFF99;
+      --miro-orange: #CC6633;
+      --miro-green: #006633;
+      --miro-green-soft: #CCFFCC;
+
+      --accent: #CC3333;
+      --text-primary: #333333;
+      --text-secondary: #333300;
+      --text-muted: #666633;
+      --shadow-miro: 4px 4px 0px #333333;
+      --shadow-miro-sm: 2px 2px 0px #333333;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-main);
+      /* Subtle Miró geometric motifs in Web-Safe tints */
+      background-image:
+        radial-gradient(circle at 7% 12%, rgba(204, 51, 51, 0.14) 0 46px, transparent 47px),
+        radial-gradient(circle at 93% 16%, rgba(51, 102, 204, 0.16) 0 62px, transparent 63px),
+        radial-gradient(circle at 89% 86%, rgba(255, 204, 51, 0.10) 0 56px, transparent 57px),
+        radial-gradient(circle at 9% 84%, rgba(51, 153, 102, 0.12) 0 44px, transparent 45px);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.58;
+      min-height: 100vh;
+      padding: 16px 22px 76px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #333366; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FFCC33; }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Top Sticky Miró Command Bar */
+    .utility-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 90;
+      background: var(--bg-panel);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-miro);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-dot { display: none; }
+    .miro-logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #FFCC33;
+      border: 2px solid #000000;
+      box-shadow: 2px 2px 0 #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title-line {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ver-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--miro-red);
+      color: #FFFFCC;
+      border: 1.5px solid #000000;
+    }
+    .brand-sub-line {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .utility-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Miró Web-Safe Color-Guided Operation Legend Bar */
+    .miro-legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-miro-sm);
+      font-size: 12.5px;
+    }
+    .legend-title {
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .l-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid #000000;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .l-dot.red { background: var(--miro-red); }
+    .l-dot.blue { background: var(--miro-blue); }
+    .l-dot.yellow { background: var(--miro-yellow); }
+    .l-dot.green { background: var(--miro-green); }
+
+    /* 4 Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mode-tab {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      box-shadow: var(--shadow-miro-sm);
+    }
+    .mode-tab small {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .mode-tab:hover {
+      border-color: var(--miro-yellow);
+      background: var(--bg-card);
+      transform: translate(-1px, -1px);
+    }
+    .mode-tab.active {
+      background: var(--miro-yellow);
+      border-color: #000000;
+      color: #000000;
+      box-shadow: var(--shadow-miro);
+    }
+    .mode-tab.active small {
+      color: #333300;
+      font-weight: 600;
+    }
+    .mode-tab[data-mode="lyric_adv"].active,
+    .mode-tab[data-mode="inst_adv"].active {
+      background: var(--miro-blue);
+      color: #FFFFCC;
+    }
+    .mode-tab[data-mode="lyric_adv"].active small,
+    .mode-tab[data-mode="inst_adv"].active small {
+      color: #CCCCCC;
+    }
+
+    /* Miró Rainbow Step Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #CC3333 0%, #3366CC 35%, #FFCC33 70%, #339966 100%);
+      border-radius: var(--radius-pill);
+      width: 20%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 292px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Step Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 86px;
+    }
+    .sidebar-nav-card {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-miro);
+    }
+    .step-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid transparent;
+      color: var(--text-primary);
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-nav-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+      transform: translateX(2px);
+    }
+    .step-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .step-nav-btn[data-step="1"] { border-left: 6px solid var(--miro-red); }
+    .step-nav-btn[data-step="2"] { border-left: 6px solid var(--miro-blue); }
+    .step-nav-btn[data-step="3"] { border-left: 6px solid var(--miro-yellow); }
+    .step-nav-btn[data-step="4"] { border-left: 6px solid var(--miro-orange); }
+    .step-nav-btn[data-step="5"] { border-left: 6px solid var(--miro-green); }
+
+    .step-nav-btn.active {
+      border: 2px solid #000000;
+      box-shadow: var(--shadow-miro-sm);
+      font-weight: 800;
+    }
+    .step-nav-btn[data-step="1"].active { background: var(--miro-red); color: #FFFFCC; }
+    .step-nav-btn[data-step="2"].active { background: var(--miro-blue); color: #FFFFCC; }
+    .step-nav-btn[data-step="3"].active { background: var(--miro-yellow); color: #000000; }
+    .step-nav-btn[data-step="4"].active { background: var(--miro-orange); color: #000000; }
+    .step-nav-btn[data-step="5"].active { background: var(--miro-green); color: #FFFFCC; }
+
+    .step-nav-btn.active .step-badge {
+      background: #000000;
+      color: #FFFFCC;
+      border-color: #000000;
+    }
+
+    /* Sidebar Live DNA Monitor */
+    .dna-summary-box {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-subtle);
+      border-top: 5px solid var(--miro-blue);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow-miro);
+    }
+    .dna-summary-title {
+      color: var(--miro-yellow);
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    body.sand-miro .dna-summary-title { color: var(--miro-blue); }
+    .dna-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-subtle);
+      color: var(--text-secondary);
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .dna-row:last-of-type { border-bottom: none; }
+    .dna-val {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: right;
+      max-width: 162px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dna-quick-actions {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .dna-quick-actions button {
+      justify-content: center;
+      padding: 7px 8px;
+      font-size: 12px;
+    }
+
+    /* Right Main Panel */
+    .main-panel {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-subtle);
+      border-top: 7px solid var(--step-color);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      min-height: 620px;
+      box-shadow: var(--shadow-miro);
+      animation: panelFadeIn 0.2s ease;
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0.78; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed var(--border-subtle);
+    }
+    .panel-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Color-Guided Buttons */
+    .btn-primary {
+      background: var(--miro-red);
+      color: #FFFFCC;
+      border: 2px solid #000000;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.14s ease;
+      box-shadow: var(--shadow-miro-sm);
+    }
+    .btn-primary:hover {
+      background: var(--miro-red-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-miro);
+    }
+    .btn-primary:active { transform: translate(1px, 1px); box-shadow: none; }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      box-shadow: var(--shadow-miro-sm);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-pill-hover);
+      border-color: var(--miro-yellow);
+      transform: translate(-1px, -1px);
+    }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-accent-outline, .btn-miro-blue {
+      background: var(--miro-blue);
+      color: #FFFFCC;
+      border: 2px solid #000000;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      box-shadow: var(--shadow-miro-sm);
+    }
+    .btn-accent-outline:hover, .btn-miro-blue:hover {
+      background: #3399FF;
+      color: #000000;
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-miro);
+    }
+
+    .btn-miro-green, #audioBtn {
+      background: var(--miro-green);
+      color: #FFFFCC;
+      border: 2px solid #000000;
+      box-shadow: var(--shadow-miro-sm);
+    }
+    .btn-miro-green:hover, #audioBtn:hover {
+      background: #33CC66;
+      color: #000000;
+    }
+
+    .section-block { margin-bottom: 22px; }
+    .section-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-hint {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 12px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--miro-yellow);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .textarea-input {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    /* Pills: YELLOW = Selected Focus */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      background: var(--bg-pill);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+    .pill-btn:hover {
+      background: var(--bg-pill-hover);
+      border-color: var(--miro-yellow);
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      background: var(--miro-yellow);
+      border-color: #000000;
+      color: #000000;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    /* Audio Upload & Waveform Studio Box */
+    .audio-dropzone {
+      border: 2px dashed var(--miro-blue);
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      transition: all 0.2s ease;
+    }
+    .audio-dropzone.dragover {
+      border-color: var(--miro-yellow);
+      background: var(--bg-elevated);
+    }
+    .dropzone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .waveform-wrap {
+      margin-top: 14px;
+      background: #000000;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    canvas#waveformCanvas {
+      width: 100%;
+      height: 82px;
+      display: block;
+      border-radius: 6px;
+    }
+    .acoustic-metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .metric-chip {
+      background: #000033;
+      border: 1px solid #333366;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-chip span {
+      display: block;
+      color: #CCCCCC;
+      font-size: 11px;
+    }
+    .metric-chip strong {
+      color: #FFCC33;
+      font-size: 14px;
+    }
+    .dual-engine-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .api-key-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 280px;
+      flex-wrap: wrap;
+    }
+    .api-key-inline input {
+      margin-bottom: 0;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      flex: 1;
+      min-width: 180px;
+    }
+    .api-key-inline select {
+      margin-bottom: 0;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      width: auto;
+      background: var(--bg-input);
+    }
+    .byok-notice {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .byok-notice a, .inline-link {
+      color: var(--miro-yellow);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    body.sand-miro .byok-notice a, body.sand-miro .inline-link { color: var(--miro-blue); }
+
+    /* 4-Genre System Selector Cards */
+    .genre-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .genre-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-miro-sm);
+    }
+    .genre-card:hover {
+      border-color: var(--miro-yellow);
+      background: var(--bg-elevated);
+      transform: translate(-1px, -1px);
+    }
+    .genre-card.active {
+      border: 2px solid #000000;
+      background: var(--miro-yellow);
+      color: #000000;
+      box-shadow: var(--shadow-miro);
+    }
+    .genre-card.active .genre-card-title,
+    .genre-card.active .genre-card-sub {
+      color: #000000;
+    }
+    .genre-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .genre-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .genre-card-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Two-column cards inside steps */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-miro-sm);
+    }
+    .info-card h4 {
+      font-size: 15px;
+      color: var(--miro-yellow);
+      margin-bottom: 11px;
+      font-weight: 800;
+    }
+    body.sand-miro .info-card h4 { color: var(--miro-blue); }
+
+    /* Sliders */
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #CC3333;
+      cursor: pointer;
+    }
+
+    /* Code / Prompt Output Box */
+    .code-box {
+      background: var(--bg-code);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #FFFFCC;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 300px;
+      overflow-y: auto;
+      line-height: 1.58;
+    }
+
+    /* Footer Navigation */
+    .panel-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1.5px dashed var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Modal for JSON & Guide */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 51, 0.8);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-strong);
+      border-top: 7px solid var(--miro-blue);
+      border-radius: var(--radius-xl);
+      max-width: 880px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 28px;
+      box-shadow: 8px 8px 0 #000000;
+      animation: panelFadeIn 0.2s ease;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed var(--border-subtle);
+      gap: 10px;
+    }
+
+    /* Guide Modal Tabs & Tables */
+    .guide-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .guide-tab-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .guide-tab-btn.active {
+      background: var(--miro-blue);
+      border-color: #000000;
+      color: #FFFFCC;
+      box-shadow: 2px 2px 0 #000000;
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 14px;
+      background: var(--bg-card);
+    }
+    .guide-table th, .guide-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .guide-table th {
+      background: var(--bg-panel);
+      color: var(--miro-yellow);
+      font-weight: 800;
+    }
+    body.sand-miro .guide-table th {
+      background: var(--miro-yellow-soft);
+      color: #333333;
+    }
+    .guide-step-list {
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--miro-green);
+      color: #FFFFCC;
+      border: 2px solid #000000;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-miro);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 1200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .tag-advanced {
+      font-size: 11.5px;
+      background: var(--miro-blue);
+      color: #FFFFCC;
+      border: 1.5px solid #000000;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+
+    /* Mobile Bottom Quick Stepper */
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 95;
+      background: var(--bg-panel);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 8px 10px;
+      box-shadow: var(--shadow-miro);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mobile-step-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .mobile-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mobile-dot[data-mstep="1"].active { background: #CC3333; color: #FFFFCC; border-color: #000000; }
+    .mobile-dot[data-mstep="2"].active { background: #3366CC; color: #FFFFCC; border-color: #000000; }
+    .mobile-dot[data-mstep="3"].active { background: #FFCC33; color: #000000; border-color: #000000; }
+    .mobile-dot[data-mstep="4"].active { background: #FF6633; color: #000000; border-color: #000000; }
+    .mobile-dot[data-mstep="5"].active { background: #339966; color: #FFFFCC; border-color: #000000; }
+
+    /* Warm Sand mode readability overrides for original inline styles */
+    body.sand-miro .main-panel [style*="color:#fff"],
+    body.sand-miro .main-panel [style*="color:#f3f3f3"] {
+      color: #333333 !important;
+    }
+    body.sand-miro .main-panel [style*="color:#a0a0a0"],
+    body.sand-miro .main-panel [style*="color:#aaa"],
+    body.sand-miro .main-panel [style*="color:#888"] {
+      color: #333300 !important;
+    }
+    body.sand-miro .main-panel [style*="color:#ffd6c4"],
+    body.sand-miro .main-panel [style*="color:#ffb08e"] {
+      color: #990000 !important;
+    }
+    body.sand-miro .main-panel [style*="background:#141414"],
+    body.sand-miro .main-panel [style*="background:#161616"],
+    body.sand-miro .main-panel [style*="background:#252525"] {
+      background: #CCCC99 !important;
+      border-color: #333333 !important;
+    }
+    body.sand-miro .main-panel [style*="linear-gradient(135deg, rgba(255,109,51"] {
+      background: #FFFF99 !important;
+      border: 1.5px solid #333333 !important;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .sidebar-nav-card {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(125px, 1fr));
+        overflow-x: auto;
+        padding: 8px;
+      }
+      .step-nav-btn { padding: 9px 10px; font-size: 13px; white-space: nowrap; }
+      .step-badge { display: none; }
+      .mode-tabs { grid-template-columns: repeat(2, 1fr); }
+      .genre-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .acoustic-metrics-bar { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 10px 10px 84px; }
+      .utility-bar { position: static; padding: 12px; }
+      .main-panel { padding: 18px 14px; border-radius: var(--radius-lg); }
+      .panel-title { font-size: 19px; }
+      .genre-cards-grid { grid-template-columns: 1fr; }
+      .mobile-bottom-bar { display: flex; }
+      .toast { bottom: 74px; right: 12px; left: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Top Sticky Miró Command Bar -->
+  <div class="utility-bar">
+    <div class="brand-badge">
+      <div class="miro-logo-mark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+          <circle cx="11" cy="12" r="5.5" fill="#CC3333" stroke="#000000" stroke-width="1.8"/>
+          <circle cx="24" cy="22" r="4.5" fill="#3366CC" stroke="#000000" stroke-width="1.8"/>
+          <path d="M7 25 C14 18, 20 15, 27 8" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M23 7 L25 11 M21 9 L27 9" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title-line">
+          <span>AI 跨界音樂元素工作站</span>
+          <span class="ver-pill">v33 米羅深藍網路安全色版</span>
+        </div>
+        <div class="brand-sub-line">216 標準網路安全色（Web-Safe）× 米羅原色操作引導 × 28 項深度音樂基因</div>
+      </div>
+    </div>
+    <div class="utility-actions">
+      <button class="btn-secondary" id="themeToggleBtn" onclick="toggleMiroTheme()" title="切換深藍星夜 / 暖沙網路安全色畫布">🏜️ 暖沙畫布</button>
+      <button class="btn-accent-outline" onclick="openGuideModal('prompt')">📖 使用指南 / 指令庫</button>
+      <button class="btn-secondary" onclick="openJsonModal()">🧬 JSON 匯入匯出</button>
+      <button class="btn-secondary" onclick="toggleAudioPreview()" id="audioBtn">🔊 試聽和聲動機</button>
+    </div>
+  </div>
+
+  <!-- Miró Web-Safe Color-Guided Operation Legend Bar -->
+  <div class="miro-legend-bar" aria-label="米羅網路安全色操作導引">
+    <span class="legend-title">🎨 網路安全色操作導引：</span>
+    <div class="legend-items">
+      <span class="legend-chip"><span class="l-dot red"></span>#CC3333 米羅紅＝執行／生成／下一步</span>
+      <span class="legend-chip"><span class="l-dot blue"></span>#3366CC 鈷藍＝AI 解析／樂理／指南</span>
+      <span class="legend-chip"><span class="l-dot yellow"></span>#FFCC33 太陽黃＝已選中／焦點</span>
+      <span class="legend-chip"><span class="l-dot green"></span>#339966 翠綠＝試聽／完成與輸出</span>
+    </div>
+  </div>
+
+  <!-- 4 Mode Tabs -->
+  <div class="mode-tabs" id="modeTabs">
+    <button class="mode-tab active" data-mode="lyric_basic" onclick="setMode('lyric_basic')">
+      <span>🎤 含歌詞初階</span>
+      <small>快速曲風與詞曲生成</small>
+    </button>
+    <button class="mode-tab" data-mode="inst_basic" onclick="setMode('inst_basic')">
+      <span>🎻 純音樂初階</span>
+      <small>四大體系純演奏配器</small>
+    </button>
+    <button class="mode-tab" data-mode="lyric_adv" onclick="setMode('lyric_adv')">
+      <span>🧠 含歌詞高階</span>
+      <small>音檔解析 ＋ 28 項全參數</small>
+    </button>
+    <button class="mode-tab" data-mode="inst_adv" onclick="setMode('inst_adv')">
+      <span>🎼 純音樂高階</span>
+      <small>音檔解析 ＋ 交響聲場</small>
+    </button>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="workspace-grid">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-nav-card">
+        <button class="step-nav-btn active" data-step="1" onclick="goStep(1)">
+          <span id="nav-label-1">1 構想與曲風元素</span>
+          <span class="step-badge">起點</span>
+        </button>
+        <button class="step-nav-btn" data-step="2" onclick="goStep(2)">
+          <span>2 曲風情緒與和聲</span>
+          <span class="step-badge" id="badge-step2">調性</span>
+        </button>
+        <button class="step-nav-btn" data-step="3" onclick="goStep(3)">
+          <span id="nav-label-3">3 人聲樂器與音場</span>
+          <span class="step-badge">配器</span>
+        </button>
+        <button class="step-nav-btn" data-step="4" onclick="goStep(4)">
+          <span id="nav-label-4">4 歌詞結構與格律</span>
+          <span class="step-badge" id="badge-step4">詞曲</span>
+        </button>
+        <button class="step-nav-btn" data-step="5" onclick="goStep(5)">
+          <span>5 輸出與 JSON 打包</span>
+          <span class="step-badge">完成</span>
+        </button>
+      </div>
+
+      <!-- Live DNA Monitor -->
+      <div class="dna-summary-box">
+        <div class="dna-summary-title">
+          <span>🧬 即時音樂元素快照</span>
+          <span id="modeLabelTag" style="font-size:11px; color:var(--text-secondary);">含歌詞初階</span>
+        </div>
+        <div class="dna-row"><span>音樂體系</span><span class="dna-val" id="sum-system">華語流行經典</span></div>
+        <div class="dna-row"><span>元素來源</span><span class="dna-val" id="sum-source">時代抒情大歌</span></div>
+        <div class="dna-row"><span>目標新歌名</span><span class="dna-val" id="sum-title">霓虹散場後</span></div>
+        <div class="dna-row"><span>速度 / 拍號</span><span class="dna-val" id="sum-tempo">92 BPM · 4/4</span></div>
+        <div class="dna-row"><span>調性和聲</span><span class="dna-val" id="sum-key">B大調轉關係小調</span></div>
+        <div class="dna-row"><span>核心音色</span><span class="dna-val" id="sum-vocal">女中低音/鋼琴弦樂</span></div>
+        <div class="dna-quick-actions">
+          <button class="btn-secondary" onclick="quickCopyStylePrompt()" title="隨時複製目前 28 項濃縮提示詞">📋 複製風格詞</button>
+          <button class="btn-miro-green" style="border-radius:10px; font-weight:700; cursor:pointer;" onclick="goStep(5)" title="直接跳到步驟 5 查看總覽與匯出">🚀 直達輸出</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Dynamic Panel -->
+    <main class="main-panel" id="panelContent">
+      <div style="padding: 24px; color: var(--text-secondary);">正在載入米羅網路安全色工作站...</div>
+    </main>
+  </div>
+</div>
+
+<!-- Mobile Sticky Bottom Navigation Bar -->
+<div class="mobile-bottom-bar" id="mobileBottomBar">
+  <button class="btn-secondary" style="padding:7px 11px; font-size:12.5px;" onclick="goStep(state.step - 1)">← 上步</button>
+  <div class="mobile-step-dots" id="mobileStepDots">
+    <button class="mobile-dot active" data-mstep="1" onclick="goStep(1)">1</button>
+    <button class="mobile-dot" data-mstep="2" onclick="goStep(2)">2</button>
+    <button class="mobile-dot" data-mstep="3" onclick="goStep(3)">3</button>
+    <button class="mobile-dot" data-mstep="4" onclick="goStep(4)">4</button>
+    <button class="mobile-dot" data-mstep="5" onclick="goStep(5)">5</button>
+  </div>
+  <button class="btn-primary" style="padding:7px 11px; font-size:12.5px;" onclick="goStep(state.step + 1)">下步 →</button>
+</div>
+
+<!-- JSON Import/Export Modal -->
+<div class="modal-backdrop" id="jsonModal" onclick="if(event.target===this) closeJsonModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="font-size:18px;">🧬 四大體系音樂元素 JSON 匯入 / 匯出</h3>
+      <button class="btn-secondary" onclick="closeJsonModal()">✕ 關閉</button>
+    </div>
+    <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">
+      可直接貼上由 Gemini 對話框產出的 JSON，或上傳本地 <code>.json</code> 檔，亦或一鍵切換載入「華語流行 / 韓國 K-Pop / 美國流行 / 古典樂」標準範本：
+    </p>
+    <div class="pill-group" style="margin-bottom:12px;">
+      <button class="btn-secondary" onclick="loadGenrePreset('mandopop', true)">🇹🇼 華語流行範本</button>
+      <button class="btn-secondary" onclick="loadGenrePreset('kpop', true)">🇰🇷 韓國 K-Pop 範本</button>
+      <button class="btn-secondary" onclick="loadGenrePreset('uspop', true)">🇺🇸 美國流行範本</button>
+      <button class="btn-secondary" onclick="loadGenrePreset('classical', true)">🎻 古典交響範本</button>
+      <label class="btn-secondary" style="cursor:pointer;">
+        📂 上傳本地 .json
+        <input type="file" accept=".json" style="display:none;" onchange="handleJsonFileUpload(event)" />
+      </label>
+    </div>
+    <textarea class="textarea-input" id="jsonEditorArea" style="font-family:var(--font-mono); font-size:12.5px; min-height:260px;"></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+      <button class="btn-secondary" onclick="downloadJsonFile()">⬇️ 下載此 JSON 檔</button>
+      <button class="btn-primary" onclick="applyJsonFromEditor()">✅ 套用此 JSON 元素至工作站</button>
+    </div>
+  </div>
+</div>
+
+<!-- Guide & Universal Prompts Modal -->
+<div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeGuideModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="font-size:18px;">📖 跨界音樂元素工作站｜完整使用指南與萬用指令庫</h3>
+      <button class="btn-secondary" onclick="closeGuideModal()">✕ 關閉</button>
+    </div>
+
+    <div class="guide-tabs">
+      <button class="guide-tab-btn active" id="gtab-prompt" onclick="switchGuideTab('prompt')">1. 萬用音樂元素提取指令（免 API Key 對話法）</button>
+      <button class="guide-tab-btn" id="gtab-apikey" onclick="switchGuideTab('apikey')">2. Gemini API Key 免費申請與模型說明</button>
+      <button class="guide-tab-btn" id="gtab-permissions" onclick="switchGuideTab('permissions')">3. 多人共用與功能權限一覽</button>
+    </div>
+
+    <div id="guideBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已更新</div>
+
+<script>
+  // =========================================================================
+  // 1. FOUR CORE MUSIC GENRE SYSTEMS & PRESETS
+  // =========================================================================
+  const GENRE_SYSTEMS = {
+    mandopop: {
+      id: "mandopop",
+      icon: "🇹🇼",
+      name: "華語流行經典",
+      enName: "Mandopop",
+      desc: "時代敘事抒情、R&B中國風、都會情歌",
+      defaultTitle: "霓虹散場後",
+      titlePool: [
+        "霓虹散場後", "末班車的月台", "半杯冷掉的茶", "舊戲院的微光", "雨落台北城",
+        "給十年前的信", "平行時空的你", "風吹過淡水河", "未寄出的明信片", "煙火熄滅之前"
+      ],
+      presets: [
+        {
+          id: "mando_ballad",
+          label: "時代抒情大歌（大調轉關係小調）",
+          eraAesthetics: "1980–1990年代黃金時代電影敘事抒情美學",
+          bpm: 92, timeSignature: "4/4 拍（Rubato 彈性律動）",
+          groovePocket: "延遲後拍（Laid-back）＋副歌前微漸慢（Ritardando）",
+          keyHarmony: "B 大調轉關係小調（Modal Mixture）",
+          chordProgression: "I - V/7 - vi - IV - ii7 - V7sus4 - V7",
+          harmonyTags: ["大調底色轉關係小調", "屬七和弦懸疑解決", "1645 經典流行進行", "五聲化抒情轉音"],
+          melodyContour: "主歌級進低迴（Stepwise）＋副歌大六度／八度戲劇跳進",
+          moods: ["深沉哀婉", "懷舊電影感", "克制深情", "宿命感"],
+          emotionalArc: "低吟壓抑 → 副歌八度爆發 → 尾奏留白餘韻",
+          vocalStyle: "女中低音（Contralto）絲絨胸聲＋延遲顫音",
+          vocalRange: "F#3 - E5（跨12度）",
+          chestRatio: 82, reverbLevel: 65,
+          vocalTechniques: "句尾延遲顫音（Delayed Vibrato）＋氣聲轉真聲過渡",
+          vocalDiction: "字頭圓潤飽滿、母音拉長共鳴、語氣貼近敘事口吻",
+          backingVocals: "副歌第二遍加入三度／六度溫暖女聲合音鋪底",
+          leadInstrument: "獨奏小提琴（深情揉弦與滑音）＆ 史坦威平台鋼琴",
+          playingArticulation: "連奏長線條（Legato）＋句尾漸弱（Morendo）呼吸感",
+          counterMelody: "長笛與大提琴在主旋律句尾進行對位應答",
+          instruments: ["原聲平台鋼琴", "獨奏小提琴（滑音）", "大型弦樂群", "長笛（句尾點綴）", "爵士鼓（吊鈸滾奏）", "溫暖電貝斯"],
+          bassAndPercussion: "溫暖電貝斯長音支撐 ＋ 吊鈸滾奏與輕刷軍鼓",
+          arrangementDensity: "前奏稀疏（2軌）→ 主歌中度（4軌）→ 副歌滿編（8軌）",
+          mixingStyle: "80–90年代類比盤帶暖聲＋板式殘響（Plate Reverb）",
+          stereoImaging: "主奏居中貼耳，弦樂群左右極寬包覆，木管偏右點綴",
+          dynamicContrast: "寬動態範圍（pp 細語至 ff 管弦齊奏，約 14 dB 落差）",
+          formStructure: ["前奏 Intro（小提琴悲歌）", "主歌 A1（低音敘事對仗）", "主歌 A2（情緒累積）", "副歌 B1（高音八度跳進）", "間奏 Interlude", "副歌 B2（全弦樂張力）", "副歌再現 B'（漸弱收束）", "尾奏 Outro"],
+          sectionTimeline: "0:00 前奏8小節 → 0:24 主歌16小節 → 1:05 副歌16小節 → 1:48 間奏 → 2:10 副歌B2 → 3:05 尾奏",
+          hookAndMotif: "前奏小提琴四音下行嘆息動機貫穿全曲過門",
+          climaxDesign: "2:35 處升半音轉調＋全弦樂齊奏與定音鼓滾奏推向最高潮",
+          lyricPattern: "主歌四字/三字對仗排比 ＋ 副歌長句抒情爆發（押韻：ou / ie / ang）",
+          rhymeAndProsody: "主歌押 ie / ang 韻，副歌開口音（a / an）利於高音共鳴",
+          sampleSeedLyrics: "踩不完 街燈明滅\n看不盡 人潮更迭\n喝不乾 昨夜微醺的咖啡\n\n我也曾 沉醉 在星光滿天\n像飛舞在夜空的蝴蝶\n我也曾 心碎 在轉身瞬間\n獨自走過微涼的長街"
+        },
+        {
+          id: "mando_chinese_rnb",
+          label: "新國風 R&B（五聲音階＋現代節拍）",
+          eraAesthetics: "2020年代東方新國風跨界 R&B 都會美學",
+          bpm: 84, timeSignature: "4/4 拍（R&B 切分律動）",
+          groovePocket: "十六分音符微切分搖擺（16th-note Swing）＋808 滑音貼合",
+          keyHarmony: "D 宮調式（五聲音階＋九和弦潤色）",
+          chordProgression: "Imaj9 - vi7 - IVmaj7 - V13sus4 - iii7 - vi9",
+          harmonyTags: ["中國五聲音階旋律", "當代 R&B 九和弦", "4-3-2-1 下行低音線", "古今跨界轉調"],
+          melodyContour: "五聲音階級進繞樑＋戲曲腔調裝飾音滑轉",
+          moods: ["詩意唯美", "雅緻微涼", "古今交錯", "細膩含蓄"],
+          emotionalArc: "古箏清冷開場 → 主歌輕盈律動 → 副歌五聲華彩交織",
+          vocalStyle: "氣聲 R&B 轉音（Melisma）＋戲曲韻味咬字",
+          vocalRange: "A3 - F5",
+          chestRatio: 55, reverbLevel: 55,
+          vocalTechniques: "假音氣聲轉換（Falsetto Break）＋五聲音階快速轉音",
+          vocalDiction: "古典詩詞韻腳輕盈點綴、尾音氣聲自然消散",
+          backingVocals: "現代 R&B 密集三聲部和聲墊底＋遠景戲腔和鳴",
+          leadInstrument: "古箏（輪指與泛音）＆ 竹笛（氣息感獨奏）",
+          playingArticulation: "古箏左手按滑音揉弦 ＋ 電鋼琴輕柔切分和弦",
+          counterMelody: "竹笛與原聲木吉他分解和弦在副歌間隙對答",
+          instruments: ["古箏輪指", "竹笛／簫", "電鋼琴 Rhodes", "808 次低音", "現代 R&B 鼓組", "原聲木吉他"],
+          bassAndPercussion: "深沉 808 次低音滑音 ＋ 顆粒感 Rimshot 邊擊節奏",
+          arrangementDensity: "前奏極簡（古箏獨奏）→ 主歌中度（4軌）→ 副歌豐滿（7軌）",
+          mixingStyle: "現代高清人聲貼耳混音＋古樂器立體聲場",
+          stereoImaging: "人聲與 808 居中鎖定，古箏左右聲道泛音流動，竹笛偏左",
+          dynamicContrast: "中高動態控制（mp 細膩敘事至 f 現代節拍律動，約 10 dB）",
+          formStructure: ["前奏 Intro（古箏泛音）", "主歌 A1（輕快敘事）", "導歌 Pre-Chorus（弦樂鋪墊）", "副歌 B1（五聲高音鉤子）", "間奏（竹笛對話）", "副歌 B2", "尾奏 Outro"],
+          sectionTimeline: "0:00 前奏4小節 → 0:12 主歌16小節 → 0:56 導歌8小節 → 1:18 副歌16小節 → 2:02 竹笛間奏",
+          hookAndMotif: "古箏五聲音階泛音動機與副歌假音轉音 Hook 雙重呼應",
+          climaxDesign: "末段副歌拔高八度轉音＋竹笛與現代鼓組齊鳴",
+          lyricPattern: "古典意象融合現代口語（押韻：ian / ue / feng）",
+          rhymeAndProsody: "押 ian / ue 細膩韻母，句尾保留呼吸留白空間",
+          sampleSeedLyrics: "青石板 沾了微雨\n屋簷下 風鈴輕語\n翻開了 泛黃詩集第幾頁\n\n月光落 在你指尖\n像千年未變的誓言\n紅塵裡 誰又為誰留戀"
+        }
+      ],
+      themeCategories: {
+        "都會夜色": ["霓虹", "末班車", "微醺", "雨夜", "舊戲院", "街角咖啡", "路燈", "深夜廣播"],
+        "離別記憶": ["散場", "老照片", "未寄出的信", "車站月台", "背影", "時光膠囊", "褪色", "重逢"],
+        "古典詩意": ["青石板", "煙雨", "竹林", "明月", "長安", "折柳", "紙傘", "紅塵"],
+        "人生感悟": ["倔強", "孤勇", "歲月", "微光", "成長", "釋懷", "奔赴", "初心"]
+      }
+    },
+
+    kpop: {
+      id: "kpop",
+      icon: "🇰🇷",
+      name: "韓國 K-Pop",
+      enName: "Korean K-Pop",
+      desc: "高能量舞曲、Y2K NewJeans風、Girl Crush、戲劇化轉調",
+      defaultTitle: "NEON MIRAGE (신기루)（中文：霓虹海市蜃樓）",
+      titlePool: [
+        "NEON MIRAGE (신기루)（中文：霓虹海市蜃樓）",
+        "VELVET POISON（中文：絲絨毒藥）",
+        "MIDNIGHT SEOUL (새벽 두 시)（中文：凌晨兩點的首爾）",
+        "GLITCH HEART（中文：錯頻心跳）",
+        "CYBER BUTTERFLY（中文：賽博蝴蝶）",
+        "ECLIPSE PROTOCOL（中文：日蝕協定）",
+        "SUGAR RUSH (달콤한 함정)（中文：甜蜜陷阱）",
+        "AFTERGLOW 1999（中文：1999 餘暉）",
+        "STARLIGHT ECHO (별빛의 메아리)（中文：星光回音）",
+        "LOVE DIVE INTO YOU（中文：愛意潛入）"
+      ],
+      presets: [
+        {
+          id: "kpop_girlcrush",
+          label: "Girl Crush / 暗黑史詩舞曲（EDM＋管弦重擊）",
+          eraAesthetics: "2023–2026 四代／五代 K-Pop 暗黑賽博史詩舞曲美學",
+          bpm: 128, timeSignature: "4/4 拍（Four-on-the-Floor＋Trap 切換）",
+          groovePocket: "精準量化重拍（Hard Quantized）＋副歌 Anti-Drop 半速抽離",
+          keyHarmony: "F# 弗里吉亞調式（Phrygian Dominant）",
+          chordProgression: "i - bII - i - bvii - bVI - V7alt",
+          harmonyTags: ["弗里吉亞異國半音張力", "Anti-Drop 極簡重低音", "Pre-Chorus 戲劇升調", "Dance Break 變拍衝擊"],
+          melodyContour: "主歌低音饒舌切分 ＋ 導歌階梯式急升 ＋ 副歌洗腦單音 Hook",
+          moods: ["霸氣自信", "未來賽博感", "戲劇反轉", "高能量爆發"],
+          emotionalArc: "暗黑低音潛行 → 導歌急劇拉升 → Anti-Drop 反轉重擊 → 終極高音炸裂",
+          vocalStyle: "高音 Belting 爆發＋冷豔態度 Rap＋多聲部和聲疊錄",
+          vocalRange: "G3 - G5（含海豚音點綴）",
+          chestRatio: 65, reverbLevel: 40,
+          vocalTechniques: "強混聲高音 Belting ＋ 雙倍速切分 Rap ＋ 氣聲耳語對比",
+          vocalDiction: "韓英雙語爆發性子音重擊（Punchy Consonants）",
+          backingVocals: "四人／五人齊唱 Gang Vocals ＋ 高八度主唱 Ad-lib 疊錄",
+          leadInstrument: "超鋸齒波合成器（Supersaw）＆ 史詩銅管齊奏",
+          playingArticulation: "極致側鏈壓縮呼吸感（Sidechain Pumping）＋斷奏重擊",
+          counterMelody: "高頻人聲切片（Vocal Chops）與撥弦合成器 Pluck 交錯",
+          instruments: ["超鋸齒波合成器（Supersaw）", "失真 808 重低音", "工業風重擊鼓組", "史詩銅管齊奏", "撥弦合成器 Pluck", "人聲切片 Vocal Chops"],
+          bassAndPercussion: "飽滿失真 808 次低音 ＋ 工業風金屬打擊與 Trap 滾奏 Hi-Hat",
+          arrangementDensity: "前奏Hook（3軌）→ 導歌抽空（2軌）→ 副歌與Dance Break滿編（12軌）",
+          mixingStyle: "高響度現代母帶壓縮（-6 LUFS）＋極寬立體聲合成器",
+          stereoImaging: "808 與底鼓單聲道極致凝聚，Supersaw 合成器與人聲切片極寬環繞",
+          dynamicContrast: "戲劇化段落反差（導歌極簡留白至 Dance Break 全頻轟炸，約 12 dB）",
+          formStructure: ["前奏 Intro（標誌性音效 Hook）", "主歌 Verse 1（酷感低音）", "饒舌段 Rap Verse（高速切分）", "導歌 Pre-Chorus（情緒懸吊）", "副歌 Chorus（洗腦英文 Hook）", "舞蹈間奏 Dance Break（Half-time 重擊）", "高潮橋段 Bridge（主唱高音飆唱）", "終極副歌 Final Chorus"],
+          sectionTimeline: "0:00 Intro 8小節 → 0:15 Verse/Rap 16小節 → 0:45 Pre-Chorus → 1:00 Chorus → 1:45 Dance Break → 2:15 Bridge 高音",
+          hookAndMotif: "開場標誌性異國合成器 Riff 與副歌洗腦英文標題 Hook",
+          climaxDesign: "Bridge 兩段式高音 Belting 接無伴奏停頓，瞬間引爆終極雙倍節奏副歌",
+          lyricPattern: "韓文敘事主歌 ＋ 英文洗腦副歌 Hook ＋ 雙語節奏 Rap（A-A-B-B 韻腳）",
+          rhymeAndProsody: "高頻爆破音節與英文雙音節 Hook 強烈押韻（tonight / borderline / dive in）",
+          sampleSeedLyrics: "어둠 속에 번지는 spotlight\n숨길 수 없는 나의 borderline\n멈추지 마 더 깊이 dive in\n\n[Chorus]\nBreak the rules, feel the rush tonight\nWe're shining like a neon mirage\n빛나는 순간을 잡아봐\nNo turning back, we own the night"
+        },
+        {
+          id: "kpop_y2k",
+          label: "Y2K 復古輕快 / UK Garage 碎拍（NewJeans 風格）",
+          eraAesthetics: "1990年代末 Y2K 復古千禧年＋現代 UK Garage 清新美學",
+          bpm: 132, timeSignature: "4/4 拍（UK Garage 2-Step 碎拍）",
+          groovePocket: "跳躍式 2-Step 切分碎拍（Syncopated Skip）＋輕盈前進感",
+          keyHarmony: "A 大調／F# 小調（爵士七和弦與九和弦循環）",
+          chordProgression: "IVmaj9 - iii7 - vi9 - ii7 - V13sus4",
+          harmonyTags: ["Maj9 / Min9 夢幻爵士和弦", "2-Step 碎拍切分律動", "無壓力循環和聲", "清甜雙聲部齊唱"],
+          melodyContour: "輕快流暢的五聲與七和弦音階跳躍，無厚重高音壓迫感",
+          moods: ["青春悸動", "Y2K 復古夢幻", "輕盈通透", "清新微甜"],
+          emotionalArc: "碎拍輕盈開場 → 青春少女敘事 → 副歌循環洗腦律動 → 夢幻漸弱尾奏",
+          vocalStyle: "自然氣聲吟唱（Breathy Natural Vocal）＋無修飾清新和聲",
+          vocalRange: "A3 - D5",
+          chestRatio: 40, reverbLevel: 50,
+          vocalTechniques: "純淨無刻意顫音的少女氣聲（Airy Head-Mix）＋輕巧滑音",
+          vocalDiction: "韓英自然日常對話語氣，保留換氣聲增加親密貼耳感",
+          backingVocals: "清新雙聲部齊唱（Unison Doubling）＋高八度氣聲疊合",
+          leadInstrument: "夢幻電鋼琴 Rhodes ＆ 復古 FM 合成器貝斯",
+          playingArticulation: "電鋼琴柔和延音和弦 ＋ 碎拍鼓組清脆閉合鈸（Closed Hi-Hat）",
+          counterMelody: "清亮合唱電吉他（Chorus Guitar）與卡帶Lo-Fi音效點綴",
+          instruments: ["UK Garage 碎拍鼓組", "夢幻電鋼琴 Rhodes", "復古 FM 合成器貝斯", "清亮合唱電吉他", "卡帶沙沙聲 Lo-Fi 質感"],
+          bassAndPercussion: "彈性 FM 合成器次低音 ＋ 高速跳躍 UK Garage 2-Step 碎拍鼓點",
+          arrangementDensity: "全程保持通透中低密度（4–6軌），留出充足空間給人聲與碎拍呼吸",
+          mixingStyle: "自然動態溫潤混音＋90年代 R&B 復古空間感",
+          stereoImaging: "人聲貼近中央，電鋼琴與合唱吉他溫暖包覆中景，碎拍鈸片左右跳動",
+          dynamicContrast: "平滑流暢的律動起伏（mp 至 mf，保持輕鬆耐聽的動態曲線）",
+          formStructure: ["前奏 Intro（碎拍鼓點進場）", "主歌 Verse 1", "副歌 Chorus 1（記憶點旋律）", "主歌 Verse 2", "副歌 Chorus 2", "橋段 Bridge（人聲清唱疊合）", "尾奏 Outro（漸弱碎拍）"],
+          sectionTimeline: "0:00 Intro 8小節 → 0:14 Verse 16小節 → 0:43 Chorus 16小節 → 1:40 Bridge 清唱 → 2:10 Outro",
+          hookAndMotif: "開場標誌性 2-Step 碎拍節奏型與副歌重複英文短句 Hook",
+          climaxDesign: "Bridge 抽掉鼓組僅留多聲部清唱合音，隨後碎拍與 FM 貝斯溫柔回歸",
+          lyricPattern: "韓英夾雜口語少女心事 ＋ 重複洗腦音節 Hook（如：Oh my, oh my）",
+          rhymeAndProsody: "短促輕快的單音節英文韻腳與韓語母音自然銜接（breeze / freeze / more）",
+          sampleSeedLyrics: "창문 너머 불어오는 breeze\n너의 이름만 떠올려도 freeze\n설레는 맘을 감출 수 없어\n\n[Chorus]\nTell me what you're waiting for\n두근거리는 heart beat more\n이 밤이 지나가기 전에\n너에게 달려갈게 right now"
+        }
+      ],
+      themeCategories: {
+        "Y2K 青春悸動": ["心動訊號", "首爾凌晨", "耳機分享", "復古相機", "汽水氣泡", "夏夜操場", "秘密日記"],
+        "賽博未來感": ["全息投影", "霓虹幻影", "數據風暴", "引力失重", "午夜超跑", "鏡像迷宮", "覺醒"],
+        "自信魅力": ["聚光燈", "皇冠", "無所畏懼", "打破規則", "紅毯", "致命吸引", "主場"],
+        "夢幻暗黑": ["月蝕", "黑天鵝", "玫瑰荊棘", "午夜鐘聲", "迷霧森林", "水晶球", "催眠"]
+      }
+    },
+
+    uspop: {
+      id: "uspop",
+      icon: "🇺🇸",
+      name: "美國流行音樂",
+      enName: "US Pop & R&B",
+      desc: "Billboard 冠軍流行、80s Synth-Pop、當代 R&B、民謠流行",
+      defaultTitle: "CHASING CALIFORNIA LIGHTS",
+      titlePool: [
+        "CHASING CALIFORNIA LIGHTS", "VELVET HIGHWAY", "3AM IN BROOKLYN", "PAPER CROWN",
+        "ELECTRIC SUMMER", "GHOST IN THE STEREO", "GOLDEN HOUR DRIVE", "STATIC & GOLD"
+      ],
+      presets: [
+        {
+          id: "uspop_synth",
+          label: "80s 復古合成器流行（The Weeknd / Dua Lipa 風）",
+          eraAesthetics: "1980年代復古未來主義 Synth-Pop／現代 Billboard 舞曲美學",
+          bpm: 118, timeSignature: "4/4 拍（Disco-Pop 律動）",
+          groovePocket: "穩健四四拍舞曲推進（Driving Four-on-the-Floor）＋八度跳躍放克律動",
+          keyHarmony: "F 小調（F Minor 經典四和弦 vi-IV-I-V 變體）",
+          chordProgression: "i - bVI - bIII - bVII（Fm - Db - Ab - Eb）",
+          harmonyTags: ["I-V-vi-IV 冠軍四和弦", "80s 類比合成器琶音", "八度跳躍放克貝斯", "副歌大開大闔和聲"],
+          melodyContour: "主歌中音域緊湊敘事 ＋ 副歌高音域寬廣長線條爆發",
+          moods: ["午夜馳騁", "復古摩登", "微醺狂歡", "都會浪漫"],
+          emotionalArc: "類比合成器夜色鋪陳 → 導歌鼓點推進 → 副歌霓虹全開狂歡",
+          vocalStyle: "流行真假音流暢切換（Falsetto Flip）＋俐落切分咬字",
+          vocalRange: "G3 - F5",
+          chestRatio: 60, reverbLevel: 58,
+          vocalTechniques: "真假音瞬間翻轉（Falsetto Flip）＋80年代復古磁帶延遲（Tape Delay）",
+          vocalDiction: "美式英語俐落子音切分、母音明亮開放",
+          backingVocals: "80年代復古聲碼器（Vocoder）和聲 ＋ 副歌寬廣八度疊錄",
+          leadInstrument: "Juno-106 復古類比合成器 ＆ 閃亮合成器銅管",
+          playingArticulation: "十六分音符持續琶音（Arpeggiator）＋放克切分電吉他掃弦",
+          counterMelody: "閃亮合成器銅管 Riff 在副歌句尾進行標誌性應答",
+          instruments: ["Juno-106 復古合成器", "放克電貝斯（Slap/Finger）", "門控殘響軍鼓（Gated Reverb Snare）", "切分節奏電吉他", "閃亮合成器銅管"],
+          bassAndPercussion: "八度跳躍類比合成器貝斯 ＋ 80年代門控殘響軍鼓（Gated Reverb）",
+          arrangementDensity: "前奏琶音（3軌）→ 主歌律動（5軌）→ 副歌滿編舞曲（9軌）",
+          mixingStyle: "現代超清低頻＋80年代門控殘響（Gated Reverb）空間感",
+          stereoImaging: "主唱與底鼓居中紮實，合成器琶音與切分吉他左右鏡像對稱",
+          dynamicContrast: "高能量舞曲推進（mf 主歌至 ff 副歌爆發，約 11 dB 落差）",
+          formStructure: ["前奏 Intro（合成器琶音）", "主歌 Verse 1", "導歌 Pre-Chorus（鼓點漸強）", "副歌 Chorus（全開復古舞曲）", "主歌 Verse 2", "副歌 Chorus", "橋段 Bridge（合成器 Solo）", "終極副歌 Outro"],
+          sectionTimeline: "0:00 Intro 8小節 → 0:16 Verse 16小節 → 0:48 Pre-Chorus 8小節 → 1:05 Chorus 16小節 → 2:10 Synth Solo",
+          hookAndMotif: "貫穿全曲的 Juno-106 十六分音符類比合成器琶音動機",
+          climaxDesign: "Bridge 復古類比合成器獨奏 Solo 攀升至最高音，直接銜接最後兩遍滿編副歌",
+          lyricPattern: "美式直白敘事意象 ＋ 朗朗上口副歌押韻（ABAB / AABB 韻式）",
+          rhymeAndProsody: "長母音（night / lights / time / fade）配合副歌長音高音延展",
+          sampleSeedLyrics: "Headlights cutting through the midnight rain\nRadio playing that familiar strain\nWe got nowhere left to hide tonight\n\n[Chorus]\nWe're chasing California lights\nBurning fast on the edge of time\nHold me close till the morning fades\nDancing out of the midnight shade"
+        },
+        {
+          id: "uspop_rnb",
+          label: "當代另類 R&B / 靈魂流行（SZA / Bruno Mars 風）",
+          eraAesthetics: "2020年代當代另類 R&B 與 70年代復古靈魂樂融合美學",
+          bpm: 78, timeSignature: "4/4 拍（慵懶 Swing 搖擺感）",
+          groovePocket: "極度慵懶延遲拍點（Heavy Laid-back Pocket / Dilla Feel）",
+          keyHarmony: "Eb 大調（Maj7 / Min11 豐富延伸和弦）",
+          chordProgression: "IVmaj9 - iii7 - ii11 - Imaj9 - VI7alt",
+          harmonyTags: ["九和弦與十一和弦色彩", "爵士藍調經過音", "延遲拍點（Laid-back Groove）", "福音式多層和聲疊錄"],
+          melodyContour: "自由即興的爵士藍調音階游走 ＋ 副歌真摯情感爬升",
+          moods: ["慵懶性感", "深夜告白", "真摯靈魂", "微醺放鬆"],
+          emotionalArc: "深夜電鋼琴私語 → 主歌親密獨白 → 副歌靈魂共鳴 → 即興轉音尾奏",
+          vocalStyle: "絲滑轉音（Vocal Runs）＋耳語氣聲＋濃厚靈魂共鳴",
+          vocalRange: "F3 - G5",
+          chestRatio: 72, reverbLevel: 48,
+          vocalTechniques: "福音式複雜轉音（Gospel Melisma）＋耳語氣聲與胸聲無縫切換",
+          vocalDiction: "美式口語連讀、隨性微拖拍的深夜對話感",
+          backingVocals: "福音式六聲部濃郁和聲墊底 ＋ 尾奏雙軌即興 Ad-lib 交織",
+          leadInstrument: "Fender Rhodes 電鋼琴 ＆ 指彈爵士電吉他",
+          playingArticulation: "電鋼琴溫暖顫音（Tremolo）＋吉他滑音與泛音點綴",
+          counterMelody: "室內弦樂四重奏與溫暖貝斯在人聲空隙進行低迴應答",
+          instruments: ["Fender Rhodes 電鋼琴", "Warm Analog Bass", "指彈爵士電吉他", "黑膠底噪與脆響軍鼓", "弦樂四重奏點綴"],
+          bassAndPercussion: "圓潤類比指彈貝斯 ＋ 帶黑膠底噪的脆響 Lo-Fi 軍鼓",
+          arrangementDensity: "全程保持親密溫暖的中度織體（4–6軌），突出人聲細節",
+          mixingStyle: "溫暖類比飽和度（Tape Saturation）＋貼耳親密人聲",
+          stereoImaging: "人聲極致貼耳居中，Rhodes 電鋼琴立體聲顫音左右搖曳",
+          dynamicContrast: "細膩柔和的動態起伏（pp 耳語至 mf 靈魂合唱，約 9 dB）",
+          formStructure: ["前奏 Intro（電鋼琴和弦）", "主歌 Verse 1", "副歌 Chorus 1", "主歌 Verse 2（節奏加深）", "副歌 Chorus 2", "即興轉音尾奏 Ad-lib Outro"],
+          sectionTimeline: "0:00 Intro 4小節 → 0:12 Verse 16小節 → 1:01 Chorus 16小節 → 1:50 Verse 2 → 2:38 Ad-lib Outro",
+          hookAndMotif: "Fender Rhodes 十一和弦進行與副歌開頭長音情感呼喚",
+          climaxDesign: "尾奏 Ad-lib Outro 多層福音和聲疊加與主唱高音即興轉音交織",
+          lyricPattern: "內心獨白式美式英文詩句 ＋ 靈魂樂即興重複句",
+          rhymeAndProsody: "口語內韻（Internal Rhyme）與柔和尾韻（chair / everywhere / longer / closer）",
+          sampleSeedLyrics: "3AM and your jacket's still on my chair\nCoffee's cold but your scent is everywhere\nWhy do we always talk in circles when it hurts?\n\n[Chorus]\nSay you'll stay just a little while longer\nEvery heartbeat pulling me in closer\nIn the quiet of this Brooklyn room\nI'm still falling right back to you"
+        }
+      ],
+      themeCategories: {
+        "公路與城市": ["California", "Brooklyn", "Midnight Highway", "Neon Motel", "Sunset Blvd", "Rooftop", "Rainy Cab"],
+        "愛情張力": ["Heartbreak", "Velvet", "Gravity", "Déjà Vu", "Bittersweet", "Afterhours", "Magnetic"],
+        "自我與自由": ["Paper Crown", "Wildfire", "Golden Hour", "Unstoppable", "Stardust", "Mirage", "Phoenix"],
+        "派對與夜生活": ["Disco Ball", "Champagne", "Stereo", "Electric", "Slow Dance", "Afterparty", "Flashlight"]
+      }
+    },
+
+    classical: {
+      id: "classical",
+      icon: "🎻",
+      name: "古典交響與室內樂",
+      enName: "Classical Music",
+      desc: "浪漫派協奏曲、巴洛克對位、印象派鋼琴、美聲詠嘆調",
+      defaultTitle: "夜曲 Op.27 No.2：月下海潮",
+      titlePool: [
+        "夜曲 Op.27 No.2：月下海潮", "d小調悲劇序曲（Tragic Overture）", "秋日薩拉班德舞曲",
+        "極光下的大提琴協奏曲", "威尼斯水影印象詩", "星辰與深淵交響詩", "聖母悼歌變奏曲"
+      ],
+      presets: [
+        {
+          id: "class_romantic",
+          label: "浪漫派交響詩 / 鋼琴協奏曲（拉赫曼尼諾夫／蕭邦風）",
+          eraAesthetics: "19世紀晚期浪漫主義交響與鋼琴協奏曲輝煌美學",
+          bpm: 66, timeSignature: "3/4 拍 或 4/4 拍（Adagio 慢板彈性速度）",
+          groovePocket: "高度自由的浪漫派彈性速度（Tempo Rubato）與呼吸漸慢",
+          keyHarmony: "C# 小調轉 Db 大調（半音階轉調與減七和弦）",
+          chordProgression: "i - iv6 - N6（拿坡里六和弦）- V7/V - V7 - I（同主音大調輝煌解決）",
+          harmonyTags: ["半音階和聲遊走", "減七和弦戲劇張力", "拿坡里六和弦（Neapolitan 6th）", "關係大調輝煌轉折"],
+          melodyContour: "綿延不絕的歌唱性寬廣長線條（Cantabile）與深情八度大跳",
+          moods: ["史詩悲壯", "深邃詩意", "戲劇衝突", "崇高輝煌"],
+          emotionalArc: "低音弦樂陰鬱低語 → 抒情主題展開 → 華彩炫技風暴 → 全樂團輝煌昇華",
+          vocalStyle: "戲劇女高音 / 次女高音美聲（Bel Canto Operatic）",
+          vocalRange: "A3 - C6（美聲全音域）",
+          chestRatio: 70, reverbLevel: 85,
+          vocalTechniques: "義大利傳統美聲連音（Legato）＋戲劇性高音共鳴與弱音控制（Messa di Voce）",
+          vocalDiction: "義大利文／拉丁文母音純淨共鳴，子音清晰穿透交響樂團",
+          backingVocals: "必要時加入交響混聲合唱團（Symphonic Choir）營造神聖史詩感",
+          leadInstrument: "史坦威平台鋼琴獨奏 ＆ 全編制交響弦樂團",
+          playingArticulation: "鋼琴深沉踏板共鳴與瀑布式琶音 ＋ 弦樂全弓深情揉弦（Espressivo）",
+          counterMelody: "法國號與雙簧管在鋼琴與弦樂主旋律之間進行英雄式與哀婉式對位",
+          instruments: ["史坦威平台鋼琴獨奏", "全編制交響弦樂團", "法國號（French Horn）", "雙簧管（Oboe 哀婉獨奏）", "定音鼓（Timpani 滾奏）", "豎琴琶音"],
+          bassAndPercussion: "低音大提琴深沉撥奏與長音 ＋ 定音鼓（Timpani）戲劇性滾奏與鈸擊",
+          arrangementDensity: "從獨奏鋼琴與單簧管（2聲部）層層疊加至完整 60 人交響樂團齊奏",
+          mixingStyle: "維也納金色大廳自然堂音（Concert Hall Natural Acoustic）",
+          stereoImaging: "標準交響樂團舞台擺位（第一小提琴左、大提琴右、銅管打擊居中後方）",
+          dynamicContrast: "極致交響動態跨度（ppp 極弱耳語至 fff 全樂團轟鳴，超過 22 dB）",
+          formStructure: ["序奏 Introduzione（低音弦樂陰鬱鋪陳）", "呈示部第一主題（抒情長線條旋律）", "發展部 Development（半音轉調與對位衝突）", "華彩樂段 Cadenza（獨奏炫技爆發）", "再現部 Recapitulation（全樂團輝煌齊奏）", "尾聲 Coda（漸弱歸於寧靜）"],
+          sectionTimeline: "0:00 序奏 → 0:35 第一主題呈示 → 1:30 發展部衝突 → 2:20 獨奏華彩 → 2:55 再現部齊奏 → 3:40 尾聲",
+          hookAndMotif: "由四個半音下行構成的「命運嘆息動機」貫穿全曲所有轉調變奏",
+          climaxDesign: "華彩樂段結束後，轉入 Db 大調，全弦樂八度齊奏與法國號齊鳴推向崇高頂點",
+          lyricPattern: "義大利文／拉丁文美聲詠嘆調詩體（附中文意譯對照）",
+          rhymeAndProsody: "義大利文開放母音（a / o / e）利於美聲共鳴穿透音樂廳空間",
+          sampleSeedLyrics: "[Recitativo - 宣敘調]\nNella notte silenziosa, il vento sussurra il tuo nome,\n(在寂靜的夜裡，微風低語著你的名字，)\n\n[Aria - 詠嘆調]\nO luna d'argento, porta via il mio dolore,\n(啊，銀色的月亮，帶走我的哀傷吧，)\nCome un'onda eterna che torna al mare,\n(如同永恆的波浪終將回歸大海，)\nL'anima mia canta nell'ombra e nella luce.\n(我的靈魂在暗影與光芒中歌唱。)"
+        },
+        {
+          id: "class_baroque",
+          label: "巴洛克室內樂與賦格（巴赫／韋瓦第風）",
+          eraAesthetics: "18世紀巴洛克時期宮廷室內樂與複音對位建築美學",
+          bpm: 108, timeSignature: "4/4 拍（Allegro 活力規律律動）",
+          groovePocket: "精準恆定的巴洛克機械律動（Motoric Rhythm）與清晰節拍重音",
+          keyHarmony: "D 小調（嚴謹對位法與數字低音 Basso Continuo）",
+          chordProgression: "i - V6 - i - iv - VII - III - VI - ii°6 - V - I（皮卡第三度大調終止）",
+          harmonyTags: ["卡農與賦格對位（Fugue）", "數字低音持續推進", "模進（Sequence）層層推升", "皮卡第三度終止式"],
+          melodyContour: "十六分音符持續流動的裝飾音型（Ornamentation）與嚴謹主題模進",
+          moods: ["莊嚴理性", "建築般精密", "莊重輝煌", "靈動跳躍"],
+          emotionalArc: "單聲部主題呈示 → 四聲部賦格層層交織 → 密接和應緊湊推升 → 莊嚴終止",
+          vocalStyle: "巴洛克清亮花腔美聲（Baroque Coloratura）",
+          vocalRange: "C4 - A5",
+          chestRatio: 50, reverbLevel: 72,
+          vocalTechniques: "純淨直音（Straight Tone）接花腔快速音階跑動（Coloratura Runs）",
+          vocalDiction: "拉丁文聖詠清晰顆粒感咬字，與大鍵琴撥弦節奏同步",
+          backingVocals: "室內巴洛克四部合唱（SATB）對位應答",
+          leadInstrument: "大鍵琴（Harpsichord）＆ 巴洛克小提琴獨奏",
+          playingArticulation: "分奏短促顆粒感（Non-legato / Détaché）＋顫音與迴音裝飾奏",
+          counterMelody: "大提琴與低音管執行數字低音（Basso Continuo），各弦樂聲部獨立對位",
+          instruments: ["大鍵琴（Harpsichord）", "巴洛克小提琴獨奏", "大提琴數字低音", "低音管（Bassoon）", "室內弦樂團"],
+          bassAndPercussion: "大提琴與低音管持續推進的數字低音線條（無現代打擊樂器）",
+          arrangementDensity: "從單聲部逐漸疊加至四聲部獨立複音對位（4–5個精純聲部）",
+          mixingStyle: "歐洲古教堂／巴洛克宮廷室內樂自然殘響",
+          stereoImaging: "室內樂半圓形親密擺位，小提琴與大鍵琴左右清晰對話",
+          dynamicContrast: "巴洛克特有的階梯式力度對比（Terraced Dynamics，f 與 p 明確切換）",
+          formStructure: ["主題呈示 Subject（大鍵琴與小提琴卡農）", "對題展開 Counter-subject", "發展段 Episode（模進轉調）", "密接和應 Stretto（聲部緊密交織）", "終止式 Coda（莊嚴和弦解決）"],
+          sectionTimeline: "0:00 主題呈示 → 0:25 對題展開 → 1:05 模進發展段 → 1:50 密接和應高潮 → 2:25 終止式",
+          hookAndMotif: "八音符跳躍與十六音符級進組成的巴洛克賦格核心主題（Subject）",
+          climaxDesign: "Stretto 密接和應段落四聲部每隔一小節相繼進入主題，最後以皮卡第三度輝煌收束",
+          lyricPattern: "拉丁文聖詠／巴洛克詩歌對仗結構",
+          rhymeAndProsody: "拉丁文莊重音節重音與對位節奏精準對齊",
+          sampleSeedLyrics: "Lux aeterna luceat in tenebris,\n(永恆之光照耀於黑暗之中，)\nPer saecula cantamus gloriam,\n(世世代代我們頌唱榮耀，)\nIn harmonia caeli et terrae.\n(在天地和諧的樂章裡。)"
+        }
+      ],
+      themeCategories: {
+        "自然與宇宙": ["月下海潮", "冬日暴風雪", "晨曦微光", "阿爾卑斯山嵐", "星空旋轉", "秋葉飄零"],
+        "神話與史詩": ["奧菲斯豎琴", "普羅米修斯", "命運女神", "特洛伊城牆", "聖杯騎士", "鳳凰涅槃"],
+        "內心與哲思": ["孤獨沉思", "安魂曲", "永恆之愛", "時間之河", "命運叩門", "狂喜與哀愁"],
+        "舞曲與宮廷": ["薩拉班德", "小步舞曲", "威尼斯船歌", "塔朗泰拉", "加沃特舞曲", "夜曲"]
+      }
+    }
+  };
+
+  // =========================================================================
+  // 2. UNIVERSAL PROMPT & GUIDE CONTENT
+  // =========================================================================
+  const UNIVERSAL_ANALYSIS_PROMPT = `請以專業音樂學家、管弦與現代編曲家、以及混音母帶工程師的最高專業視角，針對我上傳的音檔進行全方位音樂元素解析。請依序輸出以下五個完整模組（使用結構化 Markdown 表格呈現）：
+
+1. 基礎曲目與音樂理論參數（Musicology & Theory）：
+   - 判斷曲風體系（華語流行 / 韓國 K-Pop / 美國流行 / 古典交響室內樂等）與時代美學定位。
+   - 精準分析調性（Key）、和聲進行邏輯（如大調轉關係小調、弗里吉亞調式、九和弦/十一和弦延伸、半音階轉調或五聲音階色彩）。
+   - 標註拍號（Time Signature）、基礎速度（BPM）與律動特徵（如 Rubato 彈性速度、2-Step 碎拍、Swing 搖擺或 Four-on-the-Floor）。
+   - 解析主歌與副歌的旋律輪廓、音程跳進設計與音域跨度。
+
+2. 編曲配器與音場織體（Orchestration & Texture）：
+   - 依序拆解「弦樂組 / 鍵盤與合成器組 / 木管與銅管組 / 節奏與低音組 / 吉他與特殊音效」的具體樂器型號或音色特徵、演奏技法（如滑音、輪指、Gated Reverb 軍鼓、808 次低音）及其在各段落的編曲功能。
+
+3. 人聲聲學與混音製作工程（Vocal Acoustics & Mixing）：
+   - 若為人聲曲目，分析演唱者聲部（女低音、高音 Belting、氣聲 R&B、美聲詠嘆調等）、胸腔與頭腔共鳴比例、咬字與顫音（Vibrato / Melisma）技巧；若為純演奏曲，則分析主奏樂器的觸鍵或運弓表情。
+   - 分析混音空間感（聲場寬度、板式殘響或音樂廳堂音深度）與動態範圍特徵（類比盤帶暖聲或現代高響度母帶壓縮）。
+
+4. 全曲結構與動態演進矩陣（Structural & Dynamic Matrix）：
+   - 列出精確時間軸（0:00 - X:XX）、曲式段落名稱、動態力度標記（pp → ff）、配器密度星等與情感功能。
+
+5. 標準化 JSON 音樂元素輸出（Schema v3.0）：
+   - 最後請將上述所有分析結果，嚴格封裝成一段可直接匯入「AI 跨界音樂元素工作站」的 JSON 程式碼（包含 songTitle、sourceReference、genreSystem、musicTheory、orchestrationAndVocals、structureAndLyrics 欄位），並保留原曲的歌詞格律或段落結構供我進行同風格二創。`;
+
+  const GENRE_FOCUS_ADDONS = {
+    mandopop: "【華語流行經典加分聚焦】請特別分析中文四聲語調與旋律音高的貼合度、副歌高音跳進的戲劇張力，以及歌詞的對仗排比格律。",
+    kpop: "【韓國 K-Pop 加分聚焦】請特別標註 Pre-Chorus 的情緒懸吊設計、Chorus 的英文 Hook 記憶點、Dance Break 的低頻衝擊，以及多聲部和聲疊錄結構。",
+    uspop: "【美國流行音樂加分聚焦】請特別分析 Groove 的切分律動（Pocket）、真假音切換（Falsetto Flip）位置，以及副歌四和弦或延伸和弦的律動推進。",
+    classical: "【古典交響 / 室內樂加分聚焦】請特別分析曲式結構（如奏鳴曲式呈示部、發展部、華彩樂段 Cadenza 與再現部）、主題動機（Motif）的變奏發展，以及各聲部的對位織體。"
+  };
+
+  // =========================================================================
+  // 3. APPLICATION STATE & UPLOADED AUDIO STATE
+  // =========================================================================
+  let state = {
+    mode: "lyric_basic",
+    step: 1,
+    systemId: "mandopop",
+    presetId: "mando_ballad",
+    sourceLabel: "時代抒情大歌",
+    eraAesthetics: "1980–1990年代黃金時代電影敘事美學",
+    songTitle: "霓虹散場後",
+    themeCategory: "都會夜色",
+    selectedKeywords: ["霓虹", "末班車", "微醺"],
+    // Step 2: Rhythm, Mood, Melody & Harmony (Expanded)
+    bpm: 92,
+    timeSignature: "4/4 拍（Rubato 彈性律動）",
+    groovePocket: "延遲後拍（Laid-back）＋副歌前微漸慢（Ritardando）",
+    moods: ["深沉哀婉", "懷舊電影感"],
+    emotionalArc: "低吟壓抑 → 副歌八度爆發 → 尾奏留白餘韻",
+    keyHarmony: "B 大調轉關係小調（Modal Mixture）",
+    chordProgression: "I - V/7 - vi - IV - ii7 - V7sus4 - V7",
+    harmonyTags: ["大調底色轉關係小調", "屬七和弦懸疑解決"],
+    melodyContour: "主歌級進低迴（Stepwise）＋副歌大六度／八度戲劇跳進",
+    // Step 3: Vocals / Lead Solo, Orchestration, Texture & Acoustics (Expanded)
+    vocalStyle: "女中低音（Contralto）絲絨胸聲＋延遲顫音",
+    vocalRange: "F#3 - E5（跨12度）",
+    chestRatio: 82,
+    vocalTechniques: "句尾延遲顫音（Delayed Vibrato）＋氣聲轉真聲過渡",
+    vocalDiction: "字頭圓潤飽滿、母音拉長共鳴、語氣貼近敘事口吻",
+    backingVocals: "副歌第二遍加入三度／六度溫暖女聲合音鋪底",
+    leadInstrument: "獨奏小提琴（深情揉弦與滑音）＆ 史坦威平台鋼琴",
+    playingArticulation: "連奏長線條（Legato）＋句尾漸弱（Morendo）呼吸感",
+    counterMelody: "長笛與大提琴在人聲／主旋律句尾進行對位應答",
+    instruments: ["原聲平台鋼琴", "獨奏小提琴（滑音）", "大型弦樂群", "長笛（句尾點綴）", "爵士鼓（吊鈸滾奏）"],
+    bassAndPercussion: "溫暖電貝斯長音支撐 ＋ 吊鈸滾奏與輕刷軍鼓",
+    arrangementDensity: "前奏稀疏（2軌）→ 主歌中度（4軌）→ 副歌滿編（8軌）",
+    mixingStyle: "80–90年代類比盤帶暖聲＋板式殘響（Plate Reverb）",
+    reverbLevel: 65,
+    stereoImaging: "人聲／主奏居中貼耳，弦樂群左右極寬包覆，木管偏右點綴",
+    dynamicContrast: "寬動態範圍（pp 細語至 ff 管弦齊奏，約 14 dB 落差）",
+    // Step 4: Structure, Motifs & Lyrics (Expanded)
+    formStructure: ["前奏 Intro（小提琴悲歌）", "主歌 A1（低音敘事對仗）", "副歌 B1（高音八度跳進）", "間奏 Interlude", "副歌 B2（全弦樂張力）", "尾奏 Outro"],
+    sectionTimeline: "0:00 前奏 → 0:24 主歌A → 1:05 副歌B → 1:48 間奏 → 2:10 副歌B2 → 3:05 尾奏",
+    hookAndMotif: "前奏小提琴四音下行嘆息動機貫穿全曲過門",
+    climaxDesign: "2:35 處升半音轉調＋全弦樂齊奏與定音鼓滾奏推向最高潮",
+    lyricPattern: "主歌四字/三字對仗排比 ＋ 副歌長句抒情爆發",
+    rhymeAndProsody: "主歌押 ie / ang 韻，副歌開口音（a / an）利於高音共鳴",
+    generatedLyrics: GENRE_SYSTEMS.mandopop.presets[0].sampleSeedLyrics,
+    disabledFormParts: []
+  };
+
+  let uploadedAudio = {
+    file: null,
+    fileName: "",
+    mimeType: "",
+    objectUrl: null,
+    durationSec: 0,
+    peaks: [],
+    metrics: null,
+    isPlayingFile: false,
+    geminiApiKey: localStorage.getItem("gemini_music_dna_key") || "",
+    geminiModel: localStorage.getItem("gemini_music_dna_model") || "gemini-3-flash-preview",
+    isAnalyzingGemini: false,
+    lastAppliedReport: null,
+    reportExpanded: true,
+    geminiAppliedTitle: null,
+    geminiAppliedKeywords: null
+  };
+
+  let articleSource = {
+    activeTab: "file", // "file" | "paste" | "url"
+    sourceName: "",
+    rawText: "",
+    pdfBase64: null,
+    pdfMimeType: "",
+    urlInput: "",
+    conversionMode: "adapt_article", // "adapt_article" | "rewrite_rhyme"
+    isExtracting: false,
+    isGenerating: false,
+    lastSummary: "",
+    lastEngineUsed: ""
+  };
+
+  let fileAudioElement = null;
+
+  const isLyricMode = () => state.mode.startsWith("lyric");
+  const isAdvMode = () => state.mode.endsWith("adv");
+  const currentSystem = () => GENRE_SYSTEMS[state.systemId];
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  // =========================================================================
+  // 4. GUIDE MODAL RENDERER
+  // =========================================================================
+  function openGuideModal(tab = "prompt") {
+    document.getElementById("guideModal").classList.add("open");
+    switchGuideTab(tab);
+  }
+
+  function closeGuideModal() {
+    document.getElementById("guideModal").classList.remove("open");
+  }
+
+  function switchGuideTab(tab) {
+    ["prompt", "apikey", "permissions"].forEach(id => {
+      const btn = document.getElementById("gtab-" + id);
+      if (btn) btn.classList.toggle("active", id === tab);
+    });
+    const body = document.getElementById("guideBody");
+
+    if (tab === "prompt") {
+      body.innerHTML = `
+        <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">
+          若您或訪客<strong>不想申請 API Key 或未綁定帳單</strong>，只要在免費的 Gemini 對話視窗上傳音檔，貼上這組「萬用專家級分析指令」，產出 JSON 後複製貼回本工作站右上角的「🧬 音樂元素庫 / JSON 匯入匯出」即可完成無縫二創！
+        </p>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:14px; color:var(--accent);">📋 步驟 A：複製萬用專家級音樂元素提取指令</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="copyUniversalPrompt(false)">📋 複製純萬用指令</button>
+            <button class="btn-secondary" onclick="copyUniversalPrompt(true)">✨ 複製（含「${currentSystem().name}」加分指令）</button>
+          </div>
+        </div>
+        <div class="code-box" id="universalPromptDisplay" style="max-height:210px; margin-bottom:16px;">${escapeHtml(UNIVERSAL_ANALYSIS_PROMPT)}</div>
+
+        <strong style="font-size:14px; color:var(--accent); display:block; margin-bottom:8px;">🎯 步驟 B：四大曲風專屬加分聚焦詞（可一鍵連同萬用指令複製）</strong>
+        <table class="guide-table">
+          <thead>
+            <tr><th style="width:170px;">上傳曲風類型</th><th>建議追加的聚焦指令</th><th style="width:95px;">操作</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🇹🇼 華語流行經典</td>
+              <td>${escapeHtml(GENRE_FOCUS_ADDONS.mandopop)}</td>
+              <td><button class="btn-secondary" onclick="copyAddonPrompt('mandopop')">複製整組</button></td>
+            </tr>
+            <tr>
+              <td>🇰🇷 韓國 K-Pop</td>
+              <td>${escapeHtml(GENRE_FOCUS_ADDONS.kpop)}</td>
+              <td><button class="btn-secondary" onclick="copyAddonPrompt('kpop')">複製整組</button></td>
+            </tr>
+            <tr>
+              <td>🇺🇸 美國流行音樂</td>
+              <td>${escapeHtml(GENRE_FOCUS_ADDONS.uspop)}</td>
+              <td><button class="btn-secondary" onclick="copyAddonPrompt('uspop')">複製整組</button></td>
+            </tr>
+            <tr>
+              <td>🎻 古典交響 / 室內樂</td>
+              <td>${escapeHtml(GENRE_FOCUS_ADDONS.classical)}</td>
+              <td><button class="btn-secondary" onclick="copyAddonPrompt('classical')">複製整組</button></td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    } else if (tab === "apikey") {
+      body.innerHTML = `
+        <div class="info-card" style="margin-bottom:14px;">
+          <h4>🔑 什麼是 Gemini API Key？</h4>
+          <p style="font-size:13.5px; color:var(--text-secondary);">
+            Gemini API Key 是一組由 Google 核發的專屬數位通行證（以 <code>AIza</code> 開頭的 39 位英數字串）。填入本工作站的「軌道 B」後，網頁就能直接將您上傳的音檔送交最新的 <code>gemini-3.1-pro-preview</code>（或 <code>gemini-3-flash-preview</code>）進行專業樂理、配器、混音與同格律新詞解析。
+          </p>
+        </div>
+
+        <div class="info-card" style="margin-bottom:14px;">
+          <h4>🚀 如何獲取 Gemini API Key（四步驟）</h4>
+          <ol class="guide-step-list">
+            <li>使用您的個人 Google 帳號前往官方開發者平台：<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="inline-link">https://aistudio.google.com/apikey</a></li>
+            <li>進入後若在左側欄，可點擊最左下角的<strong>鑰匙圖示（🔑）</strong>或 <strong>「Dashboard → API keys」</strong>。</li>
+            <li>點擊右上角的 <strong>「Create API key」</strong>（或複製系統已為新帳號自動建好的預設金鑰）。</li>
+            <li>複製以 <code>AIza...</code> 開頭的字串，貼入本工作站步驟 1 的輸入框即可使用。</li>
+          </ol>
+        </div>
+
+        <table class="guide-table">
+          <thead>
+            <tr><th style="width:185px;">模型與額度注意事項</th><th>具體說明與建議</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>gemini-3.1-pro-preview</strong><br><span style="font-size:12px;color:var(--accent);">（可改成最高精度旗艦模型）</span></td>
+              <td>具備最強多模態音檔推理與結構化 JSON 輸出能力；若 API 呼叫時遇到免費層級額度限制（Quota），可在下拉選單切換為 <code>gemini-3-flash-preview</code>，或改用「對話框指令法」。</td>
+            </tr>
+            <tr style="color:var(--accent);">
+              <td style="color:var(--accent); font-weight:600;"><strong>金鑰隱私保護</strong></td>
+              <td style="color:var(--accent); font-weight:600;">本工作站採用純前端本地儲存（<code style="color:var(--accent);">localStorage</code>），您輸入的金鑰<strong>只存在您自己的瀏覽器中，絕不會寫死在公開的 GitHub HTML 原始碼裡</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    } else if (tab === "permissions") {
+      body.innerHTML = `
+        <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">
+          本工作站採用 <strong>BYOK（Bring Your Own Key，自帶金鑰）</strong> 安全架構。當您將本專案上傳至 GitHub Pages 公開給其他人使用時，不同功能的權限如下：
+        </p>
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>功能模組</th>
+              <th style="width:145px;">是否需 API Key</th>
+              <th>其他使用者開啟 GitHub Pages 時的運作方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>四大曲風資料庫與創作流</strong><br><span style="font-size:12px;color:#a0a0a0;">步驟 1–5 全部設定、同格律歌詞生成、和聲動機試聽</span></td>
+              <td><strong style="color:#4ade80;">❌ 完全不需要</strong></td>
+              <td>100% 內建於瀏覽器前端執行，任何人打開網頁就能直接免費使用。</td>
+            </tr>
+            <tr>
+              <td><strong>軌道 A：上傳音檔＋離線聲學提取</strong><br><span style="font-size:12px;color:#a0a0a0;">波形視覺化、自動偵測 BPM、動態範圍、曲風判定</span></td>
+              <td><strong style="color:#4ade80;">❌ 完全不需要</strong></td>
+              <td>透過瀏覽器原生的 Web Audio API 在使用者本機裝置運算，免連網呼叫外部模型。</td>
+            </tr>
+            <tr>
+              <td><strong>JSON 音樂元素匯入 / 匯出</strong></td>
+              <td><strong style="color:#4ade80;">❌ 完全不需要</strong></td>
+              <td>直接讀寫本地 <code>.json</code> 檔案，完全離線運作。</td>
+            </tr>
+            <tr>
+              <td><strong>軌道 B：Gemini 3.1 Pro 深度元素解析</strong><br><span style="font-size:12px;color:#a0a0a0;">上傳音檔由 AI 聽寫歌詞、分析細部和聲與配器</span></td>
+              <td><strong style="color:var(--accent);">✅ 需自行填入</strong></td>
+              <td>為保護您的額度不被公開網頁爬蟲盜用，每位訪客若想直接使用網頁內建的軌道 B，需輸入他們自己的金鑰（僅存於訪客自己的瀏覽器 <code>localStorage</code> 中，彼此完全隔離）；若訪客沒有金鑰，亦可改用頁籤 1 的「對話框指令法」。</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+  }
+
+  function copyUniversalPrompt(includeCurrentGenre) {
+    let text = UNIVERSAL_ANALYSIS_PROMPT;
+    if (includeCurrentGenre && GENRE_FOCUS_ADDONS[state.systemId]) {
+      text += "\n\n" + GENRE_FOCUS_ADDONS[state.systemId];
+    }
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(includeCurrentGenre ? `📋 已複製萬用指令＋「${currentSystem().name}」加分指令` : "📋 已複製萬用音樂元素提取指令");
+    });
+  }
+
+  function copyAddonPrompt(sysId) {
+    const text = UNIVERSAL_ANALYSIS_PROMPT + "\n\n" + (GENRE_FOCUS_ADDONS[sysId] || "");
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(`📋 已複製「${GENRE_SYSTEMS[sysId].name}」專屬提取指令`);
+    });
+  }
+
+  // =========================================================================
+  // 5. MODE & STEP NAVIGATION
+  // =========================================================================
+  function setMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mode === mode);
+    });
+    const modeNames = {
+      lyric_basic: "含歌詞初階",
+      inst_basic: "純音樂初階",
+      lyric_adv: "含歌詞高階",
+      inst_adv: "純音樂高階"
+    };
+    document.getElementById("modeLabelTag").textContent = modeNames[mode];
+    const step1LabelMap = {
+      lyric_basic: "1 構想與曲風元素",
+      inst_basic: "1 選擇四大曲風資料庫",
+      lyric_adv: "1 音檔上傳與曲風元素",
+      inst_adv: "1 音檔上傳與曲風元素"
+    };
+    const nav1 = document.getElementById("nav-label-1");
+    if (nav1) nav1.textContent = step1LabelMap[mode] || "1 音檔上傳與曲風元素";
+    document.getElementById("nav-label-3").textContent = isLyricMode() ? "3 人聲樂器與音場" : "3 編曲樂器與音場";
+    document.getElementById("nav-label-4").textContent = isLyricMode() ? "4 歌詞結構與格律" : "4 樂曲結構與段落";
+    document.getElementById("badge-step4").textContent = isLyricMode() ? "詞曲" : "曲式";
+    if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
+    renderPanel();
+  }
+
+  function goStep(stepNum) {
+    state.step = Math.max(1, Math.min(5, stepNum));
+    document.querySelectorAll(".step-nav-btn").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.step) === state.step);
+    });
+    document.getElementById("progressFill").style.width = (state.step * 20) + "%";
+    renderPanel();
+  }
+
+  function updateSummaryBox() {
+    const sys = currentSystem();
+    document.getElementById("sum-system").textContent = `${sys.icon} ${sys.name}`;
+    document.getElementById("sum-source").textContent = state.sourceLabel;
+    document.getElementById("sum-title").textContent = state.songTitle || "未命名新作";
+    document.getElementById("sum-tempo").textContent = `${state.bpm} BPM · ${state.timeSignature.split("（")[0]}`;
+    document.getElementById("sum-key").textContent = state.keyHarmony.split("（")[0];
+    document.getElementById("sum-vocal").textContent = isLyricMode()
+      ? `${state.vocalStyle.split("（")[0]} / ${state.instruments[0] || ""}`
+      : `純演奏：${state.instruments.slice(0, 2).join("＋")}`;
+  }
+
+  // =========================================================================
+  // 6. AUDIO UPLOAD, WAVEFORM RENDERING & DUAL-TRACK ANALYSIS ENGINE
+  // =========================================================================
+  async function handleAudioFileUpload(file) {
+    if (!file) return;
+    if (uploadedAudio.objectUrl) URL.revokeObjectURL(uploadedAudio.objectUrl);
+
+    uploadedAudio.file = file;
+    uploadedAudio.fileName = file.name;
+    uploadedAudio.mimeType = file.type || inferAudioMimeType(file.name);
+    uploadedAudio.objectUrl = URL.createObjectURL(file);
+    uploadedAudio.isPlayingFile = false;
+    if (fileAudioElement) {
+      fileAudioElement.pause();
+      fileAudioElement = null;
+    }
+
+    showToast(`🎵 正在解碼音檔波形：${file.name}...`);
+
+    try {
+      const arrayBuf = await file.arrayBuffer();
+      const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const audioBuffer = await tempCtx.decodeAudioData(arrayBuf);
+      uploadedAudio.durationSec = audioBuffer.duration;
+
+      const channelData = audioBuffer.getChannelData(0);
+      const numBars = 140;
+      const blockSize = Math.floor(channelData.length / numBars);
+      const peaks = [];
+      let sumSquares = 0;
+      let zeroCrossings = 0;
+
+      for (let i = 0; i < numBars; i++) {
+        let maxVal = 0;
+        const start = i * blockSize;
+        for (let j = 0; j < blockSize; j++) {
+          const idx = start + j;
+          if (idx >= channelData.length) break;
+          const v = Math.abs(channelData[idx]);
+          if (v > maxVal) maxVal = v;
+          sumSquares += channelData[idx] * channelData[idx];
+          if (idx > 0 && ((channelData[idx - 1] >= 0 && channelData[idx] < 0) || (channelData[idx - 1] < 0 && channelData[idx] >= 0))) {
+            zeroCrossings++;
+          }
+        }
+        peaks.push(maxVal);
+      }
+
+      const rms = Math.sqrt(sumSquares / channelData.length);
+      const rmsDb = Math.max(-60, 20 * Math.log10(rms || 1e-6));
+      const peakDb = 20 * Math.log10(Math.max(...peaks, 1e-6));
+      const crestFactorDb = Math.max(3, Math.min(24, peakDb - rmsDb));
+      const zcrRate = zeroCrossings / audioBuffer.duration;
+
+      const detectedBpm = estimateBpmFromBuffer(audioBuffer);
+      const suggestedSystem = classifyGenreFromAcoustics(detectedBpm, crestFactorDb, zcrRate, file.name);
+
+      uploadedAudio.peaks = peaks;
+      uploadedAudio.metrics = {
+        bpm: detectedBpm,
+        dynamicRangeDb: crestFactorDb.toFixed(1),
+        brightnessHz: Math.round(zcrRate * 0.5),
+        suggestedSystemId: suggestedSystem.id,
+        suggestedSystemName: suggestedSystem.name
+      };
+
+      await tempCtx.close();
+      renderPanel();
+      drawWaveformCanvas();
+
+      if (isAdvMode() && (uploadedAudio.geminiApiKey || "").trim()) {
+        showToast(`✅ 音檔上傳完成，偵測到已輸入 API Key，自動啟動「🧠 軌道 B：Gemini AI 深度解析」...`);
+        await runGeminiDeepAnalysis();
+      } else {
+        showToast(`✅ 波形與基礎聲學提取完成（偵測約 ${detectedBpm} BPM）`);
+      }
+    } catch (err) {
+      showToast(`⚠️ 音檔解碼失敗：${err.message}`);
+    }
+  }
+
+  function inferAudioMimeType(filename) {
+    const ext = filename.split(".").pop().toLowerCase();
+    const map = { mp3: "audio/mp3", wav: "audio/wav", m4a: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", flac: "audio/flac" };
+    return map[ext] || "audio/mp3";
+  }
+
+  function estimateBpmFromBuffer(audioBuffer) {
+    const sampleRate = audioBuffer.sampleRate;
+    const data = audioBuffer.getChannelData(0);
+    const maxSamples = Math.min(data.length, sampleRate * 45);
+    const hop = Math.floor(sampleRate / 100);
+    const env = [];
+    for (let i = 0; i < maxSamples; i += hop) {
+      let sum = 0;
+      for (let j = 0; j < hop && i + j < maxSamples; j++) {
+        sum += data[i + j] * data[i + j];
+      }
+      env.push(Math.sqrt(sum / hop));
+    }
+
+    let bestBpm = 96;
+    let bestScore = -1;
+    for (let bpm = 60; bpm <= 155; bpm++) {
+      const lag = Math.round((60 / bpm) * 100);
+      let corr = 0;
+      for (let i = 0; i < env.length - lag; i++) {
+        corr += env[i] * env[i + lag];
+      }
+      if (corr > bestScore) {
+        bestScore = corr;
+        bestBpm = bpm;
+      }
+    }
+    return bestBpm;
+  }
+
+  function classifyGenreFromAcoustics(bpm, dynamicRangeDb, zcrRate, fileName) {
+    const lower = fileName.toLowerCase();
+    if (/symphony|concerto|sonata|op\.|chopin|bach|mozart|beethoven|piano|violin|古典|交響|夜曲/.test(lower)) {
+      return GENRE_SYSTEMS.classical;
+    }
+    if (/kpop|k-pop|blackpink|newjeans|bts|aespa|ive|twice|exo|韓|신기루/.test(lower)) {
+      return GENRE_SYSTEMS.kpop;
+    }
+    if (dynamicRangeDb > 13.5 && bpm < 112) {
+      return GENRE_SYSTEMS.classical;
+    }
+    if (bpm >= 118 && dynamicRangeDb < 10.5) {
+      return GENRE_SYSTEMS.kpop;
+    }
+    if (bpm >= 102 && bpm < 126) {
+      return GENRE_SYSTEMS.uspop;
+    }
+    return GENRE_SYSTEMS.mandopop;
+  }
+
+  function drawWaveformCanvas() {
+    const canvas = document.getElementById("waveformCanvas");
+    if (!canvas || !uploadedAudio.peaks.length) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(300, rect.width * dpr);
+    canvas.height = 78 * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const w = rect.width || 600;
+    const h = 78;
+    ctx.clearRect(0, 0, w, h);
+
+    const peaks = uploadedAudio.peaks;
+    const barW = w / peaks.length;
+    peaks.forEach((p, idx) => {
+      const barH = Math.max(4, p * (h - 10));
+      const x = idx * barW;
+      const y = (h - barH) / 2;
+      ctx.fillStyle = idx % 2 === 0 ? "#ff6d33" : "#ff9466";
+      ctx.fillRect(x + 1, y, Math.max(2, barW - 2), barH);
+    });
+  }
+
+  function toggleUploadedFilePlayback() {
+    if (!uploadedAudio.objectUrl) return;
+    if (!fileAudioElement) {
+      fileAudioElement = new Audio(uploadedAudio.objectUrl);
+      fileAudioElement.onended = () => {
+        uploadedAudio.isPlayingFile = false;
+        renderPanel();
+        drawWaveformCanvas();
+      };
+    }
+    if (uploadedAudio.isPlayingFile) {
+      fileAudioElement.pause();
+      uploadedAudio.isPlayingFile = false;
+    } else {
+      fileAudioElement.play();
+      uploadedAudio.isPlayingFile = true;
+    }
+    renderPanel();
+    drawWaveformCanvas();
+  }
+
+  function applyOfflineAcousticExtraction() {
+    if (!uploadedAudio.metrics) return;
+    const m = uploadedAudio.metrics;
+    const sys = GENRE_SYSTEMS[m.suggestedSystemId] || GENRE_SYSTEMS.mandopop;
+    state.systemId = sys.id;
+    const preset = sys.presets[0];
+
+    loadGenrePreset(sys.id, false, preset.id);
+    state.sourceLabel = `音檔聲學提取：${uploadedAudio.fileName.slice(0, 14)}`;
+    state.bpm = m.bpm;
+    state.reverbLevel = Math.min(92, Math.max(30, Math.round(Number(m.dynamicRangeDb) * 5)));
+    uploadedAudio.lastAppliedReport = null;
+    uploadedAudio.geminiAppliedTitle = null;
+    uploadedAudio.geminiAppliedKeywords = null;
+
+    if (sys.id === "classical" && Number(m.dynamicRangeDb) > 15) {
+      setMode("inst_adv");
+    } else {
+      renderPanel();
+      drawWaveformCanvas();
+    }
+    showToast(`⚡ 已套用離線聲學分析（${sys.name} · ${m.bpm} BPM）！`);
+  }
+
+  async function runGeminiDeepAnalysis() {
+    if (!uploadedAudio.file) {
+      showToast("⚠️ 請先上傳一個音檔！");
+      return;
+    }
+    const apiKey = (uploadedAudio.geminiApiKey || "").trim();
+    if (!apiKey) {
+      showToast("⚠️ 請先輸入 Gemini API Key，或改用「對話框指令法」");
+      openGuideModal("apikey");
+      return;
+    }
+    if (uploadedAudio.file.size > 18 * 1024 * 1024) {
+      showToast("⚠️ 瀏覽器直傳建議音檔小於 18MB（可使用裁剪後副歌片段）");
+      return;
+    }
+
+    uploadedAudio.isAnalyzingGemini = true;
+    renderPanel();
+    drawWaveformCanvas();
+
+    try {
+      const base64Audio = await fileToBase64(uploadedAudio.file);
+      const selectedModel = uploadedAudio.geminiModel || "gemini-3-flash-preview";
+      const promptText = `你是一位頂級音樂學家、管弦與現代編曲家、聲樂指導及混音母帶工程師。請針對我上傳的音檔進行「最詳盡、極度細膩」的多維度音樂元素拆解，務必完整捕捉原曲所有靈魂特色（包含和聲進行級數、旋律跳進、配器分工、演奏技法、聲場定位、動態演進、動機發展與詞曲格律）。
+請判斷它屬於「mandopop（華語流行）」、「kpop（韓國流行）」、「uspop（美國流行）」或「classical（古典樂）」哪一種體系，並嚴格只輸出一段合法的 JSON（不要 markdown 標記或額外解釋），所有欄位皆必須填寫具體專業分析內容：
+{
+  "schemaVersion": "3.0-FullSpectrum-MusicElements",
+  "sourceSongDescription": "原曲風格定位、年代質感與核心魅力精準描述",
+  "eraAndAesthetics": "時代美學與製作流派（如 90年代港台電影抒情 / 2024 Y2K UK Garage / 浪漫派晚期交響）",
+  "suggestedNewTitle": "為同風格二創建議的新歌名或新曲名稱",
+  "genreSystem": { "id": "mandopop 或 kpop 或 uspop 或 classical", "name": "中文體系名稱" },
+  "musicTheory": {
+    "bpm": 92,
+    "timeSignature": "4/4 拍（含具體律動型態）",
+    "groovePocket": "節奏律動與微時間感（如延遲後拍 Laid-back、切分重音、Rubato 彈性速度）",
+    "keyAndHarmony": "主調性、轉調邏輯與調式色彩（如 B大調轉關係小調、弗里吉亞調式）",
+    "chordProgression": "核心和弦進行級數（如 I - V/7 - vi - IV - ii7 - V7）",
+    "harmonyFeatures": ["和聲特色1", "和聲特色2", "和聲特色3"],
+    "melodyContour": "旋律線條輪廓與音程跳進設計（如主歌級進低迴、副歌八度跳進）",
+    "moods": ["核心情緒1", "核心情緒2", "核心情緒3"],
+    "emotionalArc": "全曲情緒張力推進曲線（如低吟壓抑 → 導歌懸吊 → 副歌爆發 → 尾奏留白）"
+  },
+  "orchestrationAndVocals": {
+    "isInstrumental": false,
+    "vocalStyle": "人聲聲部定位與整體音色（純演奏曲亦請填寫建議改編人聲聲部供參考）",
+    "vocalRange": "演唱音域跨度（如 F#3 - E5，跨12度）",
+    "chestResonancePercent": 78,
+    "vocalTechniques": "細部唱腔技巧（如氣聲起音、句尾延遲顫音、R&B轉音、Belting爆發）",
+    "vocalDiction": "咬字發音與語氣表情（如母音拉長共鳴、戲曲韻味、美式連讀切分）",
+    "backingVocals": "和聲編排與疊錄層次（如副歌三度/六度合音、八度齊唱、Ad-lib即興）",
+    "leadInstrument": "核心主奏樂器與音色型號（如史坦威鋼琴、獨奏小提琴、Juno-106合成器）",
+    "playingArticulation": "主奏樂器演奏技法與觸鍵/運弓表情（如滑音、輪指、斷奏、延音踏板）",
+    "counterMelody": "副旋律與聲部對位設計（如木管/弦樂在主旋律句尾的對位應答）",
+    "instruments": ["樂器1", "樂器2", "樂器3", "樂器4", "樂器5", "樂器6"],
+    "bassAndPercussion": "低音線條（Bassline）與打擊節奏組設計（如808次低音、吊鈸滾奏、門控軍鼓）",
+    "arrangementDensity": "配器織體密度演變（如前奏極簡2軌 → 主歌4軌 → 副歌滿編8軌）",
+    "mixingAcoustics": "混音年代聲學與母帶處理特徵（如類比盤帶暖聲、高響度壓縮、音樂廳堂音）",
+    "reverbDepthPercent": 65,
+    "stereoImaging": "立體聲場定位與空間擺位（如主奏居中貼耳、弦樂極寬包覆、特效左右乒乓）",
+    "dynamicContrast": "全曲動態對比與響度落差（如 pp 細語至 ff 齊奏，動態範圍 14dB）"
+  },
+  "structureAndLyrics": {
+    "themeCategory": "主題意象分類",
+    "keywords": ["核心意象詞1", "核心意象詞2", "核心意象詞3", "核心意象詞4"],
+    "formStructure": ["前奏 Intro", "主歌 A1", "導歌 Pre-Chorus", "副歌 B1", "間奏 Interlude", "副歌 B2", "橋段 Bridge", "尾奏 Outro"],
+    "sectionTimeline": "全曲段落時間軸與小節配置（如 0:00 前奏8小節 → 0:24 主歌16小節 → ...）",
+    "hookAndMotif": "全曲最洗腦記憶點（Hook）或主題動機（Motif）發展手法",
+    "climaxDesign": "全曲最高潮（Climax）的編曲與和聲引爆設計",
+    "lyricPattern": "原曲詞曲句式結構與字數對仗格律",
+    "rhymeAndProsody": "押韻韻腳設計與母音共鳴聲韻學特徵",
+    "newStyleMatchedLyrics": "依據原曲完整結構、段落標籤、字數格律與押韻規則創作的全新風格歌詞（請寫出完整主歌、導歌、副歌、橋段與尾奏）"
+  }
+}`;
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: promptText },
+              { inline_data: { mime_type: uploadedAudio.mimeType, data: base64Audio } }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.4,
+            responseMimeType: "application/json"
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error?.message || `HTTP ${response.status}`);
+      }
+
+      const result = await response.json();
+      const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleanJsonText = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+      const dna = JSON.parse(cleanJsonText);
+
+      if (dna.genreSystem && GENRE_SYSTEMS[dna.genreSystem.id]) {
+        state.systemId = dna.genreSystem.id;
+      }
+      state.sourceLabel = dna.sourceSongDescription || `${selectedModel} 解析：${uploadedAudio.fileName.slice(0, 12)}`;
+      if (dna.eraAndAesthetics) state.eraAesthetics = dna.eraAndAesthetics;
+      if (dna.suggestedNewTitle) state.songTitle = dna.suggestedNewTitle;
+      uploadedAudio.geminiAppliedTitle = state.songTitle;
+
+      if (dna.musicTheory) {
+        const mt = dna.musicTheory;
+        if (mt.bpm) state.bpm = Number(mt.bpm);
+        if (mt.timeSignature) state.timeSignature = mt.timeSignature;
+        if (mt.groovePocket) state.groovePocket = mt.groovePocket;
+        if (mt.keyAndHarmony) state.keyHarmony = mt.keyAndHarmony;
+        if (mt.chordProgression) state.chordProgression = mt.chordProgression;
+        if (Array.isArray(mt.harmonyFeatures)) state.harmonyTags = mt.harmonyFeatures;
+        if (mt.melodyContour) state.melodyContour = mt.melodyContour;
+        if (Array.isArray(mt.moods)) state.moods = mt.moods;
+        if (mt.emotionalArc) state.emotionalArc = mt.emotionalArc;
+      }
+
+      if (dna.orchestrationAndVocals) {
+        const ov = dna.orchestrationAndVocals;
+        if (ov.vocalStyle) state.vocalStyle = ov.vocalStyle;
+        if (ov.vocalRange) state.vocalRange = ov.vocalRange;
+        if (typeof ov.chestResonancePercent === "number") state.chestRatio = ov.chestResonancePercent;
+        if (ov.vocalTechniques) state.vocalTechniques = ov.vocalTechniques;
+        if (ov.vocalDiction) state.vocalDiction = ov.vocalDiction;
+        if (ov.backingVocals) state.backingVocals = ov.backingVocals;
+        if (ov.leadInstrument) state.leadInstrument = ov.leadInstrument;
+        if (ov.playingArticulation) state.playingArticulation = ov.playingArticulation;
+        if (ov.counterMelody) state.counterMelody = ov.counterMelody;
+        if (Array.isArray(ov.instruments) && ov.instruments.length) state.instruments = ov.instruments;
+        if (ov.bassAndPercussion) state.bassAndPercussion = ov.bassAndPercussion;
+        if (ov.arrangementDensity) state.arrangementDensity = ov.arrangementDensity;
+        if (ov.mixingAcoustics) state.mixingStyle = ov.mixingAcoustics;
+        if (typeof ov.reverbDepthPercent === "number") state.reverbLevel = ov.reverbDepthPercent;
+        if (ov.stereoImaging) state.stereoImaging = ov.stereoImaging;
+        if (ov.dynamicContrast) state.dynamicContrast = ov.dynamicContrast;
+
+        if (state.mode !== "inst_adv" && state.mode !== "lyric_adv") {
+          state.mode = ov.isInstrumental === true ? "inst_adv" : "lyric_adv";
+        }
+      }
+
+      if (dna.structureAndLyrics) {
+        const sl = dna.structureAndLyrics;
+        if (sl.themeCategory) state.themeCategory = sl.themeCategory;
+        if (Array.isArray(sl.keywords) && sl.keywords.length) state.selectedKeywords = sl.keywords;
+        if (Array.isArray(sl.formStructure) && sl.formStructure.length) state.formStructure = sl.formStructure;
+        if (sl.sectionTimeline) state.sectionTimeline = sl.sectionTimeline;
+        if (sl.hookAndMotif) state.hookAndMotif = sl.hookAndMotif;
+        if (sl.climaxDesign) state.climaxDesign = sl.climaxDesign;
+        if (sl.lyricPattern) state.lyricPattern = sl.lyricPattern;
+        if (sl.rhymeAndProsody) state.rhymeAndProsody = sl.rhymeAndProsody;
+        if (sl.newStyleMatchedLyrics) state.generatedLyrics = sl.newStyleMatchedLyrics;
+      }
+
+      uploadedAudio.geminiAppliedKeywords = state.selectedKeywords.join("、");
+      uploadedAudio.lastAppliedReport = [];
+      rebuildAppliedReport();
+      uploadedAudio.reportExpanded = true;
+      uploadedAudio.isAnalyzingGemini = false;
+      setMode(state.mode);
+      drawWaveformCanvas();
+      showToast(`🧠 ${selectedModel} 深度解析完成！已生成 28 項全方位音樂元素並同步套用至各頁`);
+    } catch (err) {
+      uploadedAudio.isAnalyzingGemini = false;
+      renderPanel();
+      drawWaveformCanvas();
+      alert("Gemini API 深度解析失敗：" + err.message);
+    }
+  }
+
+  function rebuildAppliedReport() {
+    if (!uploadedAudio.lastAppliedReport) return;
+    const modeLabelMap = {
+      lyric_basic: "含歌詞初階",
+      inst_basic: "純音樂初階",
+      lyric_adv: "含歌詞高階",
+      inst_adv: "純音樂高階"
+    };
+    const isInst = !isLyricMode();
+
+    uploadedAudio.lastAppliedReport = [
+      // Group 1: Step 1 (Indices 0 - 5)
+      { id: 1, item: "01. 運作模式定位", value: modeLabelMap[state.mode] || state.mode, location: "頂部主頁籤 ＆ 左側快照", step: 1 },
+      { id: 2, item: "02. 音樂元素體系", value: `${currentSystem().icon} ${currentSystem().name}`, location: "步驟 1「四大曲風資料庫」", step: 1 },
+      { id: 3, item: "03. 原曲風格與魅力簡述", value: state.sourceLabel, location: "步驟 1 總覽 ＆ 左側元素快照", step: 1 },
+      { id: 4, item: "04. 時代美學與製作流派", value: state.eraAesthetics, location: "步驟 1「時代美學定位」框", step: 1 },
+      { id: 5, item: isInst ? "05. 建議新曲名稱" : "05. 建議新歌名", value: `《${state.songTitle}》`, location: "步驟 1「新歌名／新曲名稱」框", step: 1 },
+      { id: 6, item: "06. 核心主題關鍵詞", value: state.selectedKeywords.join("、"), location: "步驟 1「主題靈感庫」已選標籤", step: 1 },
+
+      // Group 2: Step 2 (Indices 6 - 13)
+      { id: 7, item: "07. 基礎速度（BPM）", value: `${state.bpm} BPM`, location: "步驟 2「速度與節拍律動」滑桿", step: 2 },
+      { id: 8, item: "08. 拍號與律動型態", value: state.timeSignature, location: "步驟 2「節拍與律動感」標籤", step: 2 },
+      { id: 9, item: "09. 微時間律動（Groove Pocket）", value: state.groovePocket, location: "步驟 2「微時間律動感」輸入框", step: 2 },
+      { id: 10, item: "10. 核心情緒氛圍", value: state.moods.join("、"), location: "步驟 2「核心情緒氛圍」複選區", step: 2 },
+      { id: 11, item: "11. 全曲情緒張力曲線", value: state.emotionalArc, location: "步驟 2「情緒張力推進曲線」框", step: 2 },
+      { id: 12, item: "12. 主調性與調式色彩", value: state.keyHarmony, location: "步驟 2「調性與和聲進行」主框", step: 2 },
+      { id: 13, item: "13. 核心和弦進行級數", value: `${state.chordProgression}（${state.harmonyTags.join(" / ")}）`, location: "步驟 2「核心和弦進行級數」框", step: 2 },
+      { id: 14, item: "14. 旋律輪廓與音程跳進", value: state.melodyContour, location: "步驟 2「旋律線條與跳進」框", step: 2 },
+
+      // Group 3: Step 3 (Indices 14 - 21) -> Mode-aware between 含歌詞高階 vs 純音樂高階
+      isInst
+        ? { id: 15, item: "15. 核心主奏樂器與音色", value: state.leadInstrument, location: "步驟 3「核心主奏樂器與音色」框", step: 3 }
+        : { id: 15, item: "15. 人聲聲部與音色特質", value: state.vocalStyle, location: "步驟 3「人聲聲線與演唱技巧」框", step: 3 },
+      isInst
+        ? { id: 16, item: "16. 演奏技法與觸鍵／運弓", value: state.playingArticulation, location: "步驟 3「演奏技法與表情處理」框", step: 3 }
+        : { id: 16, item: "16. 胸腔共鳴比例與音域跨度", value: `胸腔共鳴 ${state.chestRatio}% ｜ 音域 ${state.vocalRange}`, location: "步驟 3「共鳴比例滑桿與音域框」", step: 3 },
+      isInst
+        ? { id: 17, item: "17. 副旋律與聲部對位設計", value: state.counterMelody, location: "步驟 3「副旋律與聲部對位」框", step: 3 }
+        : { id: 17, item: "17. 細部唱腔與裝飾音技巧", value: state.vocalTechniques, location: "步驟 3「細部唱腔與裝飾音」框", step: 3 },
+      isInst
+        ? { id: 18, item: "18. 編曲織體密度演變", value: state.arrangementDensity, location: "步驟 3「編曲織體密度演變」框", step: 3 }
+        : { id: 18, item: "18. 咬字發音與和聲疊錄層次", value: `${state.vocalDiction} ｜ ${state.backingVocals}`, location: "步驟 3「咬字發音與合音編排」框", step: 3 },
+      { id: 19, item: "19. 核心伴奏樂器編制", value: state.instruments.join("、"), location: "步驟 3「核心伴奏樂器編制」區", step: 3 },
+      { id: 20, item: "20. 低音線條與打擊節奏組", value: state.bassAndPercussion, location: "步驟 3「低音線條與打擊組」框", step: 3 },
+      { id: 21, item: "21. 混音年代聲學與殘響深度", value: `${state.mixingStyle}（殘響 ${state.reverbLevel}%）`, location: "步驟 3「高階混音年代聲學」框", step: 3 },
+      { id: 22, item: "22. 立體聲場定位與動態對比", value: `${state.stereoImaging} ｜ ${state.dynamicContrast}`, location: "步驟 3「立體聲場與動態落差」框", step: 3 },
+
+      // Group 4: Step 4 & Step 5 (Indices 22 - 27)
+      { id: 23, item: "23. 曲式結構動態順序", value: state.formStructure.join(" → "), location: "步驟 4「曲式結構動態時間軸」", step: 4 },
+      { id: 24, item: "24. 全曲段落時間軸配置", value: state.sectionTimeline, location: "步驟 4「段落時間軸與小節」框", step: 4 },
+      { id: 25, item: "25. 核心記憶點（Hook／動機）", value: state.hookAndMotif, location: "步驟 4「核心記憶點與動機」框", step: 4 },
+      { id: 26, item: "26. 最高潮（Climax）引爆設計", value: state.climaxDesign, location: "步驟 4「最高潮編曲引爆設計」框", step: 4 },
+      isInst
+        ? { id: 27, item: "27. 純演奏聲部輪替與力度指引", value: `依據「${state.arrangementDensity}」建立分段演奏指令`, location: "步驟 4「純演奏曲動態張力指引」", step: 4 }
+        : { id: 27, item: "27. 詞曲句式格律與押韻聲韻", value: `${state.lyricPattern}（${state.rhymeAndProsody}）`, location: "步驟 4「詞曲格律與押韻聲韻」框", step: 4 },
+      isInst
+        ? { id: 28, item: "28. AI 純音樂提示詞 ＆ JSON 打包", value: `已整合 28 項元素至英文 Style 提示詞與純演奏藍圖`, location: "步驟 5「輸出與音樂元素 JSON 打包」", step: 5 }
+        : { id: 28, item: "28. 同格律全新歌詞 ＆ JSON 打包", value: `已生成 ${state.generatedLyrics.length} 字完整新歌詞並打包 28 項元素`, location: "步驟 4「新詞工作區」＆ 步驟 5「輸出」", step: 5 }
+    ];
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result);
+        const commaIdx = res.indexOf(",");
+        resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function saveApiKey(val) {
+    uploadedAudio.geminiApiKey = val;
+    localStorage.setItem("gemini_music_dna_key", val);
+  }
+
+  function saveGeminiModel(val) {
+    uploadedAudio.geminiModel = val;
+    localStorage.setItem("gemini_music_dna_model", val);
+    showToast(`已切換解析模型為：${val}`);
+  }
+
+  // =========================================================================
+  // 7. GENRE SYSTEM & PRESET LOADING
+  // =========================================================================
+  function selectGenreSystem(sysId) {
+    state.systemId = sysId;
+    const sys = GENRE_SYSTEMS[sysId];
+    const firstCategory = Object.keys(sys.themeCategories)[0];
+    state.themeCategory = firstCategory;
+    state.selectedKeywords = sys.themeCategories[firstCategory].slice(0, 3);
+    state.songTitle = sys.defaultTitle;
+    loadGenrePreset(sysId, false, sys.presets[0].id);
+    showToast(`已切換至「${sys.name}」音樂元素體系`);
+  }
+
+  function loadGenrePreset(sysId, fromModal = false, specificPresetId = null) {
+    state.systemId = sysId;
+    const sys = GENRE_SYSTEMS[sysId];
+    const preset = specificPresetId
+      ? (sys.presets.find(p => p.id === specificPresetId) || sys.presets[0])
+      : sys.presets[0];
+
+    state.presetId = preset.id;
+    state.sourceLabel = preset.label.split("（")[0];
+    if (preset.eraAesthetics) state.eraAesthetics = preset.eraAesthetics;
+    state.bpm = preset.bpm;
+    state.timeSignature = preset.timeSignature;
+    if (preset.groovePocket) state.groovePocket = preset.groovePocket;
+    state.keyHarmony = preset.keyHarmony;
+    if (preset.chordProgression) state.chordProgression = preset.chordProgression;
+    state.harmonyTags = [...preset.harmonyTags];
+    if (preset.melodyContour) state.melodyContour = preset.melodyContour;
+    state.moods = [...preset.moods];
+    if (preset.emotionalArc) state.emotionalArc = preset.emotionalArc;
+    state.vocalStyle = preset.vocalStyle;
+    state.vocalRange = preset.vocalRange;
+    state.chestRatio = preset.chestRatio;
+    state.reverbLevel = preset.reverbLevel;
+    if (preset.vocalTechniques) state.vocalTechniques = preset.vocalTechniques;
+    if (preset.vocalDiction) state.vocalDiction = preset.vocalDiction;
+    if (preset.backingVocals) state.backingVocals = preset.backingVocals;
+    if (preset.leadInstrument) state.leadInstrument = preset.leadInstrument;
+    if (preset.playingArticulation) state.playingArticulation = preset.playingArticulation;
+    if (preset.counterMelody) state.counterMelody = preset.counterMelody;
+    state.instruments = [...preset.instruments];
+    if (preset.bassAndPercussion) state.bassAndPercussion = preset.bassAndPercussion;
+    if (preset.arrangementDensity) state.arrangementDensity = preset.arrangementDensity;
+    state.mixingStyle = preset.mixingStyle;
+    if (preset.stereoImaging) state.stereoImaging = preset.stereoImaging;
+    if (preset.dynamicContrast) state.dynamicContrast = preset.dynamicContrast;
+    state.formStructure = [...preset.formStructure];
+    state.disabledFormParts = [];
+    if (preset.sectionTimeline) state.sectionTimeline = preset.sectionTimeline;
+    if (preset.hookAndMotif) state.hookAndMotif = preset.hookAndMotif;
+    if (preset.climaxDesign) state.climaxDesign = preset.climaxDesign;
+    state.lyricPattern = preset.lyricPattern;
+    if (preset.rhymeAndProsody) state.rhymeAndProsody = preset.rhymeAndProsody;
+    state.generatedLyrics = preset.sampleSeedLyrics;
+    state.lyricsManuallyEdited = false;
+
+    if (!sys.themeCategories[state.themeCategory]) {
+      const firstCat = Object.keys(sys.themeCategories)[0];
+      state.themeCategory = firstCat;
+      state.selectedKeywords = sys.themeCategories[firstCat].slice(0, 3);
+    }
+
+    if (fromModal) {
+      document.getElementById("jsonEditorArea").value = JSON.stringify(buildExportJson(), null, 2);
+      showToast(`已載入 ${sys.name} 標準 JSON 範本`);
+    }
+    renderPanel();
+    drawWaveformCanvas();
+  }
+
+  function triggerOneClickInspiration() {
+    const sys = currentSystem();
+    const titles = sys.titlePool;
+    state.songTitle = titles[Math.floor(Math.random() * titles.length)];
+    const cats = Object.keys(sys.themeCategories);
+    const randomCat = cats[Math.floor(Math.random() * cats.length)];
+    state.themeCategory = randomCat;
+    const pool = [...sys.themeCategories[randomCat]];
+    pool.sort(() => Math.random() - 0.5);
+    state.selectedKeywords = pool.slice(0, 3);
+    generateStyleMatchedLyrics(false);
+    renderPanel();
+    drawWaveformCanvas();
+    showToast(`🎲 已為「${sys.name}」生成靈感與對仗新詞！`);
+  }
+
+  // =========================================================================
+  // 8. STYLE-MATCHED LYRIC GENERATOR (4 LANGUAGES / STYLES)
+  // =========================================================================
+  function generateStyleMatchedLyrics(notify = true) {
+    const sysId = state.systemId;
+    const title = state.songTitle || currentSystem().defaultTitle;
+    const kw = state.selectedKeywords.length ? state.selectedKeywords : ["夜色", "微光", "記憶"];
+    const k1 = kw[0] || "夜色";
+    const k2 = kw[1] || "微光";
+    const k3 = kw[2] || "記憶";
+    const k4 = kw[3] || k1;
+    const parts = (Array.isArray(state.formStructure) && state.formStructure.length)
+      ? state.formStructure
+      : ["前奏 Intro", "主歌 A1", "副歌 B1", "尾奏 Outro"];
+
+    let verseCount = 0;
+    let chorusCount = 0;
+
+    const blocks = parts.map((partLabel, idx) => {
+      const lower = partLabel.toLowerCase();
+      const tagHeader = `[${idx + 1}. ${partLabel}]`;
+
+      // 1. Intro / 序奏 / 前奏
+      if (lower.includes("intro") || partLabel.includes("前奏") || partLabel.includes("序奏")) {
+        if (sysId === "mandopop") return `${tagHeader}\n（${state.bpm} BPM｜${state.leadInstrument}緩緩鋪陳，帶出「${k1}」的夜色氛圍）`;
+        if (sysId === "kpop") return `${tagHeader}\n(Signature Synth & Vocal Chop · ${state.bpm} BPM)\nYeah, turn the lights up... (${title})`;
+        if (sysId === "uspop") return `${tagHeader}\n(Analog Synth Arpeggio & Groove · ${state.bpm} BPM)`;
+        return `${tagHeader}\n（交響弦樂與鋼琴呈示部主題動機鋪陳 · ${state.bpm} BPM）`;
+      }
+
+      // 2. Outro / 尾奏 / 尾聲 / Coda
+      if (lower.includes("outro") || lower.includes("coda") || partLabel.includes("尾奏") || partLabel.includes("尾聲")) {
+        if (sysId === "mandopop") return `${tagHeader}\n（音樂漸弱收束，餘韻停留在「${k3}」與「${title}」的回聲中）`;
+        if (sysId === "kpop") return `${tagHeader}\n(Fade out with dreamy vocal chops & 808 sub tail — ${title})`;
+        if (sysId === "uspop") return `${tagHeader}\n(Falsetto ad-libs fading into midnight static — ${title})`;
+        return `${tagHeader}\n（管弦樂輝煌終止式後漸弱歸於寧靜）`;
+      }
+
+      // 3. Interlude / 間奏 / Dance Break / 舞蹈 / 華彩 Cadenza
+      if (lower.includes("interlude") || lower.includes("dance") || lower.includes("cadenza") || lower.includes("solo") ||
+          partLabel.includes("間奏") || partLabel.includes("舞蹈") || partLabel.includes("華彩") || partLabel.includes("獨奏")) {
+        if (sysId === "kpop") return `${tagHeader}\n(Half-Time Heavy 808 Drop & Dance Break — 密集鼓點與合成器重擊)`;
+        if (sysId === "classical") return `${tagHeader}\n（獨奏樂器華彩炫技樂段 Cadenza，半音階快速跑動推升張力）`;
+        return `${tagHeader}\n（器樂對話間奏：${state.leadInstrument}與伴奏聲部交織呼應）`;
+      }
+
+      // 4. Pre-Chorus / 導歌
+      if (lower.includes("pre-chorus") || lower.includes("prechorus") || partLabel.includes("導歌")) {
+        if (sysId === "mandopop") {
+          return `${tagHeader}\n當心跳 隨著${k2}慢慢失控\n所有壓抑 在這一秒翻湧\n我們都站在 命運的十字路口`;
+        }
+        if (sysId === "kpop") {
+          return `${tagHeader}\n심장이 뛰는 소리 louder now (${k2})\nNo gravity, we're floating off the ground`;
+        }
+        if (sysId === "uspop") {
+          return `${tagHeader}\nAnd I can feel the rhythm taking over me\nCaught between the ${k2} and the melody`;
+        }
+        return `${tagHeader}\nCresce la tensione nell'ombra della notte,\n（張力在夜影之中層層攀升，）`;
+      }
+
+      // 5. Bridge / 橋段 / 發展部
+      if (lower.includes("bridge") || lower.includes("development") || partLabel.includes("橋段") || partLabel.includes("發展")) {
+        if (sysId === "mandopop") {
+          return `${tagHeader}\n就算世界 突然安靜下來\n穿過${k3}與${k4}的人海\n這一次 我不再選擇離開`;
+        }
+        if (sysId === "kpop") {
+          return `${tagHeader}\n모든 빛이 사라져도 (Even in the dark)\n다시 태어나는 ${title} — high note climax!`;
+        }
+        if (sysId === "uspop") {
+          return `${tagHeader}\nStrip it down to the heartbeat in the dark\nEvery ${k3} igniting a brand new spark`;
+        }
+        return `${tagHeader}\nNel silenzio eterno, l'anima si risveglia,\n（在永恆的靜默中，靈魂悄然甦醒，）`;
+      }
+
+      // 6. Rap Verse / 饒舌
+      if (lower.includes("rap") || partLabel.includes("饒舌")) {
+        return `${tagHeader}\nYeah, check the tempo, ${k1} flashing in my eyes\n打破所有規則 we never compromise\n${k2} 訊號鎖定全場 spotlight\nStep into the ${title}, own the night`;
+      }
+
+      // 7. Chorus / 副歌 / 詠嘆 Aria / 再現部
+      if (lower.includes("chorus") || lower.includes("aria") || lower.includes("recapitulation") ||
+          partLabel.includes("副歌") || partLabel.includes("詠嘆") || partLabel.includes("再現")) {
+        chorusCount++;
+        if (sysId === "mandopop") {
+          return chorusCount === 1
+            ? `${tagHeader}\n我也曾 沉醉 在「${title}」的瞬間\n像飛舞在${k1}裡的蝴蝶\n我也曾 心碎 在轉身的邊緣\n把所有的${k2}都妥協`
+            : `${tagHeader}\n燈火將滅 夢也醒（全弦樂張力爆發）\n此刻該向 ${k3}告別\n曲終人散 回頭一瞥\n這就是 我們的「${title}」`;
+        }
+        if (sysId === "kpop") {
+          return chorusCount === 1
+            ? `${tagHeader}\nWelcome to my ${title}, feel the rush\n빛나는 ${k3} 속으로 crush\nOh my, oh my, we never slow it down\n이 밤의 주인공은 바로 나 (Right now!)`
+            : `${tagHeader}\nBreak the rules, shine into the ${title}\n끝없이 번져가는 ${k4} mirage\nHands up high, we own the spotlight tonight!`;
+        }
+        if (sysId === "uspop") {
+          return chorusCount === 1
+            ? `${tagHeader}\nWe're living in the ${title}\nChasing ${k3} till the morning light\nHold me close, don't let the feeling fade\nDancing through the neon masquerade`
+            : `${tagHeader}\nTurn it up inside the ${title}\nEvery ${k4} burning twice as bright\nNo looking back, we're wide awake tonight!`;
+        }
+        return `${tagHeader}\nO luna d'argento, porta via il mio dolore (${title}),\n（啊，銀色的月亮，帶走我的哀傷吧，）\nL'anima mia canta nell'ombra e nella luce.\n（我的靈魂在暗影與光芒中歌唱。）`;
+      }
+
+      // 8. Verse / 主歌 / 宣敘 / 主題呈示 OR Custom Segment Name!
+      verseCount++;
+      const isCustom = !(lower.includes("verse") || lower.includes("recitativo") || lower.includes("subject") ||
+                         partLabel.includes("主歌") || partLabel.includes("宣敘") || partLabel.includes("主題"));
+      if (sysId === "mandopop") {
+        if (isCustom) {
+          return `${tagHeader}\n（自訂段落「${partLabel}」專屬詞句）\n在${k1}與${k2}交錯的節拍裡\n把「${title}」寫進每一次呼吸\n留下屬於${k3}的深刻印記`;
+        }
+        return verseCount === 1
+          ? `${tagHeader}\n數不盡 ${k1}明滅\n留不住 ${k2}更迭\n寫不完 關於${k3}的長夜`
+          : `${tagHeader}\n風吹過 寂寞的街\n誰還在 ${k4}裡徘徊\n獨自面對 散場後的冷卻`;
+      }
+      if (sysId === "kpop") {
+        if (isCustom) {
+          return `${tagHeader}\n(Custom Section: ${partLabel})\n${k1} 위로 번지는 ${title} vibe\n멈출 수 없는 순간 feel alive`;
+        }
+        return verseCount === 1
+          ? `${tagHeader}\n${k1} 속에 번지는 midnight vibe\n숨길 수 없는 ${k2}의 borderline`
+          : `${tagHeader}\n멈추지 마 더 깊이 dive in\n우리만의 ${k3}를 깨워봐 tonight`;
+      }
+      if (sysId === "uspop") {
+        if (isCustom) {
+          return `${tagHeader}\n(Custom Section: ${partLabel})\nWalking through the ${k1} under ${title}\nEvery beat pulls ${k2} closer in sight`;
+        }
+        return verseCount === 1
+          ? `${tagHeader}\nTracing shadows through the ${k1} glow\nEvery radio playing songs we used to know`
+          : `${tagHeader}\nGot ${k2} tangled in my midnight mind\nLeaving all the ${k3} days behind`;
+      }
+      return `${tagHeader}\nNel silenzio della sera, splende "${title}" (${k1}),\n（在暮色的靜謐之中，「${title}」的光芒悄然綻放，）`;
+    });
+
+    state.generatedLyrics = blocks.join("\n\n");
+    state.formOrderModified = false;
+    if (notify) {
+      renderPanel();
+      showToast(`✨ 已依照最新 ${parts.length} 個曲式段落順序重新生成對應歌詞！`);
+    }
+  }
+
+  // =========================================================================
+  // 8B. ARTICLE / DOCX / PDF / URL TO LYRICS ENGINE (ONLINE GEMINI + OFFLINE)
+  // =========================================================================
+  function setArticleTab(tab) {
+    articleSource.activeTab = tab;
+    renderPanel();
+  }
+
+  async function handleArticleFileUpload(file) {
+    if (!file) return;
+    const ext = file.name.split(".").pop().toLowerCase();
+    articleSource.isExtracting = true;
+    articleSource.sourceName = file.name;
+    articleSource.pdfBase64 = null;
+    articleSource.pdfMimeType = "";
+    renderPanel();
+
+    try {
+      if (ext === "txt" || ext === "md" || ext === "csv") {
+        const text = await file.text();
+        articleSource.rawText = text.trim();
+        articleSource.isExtracting = false;
+        renderPanel();
+        showToast(`✅ 已讀取純文字檔「${file.name}」（共 ${articleSource.rawText.length} 字）`);
+      } else if (ext === "docx") {
+        if (typeof mammoth === "undefined") {
+          throw new Error("Word 解析模組尚未載入完成，請確認網路連線後重試，或先將內容複製貼上至「貼上文章／文案」分頁。");
+        }
+        const arrayBuffer = await file.arrayBuffer();
+        const result = await mammoth.extractRawText({ arrayBuffer });
+        articleSource.rawText = (result.value || "").trim();
+        articleSource.isExtracting = false;
+        renderPanel();
+        showToast(`✅ 已萃取 Word 文件「${file.name}」（共 ${articleSource.rawText.length} 字）`);
+      } else if (ext === "pdf") {
+        // Store base64 for native Gemini multimodal PDF reading when API Key is provided
+        if (file.size <= 18 * 1024 * 1024) {
+          articleSource.pdfBase64 = await fileToBase64(file);
+          articleSource.pdfMimeType = "application/pdf";
+        }
+        // Also extract plain text via PDF.js so offline mode & preview work seamlessly
+        let extractedPages = [];
+        if (typeof pdfjsLib !== "undefined") {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          const arrayBuffer = await file.arrayBuffer();
+          const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const maxPages = Math.min(pdfDoc.numPages, 25);
+          for (let p = 1; p <= maxPages; p++) {
+            const page = await pdfDoc.getPage(p);
+            const content = await page.getTextContent();
+            const pageText = content.items.map(item => item.str).join(" ");
+            extractedPages.push(pageText);
+          }
+        }
+        const combined = extractedPages.join("\n\n").trim();
+        articleSource.rawText = combined || (articleSource.pdfBase64
+          ? `【已載入 PDF 原始檔案：${file.name}（掃描或特殊排版 PDF，輸入 Gemini API Key 後可直接由 AI 視覺閱讀全文並生成歌詞）】`
+          : "");
+        articleSource.isExtracting = false;
+        renderPanel();
+        showToast(`✅ 已載入 PDF「${file.name}」${combined ? `（萃取出 ${combined.length} 字）` : ""}`);
+      } else if (ext === "doc") {
+        throw new Error("瀏覽器僅支援新版 Word (.docx)，請先用 Word 或 Google 文件另存為 .docx 再上傳。");
+      } else {
+        throw new Error("不支援的檔案格式，請上傳 .txt、.docx 或 .pdf 檔案。");
+      }
+    } catch (err) {
+      articleSource.isExtracting = false;
+      renderPanel();
+      alert("文件讀取失敗：" + err.message);
+    }
+  }
+
+  async function fetchArticleFromUrl() {
+    const rawUrl = (articleSource.urlInput || "").trim();
+    if (!rawUrl) {
+      showToast("⚠️ 請先輸入網址連結（例如 https://...）");
+      return;
+    }
+    const normalizedUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl;
+    articleSource.isExtracting = true;
+    articleSource.sourceName = normalizedUrl;
+    articleSource.pdfBase64 = null;
+    renderPanel();
+    showToast("🌐 正在擷取網頁文章內容...");
+
+    try {
+      // Primary: Jina Reader markdown extractor (CORS-friendly & strips nav/ads)
+      let extractedText = "";
+      try {
+        const jinaRes = await fetch(`https://r.jina.ai/${normalizedUrl}`);
+        if (jinaRes.ok) {
+          extractedText = await jinaRes.text();
+        }
+      } catch (_) {}
+
+      // Fallback: AllOrigins public CORS proxy + DOM text extraction
+      if (!extractedText || extractedText.length < 60) {
+        const proxyRes = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(normalizedUrl)}`);
+        if (proxyRes.ok) {
+          const data = await proxyRes.json();
+          if (data && data.contents) {
+            const doc = new DOMParser().parseFromString(data.contents, "text/html");
+            doc.querySelectorAll("script, style, nav, footer, header").forEach(el => el.remove());
+            extractedText = (doc.body?.innerText || "").replace(/\n{3,}/g, "\n\n").trim();
+          }
+        }
+      }
+
+      if (!extractedText || extractedText.length < 30) {
+        throw new Error("無法自動讀取該網址內容（可能為需登入頁面、YouTube 影音或防爬蟲網站），請直接複製網頁文字貼入「貼上文章／文案」分頁。");
+      }
+
+      articleSource.rawText = extractedText.slice(0, 15000);
+      articleSource.isExtracting = false;
+      renderPanel();
+      showToast(`✅ 成功擷取網頁文章（共 ${articleSource.rawText.length} 字）`);
+    } catch (err) {
+      articleSource.isExtracting = false;
+      renderPanel();
+      alert("網址擷取失敗：" + err.message);
+    }
+  }
+
+  function extractKeywordsOfflineFromArticle(text) {
+    // Extract meaningful 2-4 char Chinese phrases or English words
+    const zhMatches = text.match(/[\u4e00-\u9fa5]{2,4}/g) || [];
+    const stopWords = new Set(["我們", "你們", "他們", "這個", "那個", "一個", "可以", "因為", "所以", "如果", "但是", "已經", "沒有", "自己", "什麼", "這樣", "時候", "以及", "透過", "進行", "內容", "文章", "就是", "還是", "如何"]);
+    const freq = {};
+    zhMatches.forEach(w => {
+      if (!stopWords.has(w)) freq[w] = (freq[w] || 0) + 1;
+    });
+    const sortedZh = Object.entries(freq).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+    if (sortedZh.length >= 3) return sortedZh.slice(0, 4);
+
+    const enMatches = (text.toLowerCase().match(/\b[a-z]{4,12}\b/g) || [])
+      .filter(w => !["that", "this", "with", "from", "have", "your", "they", "will", "about", "there", "their", "which", "when", "what", "into"].includes(w));
+    const enFreq = {};
+    enMatches.forEach(w => { enFreq[w] = (enFreq[w] || 0) + 1; });
+    const sortedEn = Object.entries(enFreq).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+    return [...sortedZh, ...sortedEn].slice(0, 4);
+  }
+
+  function generateLyricsFromArticleOffline() {
+    const cleanText = (articleSource.rawText || "").replace(/\s+/g, " ").trim();
+    if (!cleanText) {
+      showToast("⚠️ 請先上傳文件、擷取網址或貼上文章內容！");
+      return;
+    }
+
+    const sentences = cleanText
+      .split(/[。！？!?\n；;]+/)
+      .map(s => s.trim())
+      .filter(s => s.length >= 4 && s.length <= 42);
+
+    const extractedKw = extractKeywordsOfflineFromArticle(cleanText);
+    if (extractedKw.length) {
+      state.selectedKeywords = extractedKw;
+    }
+
+    // Suggest a concise title from the first meaningful clause if user hasn't customized one
+    const firstClause = (sentences[0] || cleanText.slice(0, 12)).replace(/[，,、：:「」『』()（）]/g, "").trim();
+    if (firstClause.length >= 2) {
+      state.songTitle = firstClause.slice(0, 10);
+    }
+
+    const sysId = state.systemId;
+    const title = state.songTitle;
+    const k1 = state.selectedKeywords[0] || "微光";
+    const k2 = state.selectedKeywords[1] || "記憶";
+    const k3 = state.selectedKeywords[2] || "遠方";
+    const parts = state.formStructure.length ? state.formStructure : ["前奏 Intro", "主歌 A1", "副歌 B1", "尾奏 Outro"];
+
+    let cursor = 0;
+    const nextLine = (fallback) => {
+      if (!sentences.length) return fallback;
+      const raw = sentences[cursor % sentences.length];
+      cursor++;
+      return raw.length > 22 ? raw.slice(0, 22) : raw;
+    };
+
+    const lyricsBlocks = parts.map((partLabel, idx) => {
+      const lower = partLabel.toLowerCase();
+      const tag = `[${idx + 1}. ${partLabel}]`;
+
+      if (lower.includes("intro") || partLabel.includes("前奏") || partLabel.includes("序奏")) {
+        return `${tag}\n（${state.bpm} BPM｜${state.leadInstrument}鋪陳，引出文章主題「${k1}」與「${k2}」）`;
+      }
+      if (lower.includes("outro") || lower.includes("coda") || partLabel.includes("尾奏") || partLabel.includes("尾聲")) {
+        return `${tag}\n（音樂漸弱收束，餘韻停留在「${k3}」與《${title}》的深層迴響）`;
+      }
+      if (lower.includes("interlude") || lower.includes("dance") || lower.includes("cadenza") ||
+          partLabel.includes("間奏") || partLabel.includes("舞蹈") || partLabel.includes("華彩")) {
+        return `${tag}\n（器樂變奏間奏：延續「${k1}」的情感張力推向下一段）`;
+      }
+      if (lower.includes("chorus") || lower.includes("aria") || partLabel.includes("副歌") || partLabel.includes("詠嘆")) {
+        const l1 = nextLine(`在${k1}與${k2}之間尋找答案`);
+        const l2 = nextLine(`把所有關於${k3}的故事唱完`);
+        return `${tag}\n${l1}\n這就是「${title}」最真實的模样\n${l2}\n讓${k1}照亮每一個遠方`;
+      }
+      if (lower.includes("bridge") || partLabel.includes("橋段")) {
+        const b1 = nextLine(`穿過漫長黑夜與沉默`);
+        return `${tag}\n${b1}\n當${k2}再次喚醒心中的光\n我們終將在「${title}」重逢`;
+      }
+      // Verse / Pre-Chorus / Custom
+      const v1 = nextLine(`翻開關於${k1}的篇章`);
+      const v2 = nextLine(`記錄著${k2}與${k3}的日常`);
+      const v3 = nextLine(`每一步都寫滿故事的重量`);
+      return `${tag}\n${v1}\n${v2}\n${v3}`;
+    });
+
+    state.generatedLyrics = lyricsBlocks.join("\n\n");
+    state.lyricsManuallyEdited = true;
+    state.formOrderModified = false;
+    articleSource.lastSummary = `【離線提煉】已從「${articleSource.sourceName || "貼上文案"}」萃取關鍵詞（${state.selectedKeywords.join("、")}），並依 ${parts.length} 個曲式段落編排為歌詞。`;
+    articleSource.lastEngineUsed = "離線智能提煉引擎";
+
+    if (!isLyricMode()) {
+      setMode("lyric_adv");
+    }
+    state.step = 4;
+    renderPanel();
+    drawWaveformCanvas();
+    showToast("⚡ 已透過離線引擎將文章改編為歌詞，並跳轉至步驟 4！");
+  }
+
+  async function generateLyricsFromArticle() {
+    const hasText = (articleSource.rawText || "").trim().length > 0;
+    const hasPdf = Boolean(articleSource.pdfBase64);
+    if (!hasText && !hasPdf) {
+      showToast("⚠️ 請先上傳 .txt/.docx/.pdf 文件、擷取網址或貼上文章內容！");
+      return;
+    }
+
+    const apiKey = (uploadedAudio.geminiApiKey || "").trim();
+    if (!apiKey) {
+      generateLyricsFromArticleOffline();
+      return;
+    }
+
+    articleSource.isGenerating = true;
+    renderPanel();
+
+    try {
+      const selectedModel = uploadedAudio.geminiModel || "gemini-3-flash-preview";
+      const sys = currentSystem();
+      const partsList = state.formStructure.length
+        ? state.formStructure.map((p, i) => `${i + 1}. ${p}`).join("\n")
+        : "1. 前奏 Intro\n2. 主歌 A1\n3. 副歌 B1\n4. 尾奏 Outro";
+
+      const modeInstruction = articleSource.conversionMode === "rewrite_rhyme"
+        ? "請保留參考文本的句式節奏、段落呼吸與修辭張力，進行「同格律二創改寫」，融入新歌名與主題關鍵詞。"
+        : "這是一篇尚未成為歌詞的完整文章／文案／文件內容。請深度提煉文章的核心主旨、情感轉折與關鍵意象，將散文式的敘述濃縮改編成「極具音樂性、節奏感與押韻韻腳的可演唱歌詞」。";
+
+      const promptText = `你是一位華語與國際頂級作詞家與音樂製作人。
+${modeInstruction}
+
+【目標音樂設定】
+- 曲風體系：${sys.name}（${sys.enName}）
+- 速度與拍號：${state.bpm} BPM ｜ ${state.timeSignature}
+- 核心情緒氛圍：${state.moods.join("、")}
+- 詞曲格律要求：${state.lyricPattern}
+- 押韻聲韻學要求：${state.rhymeAndProsody}
+
+【必須嚴格遵循的曲式段落順序（請逐段寫出對應的 [編號. 段落名稱] 標籤與歌詞）】
+${partsList}
+
+請嚴格只輸出一段合法的 JSON（不要 markdown 標記或額外說明），格式如下：
+{
+  "suggestedSongTitle": "依據文章靈魂提煉出的最貼切新歌名",
+  "extractedKeywords": ["核心關鍵詞1", "核心關鍵詞2", "核心關鍵詞3", "核心關鍵詞4"],
+  "articleSummary": "一句話精準摘要原文章核心主題與改編亮點（50字以內）",
+  "adaptedLyrics": "完整可演唱歌詞（必須包含上述所有曲式段落標籤，且每段歌詞皆具備音樂韻律與押韻）"
+}
+
+${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawText.slice(0, 14000)}` : "【待改編的原始文件】請直接閱讀我隨附的 PDF 文件完整內容並改編成歌詞。"}`;
+
+      const contentParts = [{ text: promptText }];
+      if (hasPdf) {
+        contentParts.push({
+          inline_data: {
+            mime_type: articleSource.pdfMimeType || "application/pdf",
+            data: articleSource.pdfBase64
+          }
+        });
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: contentParts }],
+          generationConfig: {
+            temperature: 0.65,
+            responseMimeType: "application/json"
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error?.message || `HTTP ${response.status}`);
+      }
+
+      const result = await response.json();
+      const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleanJsonText = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+      const parsed = JSON.parse(cleanJsonText);
+
+      if (parsed.suggestedSongTitle) {
+        state.songTitle = parsed.suggestedSongTitle;
+        uploadedAudio.geminiAppliedTitle = state.songTitle;
+      }
+      if (Array.isArray(parsed.extractedKeywords) && parsed.extractedKeywords.length) {
+        state.selectedKeywords = parsed.extractedKeywords;
+        uploadedAudio.geminiAppliedKeywords = state.selectedKeywords.join("、");
+      }
+      if (parsed.adaptedLyrics) {
+        state.generatedLyrics = parsed.adaptedLyrics;
+        state.lyricsManuallyEdited = true;
+        state.formOrderModified = false;
+      }
+      articleSource.lastSummary = parsed.articleSummary || `已由 ${selectedModel} 完成文章深度改編`;
+      articleSource.lastEngineUsed = `Gemini AI (${selectedModel})`;
+      articleSource.isGenerating = false;
+
+      if (!isLyricMode()) {
+        setMode("lyric_adv");
+      }
+      state.step = 4;
+      renderPanel();
+      drawWaveformCanvas();
+      showToast(`🧠 ${selectedModel} 已將文章深度改編為完整歌詞，並同步歌名與關鍵詞！`);
+    } catch (err) {
+      articleSource.isGenerating = false;
+      renderPanel();
+      alert("Gemini 文章轉歌詞失敗：" + err.message);
+    }
+  }
+
+  function renderArticleToLyricsCard() {
+    if (!isLyricMode()) return "";
+    const hasKey = Boolean((uploadedAudio.geminiApiKey || "").trim());
+    return `
+      <div class="section-block info-card" style="border:1px solid rgba(255,109,51,0.38); background:linear-gradient(135deg, rgba(255,109,51,0.06) 0%, #161616 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <h4 style="margin:0; color:var(--accent);">📄 文章 / 文件（.txt / .docx / .pdf）/ 文案 / 網址 轉歌詞工作室</h4>
+          <span style="font-size:12px; padding:3px 10px; border-radius:999px; background:${hasKey ? 'rgba(255,109,51,0.2)' : '#252525'}; color:${hasKey ? '#ffb08e' : '#aaa'};">
+            ${hasKey ? '🧠 已偵測 API Key：將使用 Gemini AI 深度改編' : '⚡ 離線模式：未填 API Key 將自動走本地提煉生成'}
+          </span>
+        </div>
+        <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">
+          匯入尚未成詞的文章、故事、企劃書或網頁連結，系統會自動提煉主題關鍵詞、建議新歌名，並依照曲風與步驟 4 曲式順序改編為押韻歌詞。
+        </div>
+
+        <!-- Source Mode Tabs -->
+        <div class="pill-group" style="margin-bottom:12px;">
+          <button type="button" class="pill-btn ${articleSource.activeTab === 'file' ? 'active' : ''}" onclick="setArticleTab('file')">📂 上傳文件（.txt / .docx / .pdf）</button>
+          <button type="button" class="pill-btn ${articleSource.activeTab === 'paste' ? 'active' : ''}" onclick="setArticleTab('paste')">📝 貼上文章 / 文案 / 現成歌詞</button>
+          <button type="button" class="pill-btn ${articleSource.activeTab === 'url' ? 'active' : ''}" onclick="setArticleTab('url')">🌐 輸入網址連結（URL）</button>
+        </div>
+
+        ${articleSource.activeTab === 'file' ? `
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; padding:12px; border-radius:10px; border:1px dashed #444; background:#141414;">
+            <label class="btn-primary" style="cursor:pointer; margin:0;">
+              📎 選擇 .txt / .docx / .pdf 檔案
+              <input type="file" accept=".txt,.md,.docx,.pdf" style="display:none;" onchange="handleArticleFileUpload(this.files[0]); this.value='';" />
+            </label>
+            <span style="font-size:13px; color:var(--text-secondary);">
+              ${articleSource.isExtracting
+                ? '⏳ 正在解析文件文字內容...'
+                : (articleSource.sourceName && articleSource.activeTab === 'file'
+                    ? `已載入：<strong>${escapeHtml(articleSource.sourceName)}</strong>`
+                    : '支援純文字檔（.txt）、Word 文件（.docx）與 PDF 文件（.pdf）')}
+            </span>
+          </div>
+        ` : ''}
+
+        ${articleSource.activeTab === 'url' ? `
+          <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <input type="text" class="text-input" style="margin-bottom:0; flex:1; min-width:220px;"
+                   placeholder="貼上公開文章或網頁網址（例如：https://...）"
+                   value="${escapeHtml(articleSource.urlInput)}"
+                   oninput="articleSource.urlInput=this.value;" />
+            <button type="button" class="btn-secondary" onclick="fetchArticleFromUrl()" ${articleSource.isExtracting ? 'disabled' : ''}>
+              ${articleSource.isExtracting ? '⏳ 擷取中...' : '🌐 擷取網頁正文'}
+            </button>
+          </div>
+        ` : ''}
+
+        <div class="section-label" style="font-size:12.5px;">
+          已萃取／待改編文章內容預覽（可直接編輯或貼上文字，目前 ${articleSource.rawText.length} 字）：
+        </div>
+        <textarea class="textarea-input" rows="4" style="min-height:105px; font-size:13.5px; margin-bottom:10px;"
+                  placeholder="在此直接貼上文章段落、散文故事、品牌文案或現成歌詞，或透過上方按鈕上傳 .txt / .docx / .pdf / 網址自動填入..."
+                  oninput="articleSource.rawText=this.value;">${escapeHtml(articleSource.rawText)}</textarea>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12.5px;">
+            <span style="color:var(--text-secondary);">改編方式：</span>
+            <button type="button" class="pill-btn ${articleSource.conversionMode === 'adapt_article' ? 'active' : ''}"
+                    style="padding:4px 10px; font-size:12px;"
+                    onclick="articleSource.conversionMode='adapt_article'; renderPanel();">
+              ✨ 文章提煉轉歌詞（散文／企劃／網頁）
+            </button>
+            <button type="button" class="pill-btn ${articleSource.conversionMode === 'rewrite_rhyme' ? 'active' : ''}"
+                    style="padding:4px 10px; font-size:12px;"
+                    onclick="articleSource.conversionMode='rewrite_rhyme'; renderPanel();">
+              🔄 同格律二創改寫（現成歌詞仿寫）
+            </button>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="generateLyricsFromArticle()" ${articleSource.isGenerating ? 'disabled' : ''}>
+            ${articleSource.isGenerating
+              ? '⏳ 正在將文章改編為歌詞...'
+              : (hasKey ? '🧠 Gemini AI 深度改編為歌詞（自動跳轉步驟 4）' : '⚡ 離線提煉生成歌詞（自動跳轉步驟 4）')}
+          </button>
+        </div>
+
+        ${articleSource.lastSummary ? `
+          <div style="margin-top:10px; padding:8px 12px; border-radius:8px; background:rgba(255,109,51,0.12); font-size:12.5px; color:#ffd6c4;">
+            ✅ <strong>${escapeHtml(articleSource.lastEngineUsed)}</strong>：${escapeHtml(articleSource.lastSummary)}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // 9. DYNAMIC PANEL RENDERER (STEPS 1 TO 5)
+  // =========================================================================
+  function renderGlobalAppliedBanner() {
+    if (!uploadedAudio.lastAppliedReport) return "";
+    const rowsHtml = uploadedAudio.lastAppliedReport.map(r => `
+      <tr>
+        <td><strong>${escapeHtml(r.item)}</strong></td>
+        <td style="color:#f3f3f3;">${escapeHtml(r.value)}</td>
+        <td style="color:#a0a0a0;">${escapeHtml(r.location)}</td>
+        <td><button class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="goStep(${r.step})">步驟 ${r.step}</button></td>
+      </tr>
+    `).join("");
+
+    return `
+      <div style="margin-bottom:20px; background:linear-gradient(135deg, rgba(255,109,51,0.12) 0%, #141414 100%); border:1px solid var(--accent); border-radius:12px; padding:14px 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:14.5px; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:8px;">
+            <span>📋 Gemini AI 深度解析「全數套用項目總覽」（共 28 項深度音樂元素｜全頁同步顯示）</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="uploadedAudio.reportExpanded=!uploadedAudio.reportExpanded; renderPanel(); drawWaveformCanvas();">
+              ${uploadedAudio.reportExpanded ? '🔼 收合對照表' : '🔽 展開 28 項完整對照表'}
+            </button>
+            <button class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="uploadedAudio.lastAppliedReport=null; renderPanel(); drawWaveformCanvas();" title="清除此份解析紀錄">✕</button>
+          </div>
+        </div>
+        ${uploadedAudio.reportExpanded ? `
+          <div style="overflow-x:auto; margin-top:12px;">
+            <table class="guide-table" style="margin-bottom:0; font-size:12.5px;">
+              <thead>
+                <tr>
+                  <th style="width:155px;">套用項目</th>
+                  <th>AI 解析並寫入的實際內容</th>
+                  <th style="width:230px;">在 App 的哪裡查看</th>
+                  <th style="width:82px;">跳轉</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderAppliedFieldLabel(baseLabel, reportIndex, extraSuffix = "") {
+    if (isAdvMode() && uploadedAudio.lastAppliedReport && uploadedAudio.lastAppliedReport[reportIndex]) {
+      const val = uploadedAudio.lastAppliedReport[reportIndex].value;
+      return `${baseLabel} 已經套用Gemini AI 深度解析 <span style="color:var(--accent); font-weight:700;">${escapeHtml(val)}</span>${extraSuffix}`;
+    }
+    return `${baseLabel}${extraSuffix}`;
+  }
+
+  function renderOptionAiBadge(indices) {
+    if (!uploadedAudio.lastAppliedReport) return "";
+    const matched = indices.map(idx => uploadedAudio.lastAppliedReport[idx]).filter(Boolean);
+    if (!matched.length) return "";
+    return `
+      <div style="margin:6px 0 10px; padding:8px 12px; border-radius:8px; background:rgba(255,109,51,0.1); border-left:3px solid var(--accent); font-size:12.5px; color:#ffd6c4;">
+        ${matched.map(m => `<div>🤖 <strong>AI 已套用【${escapeHtml(m.item)}】</strong>：${escapeHtml(m.value)}</div>`).join("")}
+      </div>
+    `;
+  }
+
+  function renderPanel() {
+    try {
+      updateSummaryBox();
+      const panel = document.getElementById("panelContent");
+      const sys = currentSystem();
+
+      if (state.step === 1) {
+        const catNames = Object.keys(sys.themeCategories);
+        const currentWords = sys.themeCategories[state.themeCategory] || [];
+
+        panel.innerHTML = `
+          <div class="panel-header">
+            <div class="panel-title">${state.mode === 'lyric_basic' ? '1 構想與曲風元素' : (state.mode === 'inst_basic' ? '1 選擇四大曲風資料庫' : '1 音檔上傳與曲風元素')}</div>
+            <div class="panel-subtitle">${state.mode === 'lyric_basic'
+              ? '請先選擇目標音樂元素體系（四大曲風資料庫），並決定新歌名與主題關鍵詞。'
+              : (state.mode === 'inst_basic'
+                ? '請先選擇目標音樂元素體系（四大曲風資料庫），並決定新曲名稱與主題關鍵詞。'
+                : '可上傳自己的參考音檔（華語 / K-Pop / 美國流行 / 古典樂）自動提取元素，或直接從下方四大體系開始。')}</div>
+          </div>
+
+          ${renderGlobalAppliedBanner()}
+          ${isAdvMode() ? `
+          <!-- Audio Upload & Dual-Track Extraction Studio -->
+          <div class="audio-dropzone" id="audioDropzone"
+               ondragover="event.preventDefault(); this.classList.add('dragover');"
+               ondragleave="this.classList.remove('dragover');"
+               ondrop="event.preventDefault(); this.classList.remove('dragover'); handleAudioFileUpload(event.dataTransfer.files[0]);">
+            <div class="dropzone-top">
+              <div>
+                <div style="font-size:15px; font-weight:700; color:var(--text-primary);">
+                  🎵 上傳參考音檔提取音樂元素（支援 MP3 / WAV / M4A / FLAC）
+                </div>
+                <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
+                  ${uploadedAudio.fileName
+                    ? `已載入：<strong>${escapeHtml(uploadedAudio.fileName)}</strong>（${uploadedAudio.durationSec.toFixed(1)} 秒）`
+                    : '拖曳任意華語經典、韓國 K-Pop、美國流行或古典樂音檔至此，自動生成波形與聲學參數'}
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-secondary" onclick="openGuideModal('prompt')" title="免 API Key 也可複製萬用指令給 Gemini 對話框解析">
+                  💬 對話框指令法（免 Key）
+                </button>
+                ${uploadedAudio.objectUrl ? `
+                  <button class="btn-secondary" onclick="toggleUploadedFilePlayback()">
+                    ${uploadedAudio.isPlayingFile ? '⏸️ 暫停原曲' : '▶️ 試聽原曲'}
+                  </button>
+                ` : ''}
+                <label class="btn-primary" style="cursor:pointer;">
+                  📂 選擇音檔上傳
+                  <input type="file" accept="audio/*" style="display:none;" onchange="handleAudioFileUpload(this.files[0]); this.value='';" />
+                </label>
+              </div>
+            </div>
+
+            ${uploadedAudio.peaks.length ? `
+              <div class="waveform-wrap">
+                <canvas id="waveformCanvas"></canvas>
+                <div class="acoustic-metrics-bar">
+                  <div class="metric-chip"><span>偵測速度（Tempo）</span><strong>${uploadedAudio.metrics.bpm} BPM</strong></div>
+                  <div class="metric-chip"><span>動態範圍（Dynamic）</span><strong>${uploadedAudio.metrics.dynamicRangeDb} dB</strong></div>
+                  <div class="metric-chip"><span>頻譜明亮度</span><strong>${uploadedAudio.metrics.brightnessHz} Hz</strong></div>
+                  <div class="metric-chip"><span>自動曲風判定</span><strong>${uploadedAudio.metrics.suggestedSystemName}</strong></div>
+                </div>
+              </div>
+
+              <div class="dual-engine-actions">
+                <button class="btn-secondary" onclick="applyOfflineAcousticExtraction()">
+                  ⚡ 軌道 A：一鍵套用離線聲學參數（免 API Key）
+                </button>
+                <div class="api-key-inline">
+                  <input type="password" placeholder="輸入 Gemini API Key（以 AIza 開頭）"
+                         value="${escapeHtml(uploadedAudio.geminiApiKey)}"
+                         oninput="saveApiKey(this.value)" />
+                  <select class="select-input" onchange="saveGeminiModel(this.value)" title="選擇 Gemini 解析模型">
+                    <option value="gemini-3.1-pro-preview" ${uploadedAudio.geminiModel === 'gemini-3.1-pro-preview' ? 'selected' : ''}>gemini-3.1-pro-preview</option>
+                    <option value="gemini-3-flash-preview" ${uploadedAudio.geminiModel === 'gemini-3-flash-preview' ? 'selected' : ''}>gemini-3-flash-preview</option>
+                  </select>
+                  <button class="btn-primary" onclick="runGeminiDeepAnalysis()" ${uploadedAudio.isAnalyzingGemini ? 'disabled' : ''}>
+                    ${uploadedAudio.isAnalyzingGemini ? '⏳ 解析中...' : '🧠 軌道 B：Gemini AI 深度解析'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="byok-notice">
+              <span>🔒 <strong>隱私與模型說明：</strong>預設已設為高免費額度 <code>gemini-3-flash-preview</code>（可於選單切換至 3.1 Pro）；金鑰僅存於本機 <code>localStorage</code>，上傳 GitHub 公開後他人無法看到。</span>
+              <span>
+                <a onclick="openGuideModal('apikey')">如何取得 API Key？</a> ｜ 
+                <a onclick="openGuideModal('permissions')">多人共用權限說明</a>
+              </span>
+            </div>
+          </div>
+          ` : ''}
+
+          ${(!isAdvMode() && isLyricMode()) ? `
+            <div class="section-block info-card" style="padding:12px 16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span style="font-size:13px; color:var(--text-secondary);">🔑 <strong>選填 Gemini API Key</strong>（填入後「文章／文件／網址轉歌詞」將自動啟用 Gemini AI 深度改編；不填則走離線生成）：</span>
+                <div class="api-key-inline">
+                  <input type="password" placeholder="輸入 Gemini API Key（以 AIza 開頭）"
+                         value="${escapeHtml(uploadedAudio.geminiApiKey)}"
+                         oninput="saveApiKey(this.value)" />
+                  <select class="select-input" onchange="saveGeminiModel(this.value)">
+                    <option value="gemini-3.1-pro-preview" ${uploadedAudio.geminiModel === 'gemini-3.1-pro-preview' ? 'selected' : ''}>gemini-3.1-pro-preview</option>
+                    <option value="gemini-3-flash-preview" ${uploadedAudio.geminiModel === 'gemini-3-flash-preview' ? 'selected' : ''}>gemini-3-flash-preview</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+          ${renderArticleToLyricsCard()}
+
+          <div class="section-block">
+            <div class="section-label">${!isAdvMode() ? '請選擇目標音樂元素體系（四大曲風資料庫）' : renderAppliedFieldLabel('或直接選擇目標音樂元素體系（四大曲風資料庫）', 1)}</div>
+            <div class="genre-cards-grid">
+              ${Object.values(GENRE_SYSTEMS).map(g => `
+                <div class="genre-card ${state.systemId === g.id ? 'active' : ''}" onclick="selectGenreSystem('${g.id}')">
+                  <div class="genre-card-top">
+                    <span class="genre-card-title">${g.icon} ${g.name}</span>
+                    ${state.systemId === g.id ? '<span style="color:var(--accent);font-size:12px;">● 已選</span>' : ''}
+                  </div>
+                  <div class="genre-card-sub">${g.desc}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="section-label" style="margin-top:12px;">${!isAdvMode() ? '選擇該體系的經典編曲子流派' : '選擇該體系的經典編曲子流派（或匯入 JSON）'}</div>
+            <div class="pill-group">
+              ${sys.presets.map(p => `
+                <button class="pill-btn ${state.presetId === p.id ? 'active' : ''}" onclick="loadGenrePreset('${sys.id}', false, '${p.id}')">
+                  ${p.label}
+                </button>
+              `).join("")}
+              ${isAdvMode() ? '<button class="pill-btn" onclick="openJsonModal()">📥 匯入 / 檢視 JSON 元素</button>' : ''}
+            </div>
+          </div>
+
+          <div class="section-block">
+            <button class="btn-primary" onclick="triggerOneClickInspiration()">
+              🎲 一鍵靈感（隨機新歌名與 3 個主題關鍵詞）
+            </button>
+          </div>
+
+          ${isAdvMode() ? `
+            <div class="section-block info-card">
+              <h4>🏛️ 原曲風格定位與時代美學（Era & Aesthetics）</h4>
+              ${renderOptionAiBadge([2, 3])}
+              <div class="two-col">
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('原曲風格與魅力簡述', 2)}</div>
+                  <textarea class="textarea-input" rows="3" style="min-height:92px; line-height:1.55;" oninput="state.sourceLabel=this.value; updateSummaryBox();">${escapeHtml(state.sourceLabel)}</textarea>
+                </div>
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('時代美學與製作流派', 3)}</div>
+                  <textarea class="textarea-input" rows="3" style="min-height:92px; line-height:1.55;" oninput="state.eraAesthetics=this.value;">${escapeHtml(state.eraAesthetics)}</textarea>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="section-block">
+            <div class="section-label">${(isAdvMode() && uploadedAudio.geminiAppliedTitle)
+              ? `新歌名 已經套用Gemini AI 深度解析 <span style="color:var(--accent); font-weight:700;">${escapeHtml(uploadedAudio.geminiAppliedTitle)}</span>`
+              : (isLyricMode() ? '新歌名' : '新曲名稱')}${(state.systemId === 'kpop' && isLyricMode()) ? ' <span class="section-hint">（已為韓國 K-Pop 全部選項附上中文歌名翻譯）</span>' : ''}</div>
+            ${renderOptionAiBadge([4, 5])}
+            <input type="text" class="text-input" value="${escapeHtml(state.songTitle)}"
+                   placeholder="輸入新歌名，或點選下方靈感標籤"
+                   oninput="state.songTitle = this.value; updateSummaryBox();" />
+            <div class="pill-group">
+              ${sys.titlePool.map(t => `
+                <button class="pill-btn ${state.songTitle === t ? 'active' : ''}"
+                        onclick="state.songTitle='${escapeAttr(t)}'; renderPanel(); drawWaveformCanvas();">
+                  ${escapeHtml(t)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">${(isAdvMode() && uploadedAudio.geminiAppliedKeywords)
+              ? `主題靈感庫 已經套用Gemini AI 深度解析 <span style="color:var(--accent); font-weight:700;">${escapeHtml(uploadedAudio.geminiAppliedKeywords)}</span> <span class="section-hint">（已選 ${state.selectedKeywords.length} 個）</span>`
+              : `主題靈感庫 <span class="section-hint">先選分類，再點選關鍵詞加入故事（已選 ${state.selectedKeywords.length} 個）</span>`}</div>
+            <div class="pill-group" style="margin-bottom:12px;">
+              ${catNames.map(cat => `
+                <button class="pill-btn ${state.themeCategory === cat ? 'active' : ''}"
+                        onclick="state.themeCategory='${cat}'; renderPanel(); drawWaveformCanvas();">
+                  ${cat}
+                </button>
+              `).join("")}
+            </div>
+            <div class="pill-group">
+              ${currentWords.map(w => {
+                const active = state.selectedKeywords.includes(w);
+                return `<button class="pill-btn ${active ? 'active' : ''}" onclick="toggleKeyword('${escapeAttr(w)}')">${active ? '✓ ' : '+ '}${escapeHtml(w)}</button>`;
+              }).join("")}
+            </div>
+          </div>
+
+          ${renderFooterNav(false, true)}
+        `;
+        requestAnimationFrame(drawWaveformCanvas);
+      } else if (state.step === 2) {
+        const allMoods = ["深沉哀婉", "懷舊電影感", "霸氣自信", "未來賽博感", "Y2K 復古夢幻", "午夜馳騁", "慵懶性感", "史詩悲壯", "莊嚴理性", "詩意唯美"];
+        const allHarmony = ["大調底色轉關係小調", "弗里吉亞異國半音張力", "Maj9 / Min9 夢幻爵士和弦", "I-V-vi-IV 冠軍四和弦", "半音階和聲遊走", "卡農與賦格對位", "中國五聲音階旋律"];
+
+        panel.innerHTML = `
+          <div class="panel-header">
+            <div class="panel-title">2 曲風情緒、旋律與和聲進行 ${isAdvMode() ? '<span class="tag-advanced">高階樂理與律動控制</span>' : ''}</div>
+            <div class="panel-subtitle">繼承「${sys.name}」的節奏微時間感、情緒張力曲線、和弦級數與旋律跳進輪廓。</div>
+          </div>
+
+          ${renderGlobalAppliedBanner()}
+          <div class="two-col section-block">
+            <div class="info-card">
+              <h4>⏱️ 速度（BPM）、拍號與微時間律動</h4>
+              ${renderOptionAiBadge([6, 7, 8])}
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span>${renderAppliedFieldLabel('基礎速度（Tempo）', 6)}</span>
+                  <strong style="color:var(--accent);">${state.bpm} BPM</strong>
+                </div>
+                <input type="range" min="50" max="165" value="${state.bpm}"
+                       oninput="state.bpm=Number(this.value); this.previousElementSibling.lastElementChild.textContent=this.value+' BPM'; updateSummaryBox();" />
+              </div>
+              <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('拍號與基礎律動', 7)}</div>
+              <div class="pill-group" style="margin-bottom:12px;">
+                ${["4/4 拍（Rubato 彈性律動）", "4/4 拍（UK Garage 2-Step 碎拍）", "4/4 拍（Disco-Pop 律動）", "4/4 拍（慵懶 Swing 搖擺感）", "3/4 拍（浪漫派圓舞曲感）"].map(ts => `
+                  <button class="pill-btn ${state.timeSignature === ts ? 'active' : ''}"
+                          onclick="state.timeSignature='${ts}'; renderPanel();">
+                    ${ts}
+                  </button>
+                `).join("")}
+              </div>
+              ${isAdvMode() ? `
+                <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('微時間律動感（Groove Pocket）', 8)}</div>
+                <input type="text" class="text-input" value="${escapeHtml(state.groovePocket)}" oninput="state.groovePocket=this.value;" />
+              ` : ''}
+            </div>
+
+            <div class="info-card">
+              <h4>🎭 ${renderAppliedFieldLabel('核心情緒氛圍（可複選）', 9)}</h4>
+              ${renderOptionAiBadge([9, 10])}
+              <div class="pill-group" style="margin-bottom:12px;">
+                ${allMoods.map(m => {
+                  const active = state.moods.includes(m);
+                  return `<button class="pill-btn ${active ? 'active' : ''}" onclick="toggleArrayItem('moods', '${m}')">${m}</button>`;
+                }).join("")}
+              </div>
+              ${isAdvMode() ? `
+                <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('全曲情緒張力推進曲線（Emotional Arc）', 10)}</div>
+                <input type="text" class="text-input" value="${escapeHtml(state.emotionalArc)}" oninput="state.emotionalArc=this.value;" />
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="section-block info-card">
+            <h4>🎹 調性色彩、和弦進行級數與旋律跳進</h4>
+            ${renderOptionAiBadge([11, 12, 13])}
+            <div class="two-col">
+              <div>
+                <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('主調性與調式色彩', 11)}</div>
+                <input type="text" class="text-input" value="${escapeHtml(state.keyHarmony)}"
+                       oninput="state.keyHarmony=this.value; updateSummaryBox();" />
+              </div>
+              ${isAdvMode() ? `
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('核心和弦進行級數（Chord Progression）', 12)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.chordProgression)}"
+                         oninput="state.chordProgression=this.value;" />
+                </div>
+              ` : '<div></div>'}
+            </div>
+            <div class="pill-group" style="margin-bottom:12px;">
+              ${allHarmony.map(h => {
+                const active = state.harmonyTags.includes(h);
+                return `<button class="pill-btn ${active ? 'active' : ''}" onclick="toggleArrayItem('harmonyTags', '${h}')">${h}</button>`;
+              }).join("")}
+            </div>
+            ${isAdvMode() ? `
+              <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('旋律線條輪廓與音程跳進（Melody Contour & Intervals）', 13)}</div>
+              <input type="text" class="text-input" value="${escapeHtml(state.melodyContour)}" oninput="state.melodyContour=this.value;" />
+            ` : ''}
+          </div>
+
+          ${renderFooterNav(true, true)}
+        `;
+      } else if (state.step === 3) {
+        const vocalPresets = [
+          "女中低音（Contralto）絲絨胸聲＋延遲顫音",
+          "氣聲 R&B 轉音（Melisma）＋戲曲韻味咬字",
+          "高音 Belting 爆發＋冷豔態度 Rap＋多聲部和聲",
+          "自然氣聲吟唱（Breathy Natural Vocal）",
+          "流行真假音流暢切換（Falsetto Flip）",
+          "戲劇女高音 / 次女高音美聲（Bel Canto Operatic）"
+        ];
+        const instrumentPool = [
+          "原聲平台鋼琴", "獨奏小提琴（滑音）", "大型弦樂群", "長笛（句尾點綴）",
+          "超鋸齒波合成器（Supersaw）", "失真 808 重低音", "UK Garage 碎拍鼓組",
+          "Fender Rhodes 電鋼琴", "放克電貝斯", "史坦威平台鋼琴獨奏", "法國號（French Horn）", "大鍵琴（Harpsichord）"
+        ];
+
+        panel.innerHTML = `
+          <div class="panel-header">
+            <div class="panel-title">${isLyricMode() ? '3 人聲聲學、配器編制與混音音場' : '3 主奏器樂、對位織體與聲場聲學'} ${isAdvMode() ? '<span class="tag-advanced">高階聲學與編曲全參數</span>' : ''}</div>
+            <div class="panel-subtitle">${isLyricMode()
+              ? '完整設定演唱者聲區、胸腔共鳴、唱腔技巧、咬字合音，以及伴奏配器與混音音場。'
+              : '專注於純音樂的核心主奏樂器、演奏技法、副旋律對位、織體密度與音樂廳聲場。'}</div>
+          </div>
+
+          ${renderGlobalAppliedBanner()}
+          ${isLyricMode() ? `
+            <div class="section-block info-card">
+              <h4>🎤 ${renderAppliedFieldLabel('人聲聲線與演唱技巧', 14)}</h4>
+              ${renderOptionAiBadge([14, 15, 16, 17])}
+              <div class="pill-group" style="margin-bottom:12px;">
+                ${vocalPresets.map(v => `
+                  <button class="pill-btn ${state.vocalStyle === v ? 'active' : ''}"
+                          onclick="state.vocalStyle='${v}'; renderPanel();">
+                    ${v}
+                  </button>
+                `).join("")}
+              </div>
+              <input type="text" class="text-input" value="${escapeHtml(state.vocalStyle)}" oninput="state.vocalStyle=this.value; updateSummaryBox();" />
+              ${isAdvMode() ? `
+                <div class="two-col" style="margin-top:8px;">
+                  <div class="slider-row">
+                    <div class="slider-header"><span>${renderAppliedFieldLabel('胸腔共鳴比例與音域跨度', 15)}</span><strong style="color:var(--accent);">${state.chestRatio}%</strong></div>
+                    <input type="range" min="20" max="95" value="${state.chestRatio}"
+                           oninput="state.chestRatio=Number(this.value); this.previousElementSibling.lastElementChild.textContent=this.value+'%';" />
+                  </div>
+                  <div>
+                    <div class="section-label" style="font-size:13px;">目標音域跨度（Vocal Range）</div>
+                    <input type="text" class="text-input" value="${escapeHtml(state.vocalRange)}" oninput="state.vocalRange=this.value;" />
+                  </div>
+                </div>
+                <div class="two-col">
+                  <div>
+                    <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('細部唱腔與裝飾音技巧（Vibrato / Melisma）', 16)}</div>
+                    <input type="text" class="text-input" value="${escapeHtml(state.vocalTechniques)}" oninput="state.vocalTechniques=this.value;" />
+                  </div>
+                  <div>
+                    <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('咬字發音與和聲疊錄層次', 17)}</div>
+                    <input type="text" class="text-input" value="${escapeHtml(state.vocalDiction)}" oninput="state.vocalDiction=this.value;" />
+                  </div>
+                </div>
+                <div>
+                  <div class="section-label" style="font-size:13px;">和聲編排與疊錄層次（Backing Vocals & Harmonies）</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.backingVocals)}" oninput="state.backingVocals=this.value;" />
+                </div>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="section-block info-card">
+              <h4>🎻 核心主奏樂器、演奏技法與聲部對位（純音樂模式專屬）</h4>
+              ${renderOptionAiBadge([14, 15, 16, 17])}
+              <div class="two-col">
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('核心主奏樂器與音色型號（Lead Solo Instrument）', 14)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.leadInstrument)}" oninput="state.leadInstrument=this.value; updateSummaryBox();" />
+                </div>
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('演奏技法與觸鍵／運弓表情（Articulation）', 15)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.playingArticulation)}" oninput="state.playingArticulation=this.value;" />
+                </div>
+              </div>
+              <div class="two-col">
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('副旋律與聲部對位設計（Counter-Melody & Polyphony）', 16)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.counterMelody)}" oninput="state.counterMelody=this.value;" />
+                </div>
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('編曲織體密度演變（Arrangement Density）', 17)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.arrangementDensity)}" oninput="state.arrangementDensity=this.value;" />
+                </div>
+              </div>
+            </div>
+          `}
+
+          <div class="section-block info-card">
+            <h4>🎼 ${renderAppliedFieldLabel('核心伴奏樂器編制', 18)}</h4>
+            ${renderOptionAiBadge([18, 19])}
+            <div class="pill-group" style="margin-bottom:12px;">
+              ${instrumentPool.map(inst => {
+                const active = state.instruments.includes(inst);
+                return `<button class="pill-btn ${active ? 'active' : ''}" onclick="toggleArrayItem('instruments', '${inst}')">${active ? '✓ ' : '+ '}${inst}</button>`;
+              }).join("")}
+            </div>
+            ${isAdvMode() ? `
+              <div class="two-col" style="margin-top:8px;">
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('低音線條與打擊節奏組（Bassline & Percussion）', 19)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.bassAndPercussion)}" oninput="state.bassAndPercussion=this.value;" />
+                </div>
+                <div>
+                  <div class="section-label" style="font-size:13px;">全曲編曲層次密度（Orchestration Density）</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.arrangementDensity)}" oninput="state.arrangementDensity=this.value;" />
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${isAdvMode() ? `
+            <div class="section-block info-card">
+              <h4>🎛️ ${renderAppliedFieldLabel('高階混音年代聲學與殘響深度', 20)}</h4>
+              ${renderOptionAiBadge([20, 21])}
+              <input type="text" class="text-input" value="${escapeHtml(state.mixingStyle)}" oninput="state.mixingStyle=this.value;" />
+              <div class="slider-row">
+                <div class="slider-header"><span>空間殘響深度（Reverb / Hall Depth）</span><strong style="color:var(--accent);">${state.reverbLevel}%</strong></div>
+                <input type="range" min="15" max="95" value="${state.reverbLevel}"
+                       oninput="state.reverbLevel=Number(this.value); this.previousElementSibling.lastElementChild.textContent=this.value+'%';" />
+              </div>
+              <div class="two-col">
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('立體聲場定位與動態對比', 21)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.stereoImaging)}" oninput="state.stereoImaging=this.value;" />
+                </div>
+                <div>
+                  <div class="section-label" style="font-size:13px;">全曲動態對比與響度落差（Dynamic Contrast）</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.dynamicContrast)}" oninput="state.dynamicContrast=this.value;" />
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${renderFooterNav(true, true)}
+        `;
+      } else if (state.step === 4) {
+        panel.innerHTML = `
+          <div class="panel-header">
+            <div class="panel-title">${isLyricMode() ? '4 曲式結構、動機發展與同格律新詞' : '4 曲式時間軸、主題動機與高潮編排'}</div>
+            <div class="panel-subtitle">${isLyricMode()
+              ? `依據「${sys.name}」的段落時間軸、記憶點動機與押韻聲韻學，生成高度貼合原曲的全新歌詞。`
+              : '完整呈現純演奏曲的段落時間軸、主題動機（Motif）發展與最高潮管弦／電子引爆設計。'}</div>
+          </div>
+
+          ${renderGlobalAppliedBanner()}
+          <div class="section-block info-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <h4 style="margin:0;">📐 ${renderAppliedFieldLabel('曲式結構動態時間軸（Song Form）', 22)}</h4>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                ${isLyricMode() ? `
+                  <button type="button" class="btn-primary" style="padding:5px 12px; font-size:12.5px;" onclick="generateStyleMatchedLyrics(true)">
+                    ✨ 依最新曲式順序生成對應歌詞${state.formOrderModified ? '（順序已更新）' : ''}
+                  </button>
+                ` : ''}
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="resetFormStructureToPreset()">↺ 還原曲風預設曲式</button>
+              </div>
+            </div>
+            <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">
+              點擊已啟用段落可「停用移出」，使用 ◀ / ▶ 調整段落前後順序，或從下方常用庫／自訂框加入新段落（共 ${state.formStructure.length} 個啟用段落）：
+            </div>
+            ${renderOptionAiBadge([22, 23, 24, 25])}
+
+            <!-- Active Song Form Timeline Pills with Toggle & Reorder -->
+            <div class="pill-group" style="margin-bottom:12px;">
+              ${state.formStructure.map((part, idx) => `
+                <div class="pill-btn active" style="display:inline-flex; align-items:center; gap:6px; padding:6px 10px;">
+                  <span onclick="toggleFormPartActive(${idx})" title="點擊停用此段落" style="cursor:pointer;">✓ ${idx + 1}. ${escapeHtml(part)}</span>
+                  <span style="display:inline-flex; gap:3px; margin-left:4px; border-left:1px solid rgba(255,109,51,0.4); padding-left:6px;">
+                    ${idx > 0 ? `<button type="button" onclick="event.stopPropagation(); moveFormPart(${idx}, -1)" title="往前移" style="background:rgba(255,255,255,0.12); border:none; color:#fff; border-radius:4px; padding:1px 5px; cursor:pointer; font-size:11px;">◀</button>` : ''}
+                    ${idx < state.formStructure.length - 1 ? `<button type="button" onclick="event.stopPropagation(); moveFormPart(${idx}, 1)" title="往後移" style="background:rgba(255,255,255,0.12); border:none; color:#fff; border-radius:4px; padding:1px 5px; cursor:pointer; font-size:11px;">▶</button>` : ''}
+                    <button type="button" onclick="event.stopPropagation(); toggleFormPartActive(${idx})" title="停用此段落" style="background:rgba(255,80,80,0.22); border:none; color:#ffb4b4; border-radius:4px; padding:1px 5px; cursor:pointer; font-size:11px;">✕</button>
+                  </span>
+                </div>
+              `).join("")}
+            </div>
+
+            ${state.disabledFormParts.length ? `
+              <div style="margin-bottom:12px; padding:8px 10px; border-radius:8px; background:#141414; border:1px dashed #333;">
+                <div style="font-size:12px; color:var(--text-secondary); margin-bottom:6px;">已停用段落（點擊可重新啟用加入時間軸）：</div>
+                <div class="pill-group">
+                  ${state.disabledFormParts.map((part, dIdx) => `
+                    <button type="button" class="pill-btn" style="opacity:0.75;" onclick="restoreDisabledFormPart(${dIdx})">
+                      + 重新啟用：${escapeHtml(part)}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Common Song Form Library -->
+            <div class="section-label" style="font-size:13px; margin-top:6px;">常用曲式段落快速新增庫（點擊加入時間軸）</div>
+            <div class="pill-group" style="margin-bottom:12px;">
+              ${COMMON_FORM_PARTS.map(p => `
+                <button type="button" class="pill-btn" onclick="addPresetFormPart('${escapeAttr(p)}')">+ ${escapeHtml(p)}</button>
+              `).join("")}
+            </div>
+
+            <!-- Custom Song Form Segment Input -->
+            <div class="section-label" style="font-size:13px;">自訂段落名稱（例如：薩克斯風獨奏間奏 / 清唱橋段）</div>
+            <div style="display:flex; gap:8px; margin-bottom:${isAdvMode() ? '14px' : '4px'};">
+              <input type="text" id="customFormPartInput" class="text-input" style="margin-bottom:0;"
+                     placeholder="輸入自訂段落名稱，按 Enter 或點擊右側按鈕加入..."
+                     onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomFormPart(); }" />
+              <button type="button" class="btn-primary" style="white-space:nowrap;" onclick="addCustomFormPart()">➕ 新增段落</button>
+            </div>
+            ${isAdvMode() ? `
+              <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('全曲段落時間軸與小節配置（Section Timeline）', 23)}</div>
+              <input type="text" class="text-input" value="${escapeHtml(state.sectionTimeline)}" oninput="state.sectionTimeline=this.value;" />
+              <div class="two-col">
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('核心記憶點（Hook）或主題動機（Motif）發展', 24)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.hookAndMotif)}" oninput="state.hookAndMotif=this.value;" />
+                </div>
+                <div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('全曲最高潮（Climax）編曲與和聲引爆設計', 25)}</div>
+                  <input type="text" class="text-input" value="${escapeHtml(state.climaxDesign)}" oninput="state.climaxDesign=this.value;" />
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${isLyricMode() ? `
+            ${renderArticleToLyricsCard()}
+            <div class="section-block info-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                <h4 style="margin:0;">✍️ ${renderAppliedFieldLabel('同風格新詞工作區', 27)}</h4>
+                <button class="btn-primary" onclick="generateStyleMatchedLyrics(true)">✨ 依最新曲式順序與格律重新生成新歌詞</button>
+              </div>
+              ${renderOptionAiBadge([26, 27])}
+              ${isAdvMode() ? `
+                <div class="two-col" style="margin-bottom:8px;">
+                  <div>
+                    <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('詞曲句式格律與押韻聲韻', 26)}</div>
+                    <input type="text" class="text-input" value="${escapeHtml(state.lyricPattern)}" oninput="state.lyricPattern=this.value;" />
+                  </div>
+                  <div>
+                    <div class="section-label" style="font-size:13px;">押韻韻腳與母音共鳴聲韻（Rhyme & Prosody）</div>
+                    <input type="text" class="text-input" value="${escapeHtml(state.rhymeAndProsody)}" oninput="state.rhymeAndProsody=this.value;" />
+                  </div>
+                </div>
+              ` : ''}
+              <textarea class="textarea-input" style="min-height:260px; font-size:14.5px;"
+                        oninput="state.generatedLyrics=this.value; state.lyricsManuallyEdited=true;">${escapeHtml(state.generatedLyrics)}</textarea>
+            </div>
+          ` : `
+            <div class="section-block info-card">
+              <h4>🎼 ${renderAppliedFieldLabel('純演奏曲動態張力與聲部輪替指引', 26)}</h4>
+              ${renderOptionAiBadge([26])}
+              <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
+                系統已為純演奏曲《${escapeHtml(state.songTitle)}》整合主奏樂器（${escapeHtml(state.leadInstrument)}）、副旋律對位（${escapeHtml(state.counterMelody)}）與織體演變（${escapeHtml(state.arrangementDensity)}），可直接於下一步複製至 Suno / Udio 生成純音樂。
+              </p>
+            </div>
+          `}
+
+          ${renderFooterNav(true, true)}
+        `;
+      } else if (state.step === 5) {
+        const stylePrompt = buildSunoStylePrompt();
+        const fullPackage = buildFullDeliverableText();
+        const exportJson = JSON.stringify(buildExportJson(), null, 2);
+
+        panel.innerHTML = `
+          <div class="panel-header">
+            <div class="panel-title">5 輸出與 28 項音樂元素 JSON 打包</div>
+            <div class="panel-subtitle">全部 28 項深度音樂元素已完成融合！您可直接複製 AI 音樂生成提示詞（Suno / Udio），或下載完整 JSON 元素檔。</div>
+          </div>
+
+          ${renderGlobalAppliedBanner()}
+          ${renderOptionAiBadge([0, 1, 4, 5, 26, 27])}
+
+          <div class="section-block info-card" style="border:1px solid rgba(255,109,51,0.45); background:linear-gradient(135deg, rgba(255,109,51,0.08) 0%, #161616 100%);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <h4 style="margin:0; color:var(--accent);">🎯 本次已套用之全部音樂元素總覽（步驟 1～4 選項同步彙整）</h4>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="goStep(1)">✏️ 改歌名/關鍵詞</button>
+                <button class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="goStep(2)">🎹 改調性/情緒</button>
+                <button class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="goStep(3)">🎻 改人聲/配器</button>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px 18px; font-size:13.5px; line-height:1.6;">
+              <div><span style="color:var(--text-secondary);">音樂元素體系：</span><strong style="color:#fff;">${currentSystem().icon} ${escapeHtml(currentSystem().name)}（${escapeHtml(state.sourceLabel)}）</strong></div>
+              <div><span style="color:var(--text-secondary);">${isLyricMode() ? '目標新歌名' : '目標新曲名稱'}：</span><strong style="color:#fff;">《${escapeHtml(state.songTitle)}》</strong></div>
+              <div><span style="color:var(--text-secondary);">速度與拍號：</span><strong style="color:#fff;">${state.bpm} BPM ｜ ${escapeHtml(state.timeSignature)}</strong></div>
+              <div><span style="color:var(--text-secondary);">調性與和聲進行：</span><strong style="color:var(--accent);">${escapeHtml(state.keyHarmony)}</strong></div>
+              <div><span style="color:var(--text-secondary);">核心情緒氛圍：</span><strong style="color:#fff;">${escapeHtml(state.moods.join("、"))}</strong></div>
+              <div><span style="color:var(--text-secondary);">${isLyricMode() ? '人聲聲線唱腔' : '核心主奏樂器'}：</span><strong style="color:#fff;">${escapeHtml(isLyricMode() ? state.vocalStyle : state.leadInstrument)}</strong></div>
+              <div style="grid-column:1 / -1;"><span style="color:var(--text-secondary);">核心配器編制：</span><strong style="color:#fff;">${escapeHtml(state.instruments.join("、"))}</strong></div>
+              <div style="grid-column:1 / -1;"><span style="color:var(--text-secondary);">曲式結構時間軸：</span><strong style="color:#fff;">${escapeHtml(state.formStructure.join(" → "))}</strong></div>
+              ${articleSource.lastSummary ? `<div style="grid-column:1 / -1;"><span style="color:var(--text-secondary);">文章轉歌詞摘要：</span><strong style="color:var(--accent);">${escapeHtml(articleSource.lastSummary)}</strong></div>` : ''}
+              <div style="grid-column:1 / -1; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span style="color:var(--text-secondary);">主題靈感庫【${escapeHtml(state.themeCategory)}】（已選 ${state.selectedKeywords.length} 個）：</span>
+                ${state.selectedKeywords.length
+                  ? state.selectedKeywords.map(k => `<span class="pill-btn active" style="padding:3px 10px; font-size:12.5px; cursor:default;">✓ ${escapeHtml(k)}</span>`).join("")
+                  : '<span style="color:#888;">（尚未勾選關鍵詞）</span>'}
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col section-block">
+            <div class="info-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h4 style="margin:0;">🎧 Style of Music 提示詞（28 項全元素濃縮標籤）</h4>
+                <button class="btn-secondary" onclick="copyText('stylePromptBox')">📋 複製</button>
+              </div>
+              <div class="code-box" id="stylePromptBox">${escapeHtml(stylePrompt)}</div>
+            </div>
+
+            <div class="info-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h4 style="margin:0;">🧬 新曲完整 JSON 音樂元素檔（Schema v3.0）</h4>
+                <button class="btn-secondary" onclick="downloadJsonFile()">⬇️ 下載 .json</button>
+              </div>
+              <div class="code-box">${escapeHtml(exportJson)}</div>
+            </div>
+          </div>
+
+          <div class="section-block info-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h4 style="margin:0;">${isLyricMode() ? '🎤 完整歌詞與結構指令（Custom Lyrics Box）' : '🎼 純音樂段落結構與動態指令（Instrumental Prompt）'}</h4>
+              <button class="btn-primary" onclick="copyText('fullOutputBox')">📋 一鍵複製完整作品</button>
+            </div>
+            <div class="code-box" id="fullOutputBox" style="max-height:320px;">${escapeHtml(fullPackage)}</div>
+          </div>
+
+          ${renderFooterNav(true, false)}
+        `;
+      }
+    } catch (err) {
+      document.getElementById("panelContent").innerHTML = `<div style="color:#ff6d33;padding:20px;">介面載入錯誤：${err.message}</div>`;
+    }
+  }
+
+  function renderFooterNav(hasPrev, hasNext) {
+    return `
+      <div class="panel-footer">
+        <div>
+          ${hasPrev ? `<button class="btn-secondary" onclick="goStep(${state.step - 1})">← 上一步</button>` : '<span></span>'}
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-secondary" onclick="openJsonModal()">🧬 檢視 JSON</button>
+          ${hasNext ? `<button class="btn-primary" onclick="goStep(${state.step + 1})">下一步 →</button>` : `<button class="btn-primary" onclick="downloadJsonFile()">⬇️ 下載完整 JSON 元素檔</button>`}
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // 10. STATE HELPERS & PROMPT / JSON BUILDERS
+  // =========================================================================
+  function toggleKeyword(word) {
+    const idx = state.selectedKeywords.indexOf(word);
+    if (idx >= 0) state.selectedKeywords.splice(idx, 1);
+    else state.selectedKeywords.push(word);
+    if (isLyricMode() && !state.lyricsManuallyEdited && !uploadedAudio.lastAppliedReport) {
+      generateStyleMatchedLyrics(false);
+    }
+    renderPanel();
+    drawWaveformCanvas();
+  }
+
+  function toggleArrayItem(key, item) {
+    const arr = state[key];
+    const idx = arr.indexOf(item);
+    if (idx >= 0) arr.splice(idx, 1);
+    else arr.push(item);
+    renderPanel();
+  }
+
+  const COMMON_FORM_PARTS = [
+    "前奏 Intro（氛圍開場）",
+    "主歌 A1（低音敘事）",
+    "主歌 A2（情緒累積）",
+    "導歌 Pre-Chorus（情緒懸吊）",
+    "副歌 B1（核心記憶點）",
+    "間奏 Interlude（器樂對話）",
+    "副歌 B2（全編制張力）",
+    "舞蹈間奏 Dance Break（重擊變拍）",
+    "橋段 Bridge（戲劇轉折）",
+    "華彩樂段 Cadenza（獨奏炫技）",
+    "升調終極副歌 Final Chorus",
+    "尾奏 Outro（漸弱收束）"
+  ];
+
+  function toggleFormPartActive(index) {
+    state.formOrderModified = true;
+    if (index < 0 || index >= state.formStructure.length) return;
+    if (state.formStructure.length <= 1) {
+      showToast("⚠️ 曲式時間軸至少需保留 1 個段落");
+      return;
+    }
+    const [removed] = state.formStructure.splice(index, 1);
+    if (removed && !state.disabledFormParts.includes(removed)) {
+      state.disabledFormParts.push(removed);
+    }
+    if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
+    renderPanel();
+  }
+
+  function restoreDisabledFormPart(disabledIdx) {
+    state.formOrderModified = true;
+    if (disabledIdx < 0 || disabledIdx >= state.disabledFormParts.length) return;
+    const [restored] = state.disabledFormParts.splice(disabledIdx, 1);
+    if (restored) state.formStructure.push(restored);
+    if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
+    renderPanel();
+  }
+
+  function moveFormPart(index, delta) {
+    state.formOrderModified = true;
+    const target = index + delta;
+    if (index < 0 || index >= state.formStructure.length || target < 0 || target >= state.formStructure.length) return;
+    const temp = state.formStructure[index];
+    state.formStructure[index] = state.formStructure[target];
+    state.formStructure[target] = temp;
+    if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
+    renderPanel();
+  }
+
+  function addPresetFormPart(partLabel) {
+    state.formOrderModified = true;
+    const disIdx = state.disabledFormParts.indexOf(partLabel);
+    if (disIdx >= 0) state.disabledFormParts.splice(disIdx, 1);
+    state.formStructure.push(partLabel);
+    if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
+    renderPanel();
+    showToast(`✅ 已加入段落「${partLabel}」`);
+  }
+
+  function addCustomFormPart() {
+    state.formOrderModified = true;
+    const input = document.getElementById("customFormPartInput");
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) {
+      showToast("⚠️ 請先輸入自訂段落名稱");
+      return;
+    }
+    state.formStructure.push(val);
+    input.value = "";
+    if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
+    renderPanel();
+    showToast(`✅ 已新增自訂段落「${val}」`);
+  }
+
+  function resetFormStructureToPreset() {
+    state.formOrderModified = true;
+    const sys = currentSystem();
+    const preset = sys.presets.find(p => p.id === state.presetId) || sys.presets[0];
+    state.formStructure = [...preset.formStructure];
+    state.disabledFormParts = [];
+    if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
+    renderPanel();
+    showToast(`↺ 已還原「${sys.name}」預設曲式結構`);
+  }
+
+  function buildSunoStylePrompt() {
+    const sys = currentSystem();
+    const modeTag = isLyricMode() ? "Vocal Track" : "Instrumental Only, No Vocals";
+    if (!isAdvMode()) {
+      return [
+        sys.enName,
+        `${state.bpm} BPM`,
+        state.timeSignature.split("（")[0],
+        state.keyHarmony,
+        state.harmonyTags.length ? `Harmony: ${state.harmonyTags.join(", ")}` : "",
+        state.moods.join(", "),
+        isLyricMode() ? state.vocalStyle : `Lead: ${state.leadInstrument}`,
+        `Instruments: ${state.instruments.join(", ")}`,
+        modeTag
+      ].filter(Boolean).join(" | ");
+    }
+    return [
+      sys.enName,
+      state.eraAesthetics,
+      `${state.bpm} BPM`,
+      state.timeSignature.split("（")[0],
+      `Groove: ${state.groovePocket}`,
+      state.keyHarmony,
+      `Chords: ${state.chordProgression}`,
+      `Melody: ${state.melodyContour}`,
+      state.moods.join(", "),
+      isLyricMode()
+        ? `${state.vocalStyle}, ${state.vocalTechniques}, ${state.backingVocals}`
+        : `Lead Solo: ${state.leadInstrument}, ${state.playingArticulation}, Counter-Melody: ${state.counterMelody}`,
+      `Instruments: ${state.instruments.join(", ")}, ${state.bassAndPercussion}`,
+      `Production: ${state.mixingStyle}, Reverb ${state.reverbLevel}%, ${state.stereoImaging}, ${state.dynamicContrast}`,
+      modeTag
+    ].filter(Boolean).join(" | ");
+  }
+
+  function buildFullDeliverableText() {
+    if (!isLyricMode()) {
+      if (!isAdvMode()) {
+        return `[Instrumental Blueprint for "${state.songTitle}"]\n` +
+          `Theme & Keywords: [${state.themeCategory}] ${state.selectedKeywords.join(", ")}\n` +
+          `Style: ${buildSunoStylePrompt()}\n` +
+          `----------------------------------------\n` +
+          state.formStructure.map((s, i) => `[Section ${i + 1}: ${s}]\n(Instruments: ${state.instruments.join(", ")})`).join("\n\n");
+      }
+      return `[Instrumental Master Blueprint for "${state.songTitle}"]\n` +
+        `Theme & Keywords: [${state.themeCategory}] ${state.selectedKeywords.join(", ")}\n` +
+        `Style: ${buildSunoStylePrompt()}\n` +
+        `Timeline: ${state.sectionTimeline}\n` +
+        `Motif & Hook: ${state.hookAndMotif}\n` +
+        `Climax Design: ${state.climaxDesign}\n` +
+        `----------------------------------------\n` +
+        state.formStructure.map((s, i) => `[Section ${i + 1}: ${s}]\n(Lead: ${state.leadInstrument} | Counter: ${state.counterMelody} | Density: ${state.arrangementDensity})`).join("\n\n");
+    }
+    if (!isAdvMode()) {
+      return `《${state.songTitle}》\n` +
+        `主題分類與靈感關鍵詞：【${state.themeCategory}】${state.selectedKeywords.join("、")}\n` +
+        `Style Tags: ${buildSunoStylePrompt()}\n` +
+        `----------------------------------------\n` +
+        state.generatedLyrics;
+    }
+    return `《${state.songTitle}》\n` +
+      `主題分類與靈感關鍵詞：【${state.themeCategory}】${state.selectedKeywords.join("、")}\n` +
+      `Style Tags: ${buildSunoStylePrompt()}\n` +
+      `Motif & Climax: ${state.hookAndMotif} ｜ ${state.climaxDesign}\n` +
+      `----------------------------------------\n` +
+      state.generatedLyrics;
+  }
+
+  function buildExportJson() {
+    return {
+      schemaVersion: "3.0-FullSpectrum-MusicElements",
+      songTitle: state.songTitle,
+      sourceReference: state.sourceLabel,
+      eraAndAesthetics: state.eraAesthetics,
+      mode: state.mode,
+      genreSystem: {
+        id: state.systemId,
+        name: currentSystem().name,
+        presetId: state.presetId
+      },
+      musicTheory: {
+        bpm: state.bpm,
+        timeSignature: state.timeSignature,
+        groovePocket: state.groovePocket,
+        keyAndHarmony: state.keyHarmony,
+        chordProgression: state.chordProgression,
+        harmonyFeatures: state.harmonyTags,
+        melodyContour: state.melodyContour,
+        moods: state.moods,
+        emotionalArc: state.emotionalArc
+      },
+      orchestrationAndVocals: {
+        isInstrumental: !isLyricMode(),
+        vocalStyle: isLyricMode() ? state.vocalStyle : null,
+        vocalRange: isLyricMode() ? state.vocalRange : null,
+        chestResonancePercent: isLyricMode() ? state.chestRatio : null,
+        vocalTechniques: isLyricMode() ? state.vocalTechniques : null,
+        vocalDiction: isLyricMode() ? state.vocalDiction : null,
+        backingVocals: isLyricMode() ? state.backingVocals : null,
+        leadInstrument: state.leadInstrument,
+        playingArticulation: state.playingArticulation,
+        counterMelody: state.counterMelody,
+        instruments: state.instruments,
+        bassAndPercussion: state.bassAndPercussion,
+        arrangementDensity: state.arrangementDensity,
+        mixingAcoustics: state.mixingStyle,
+        reverbDepthPercent: state.reverbLevel,
+        stereoImaging: state.stereoImaging,
+        dynamicContrast: state.dynamicContrast
+      },
+      structureAndLyrics: {
+        themeCategory: state.themeCategory,
+        keywords: state.selectedKeywords,
+        formStructure: state.formStructure,
+        sectionTimeline: state.sectionTimeline,
+        hookAndMotif: state.hookAndMotif,
+        climaxDesign: state.climaxDesign,
+        lyricPattern: state.lyricPattern,
+        rhymeAndProsody: state.rhymeAndProsody,
+        lyrics: isLyricMode() ? state.generatedLyrics : ""
+      }
+    };
+  }
+
+  // =========================================================================
+  // 11. JSON MODAL IMPORT / EXPORT HANDLERS
+  // =========================================================================
+  function openJsonModal() {
+    document.getElementById("jsonEditorArea").value = JSON.stringify(buildExportJson(), null, 2);
+    document.getElementById("jsonModal").classList.add("open");
+  }
+
+  function closeJsonModal() {
+    document.getElementById("jsonModal").classList.remove("open");
+  }
+
+  function applyJsonFromEditor() {
+    try {
+      const parsed = JSON.parse(document.getElementById("jsonEditorArea").value);
+      if (parsed.songTitle) state.songTitle = parsed.songTitle;
+      if (parsed.suggestedNewTitle) state.songTitle = parsed.suggestedNewTitle;
+      if (parsed.sourceReference) state.sourceLabel = parsed.sourceReference;
+      if (parsed.sourceSongDescription) state.sourceLabel = parsed.sourceSongDescription;
+      if (parsed.eraAndAesthetics) state.eraAesthetics = parsed.eraAndAesthetics;
+      if (parsed.genreSystem && GENRE_SYSTEMS[parsed.genreSystem.id]) {
+        state.systemId = parsed.genreSystem.id;
+      }
+      if (parsed.musicTheory) {
+        const mt = parsed.musicTheory;
+        if (mt.bpm) state.bpm = Number(mt.bpm);
+        if (mt.timeSignature) state.timeSignature = mt.timeSignature;
+        if (mt.groovePocket) state.groovePocket = mt.groovePocket;
+        if (mt.keyAndHarmony) state.keyHarmony = mt.keyAndHarmony;
+        if (mt.chordProgression) state.chordProgression = mt.chordProgression;
+        if (Array.isArray(mt.harmonyFeatures)) state.harmonyTags = mt.harmonyFeatures;
+        if (mt.melodyContour) state.melodyContour = mt.melodyContour;
+        if (Array.isArray(mt.moods)) state.moods = mt.moods;
+        if (mt.emotionalArc) state.emotionalArc = mt.emotionalArc;
+      }
+      if (parsed.orchestrationAndVocals) {
+        const ov = parsed.orchestrationAndVocals;
+        if (ov.vocalStyle) state.vocalStyle = ov.vocalStyle;
+        if (ov.vocalRange) state.vocalRange = ov.vocalRange;
+        if (typeof ov.chestResonancePercent === "number") state.chestRatio = ov.chestResonancePercent;
+        if (ov.vocalTechniques) state.vocalTechniques = ov.vocalTechniques;
+        if (ov.vocalDiction) state.vocalDiction = ov.vocalDiction;
+        if (ov.backingVocals) state.backingVocals = ov.backingVocals;
+        if (ov.leadInstrument) state.leadInstrument = ov.leadInstrument;
+        if (ov.playingArticulation) state.playingArticulation = ov.playingArticulation;
+        if (ov.counterMelody) state.counterMelody = ov.counterMelody;
+        if (Array.isArray(ov.instruments)) state.instruments = ov.instruments;
+        if (ov.bassAndPercussion) state.bassAndPercussion = ov.bassAndPercussion;
+        if (ov.arrangementDensity) state.arrangementDensity = ov.arrangementDensity;
+        if (ov.mixingAcoustics) state.mixingStyle = ov.mixingAcoustics;
+        if (typeof ov.reverbDepthPercent === "number") state.reverbLevel = ov.reverbDepthPercent;
+        if (ov.stereoImaging) state.stereoImaging = ov.stereoImaging;
+        if (ov.dynamicContrast) state.dynamicContrast = ov.dynamicContrast;
+        if (typeof ov.isInstrumental === "boolean") {
+          state.mode = ov.isInstrumental ? "inst_adv" : "lyric_adv";
+        }
+      }
+      if (parsed.structureAndLyrics) {
+        const sl = parsed.structureAndLyrics;
+        if (sl.themeCategory) state.themeCategory = sl.themeCategory;
+        if (Array.isArray(sl.keywords)) state.selectedKeywords = sl.keywords;
+        if (Array.isArray(sl.formStructure)) state.formStructure = sl.formStructure;
+        if (sl.sectionTimeline) state.sectionTimeline = sl.sectionTimeline;
+        if (sl.hookAndMotif) state.hookAndMotif = sl.hookAndMotif;
+        if (sl.climaxDesign) state.climaxDesign = sl.climaxDesign;
+        if (sl.lyricPattern) state.lyricPattern = sl.lyricPattern;
+        if (sl.rhymeAndProsody) state.rhymeAndProsody = sl.rhymeAndProsody;
+        if (sl.lyrics) state.generatedLyrics = sl.lyrics;
+        if (sl.newStyleMatchedLyrics) state.generatedLyrics = sl.newStyleMatchedLyrics;
+      }
+      closeJsonModal();
+      setMode(state.mode);
+      drawWaveformCanvas();
+      showToast("✅ 已成功解析並套用 JSON 音樂元素！");
+    } catch (e) {
+      alert("JSON 格式有誤，請檢查括號或引號是否完整：" + e.message);
+    }
+  }
+
+  function handleJsonFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById("jsonEditorArea").value = e.target.result;
+      showToast("📂 已讀取本地 JSON，請點擊「套用此 JSON 元素」");
+    };
+    reader.readAsText(file);
+  }
+
+  function downloadJsonFile() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(buildExportJson(), null, 2));
+    const a = document.createElement("a");
+    a.setAttribute("href", dataStr);
+    a.setAttribute("download", `${state.songTitle || "music-dna"}-${state.systemId}.json`);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast("⬇️ JSON 音樂元素檔已下載");
+  }
+
+  function copyText(elementId) {
+    const text = document.getElementById(elementId).textContent;
+    navigator.clipboard.writeText(text).then(() => showToast("📋 已複製到剪貼簿"));
+  }
+
+  // =========================================================================
+  // 12. WEB AUDIO API HARMONY MOTIF SYNTHESIZER
+  // =========================================================================
+  let audioCtx = null;
+  let isPlaying = false;
+  let playTimer = null;
+
+  function toggleAudioPreview() {
+    const btn = document.getElementById("audioBtn");
+    if (isPlaying) {
+      isPlaying = false;
+      clearTimeout(playTimer);
+      btn.textContent = "🔊 試聽和聲動機";
+      return;
+    }
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    isPlaying = true;
+    btn.textContent = "⏹️ 停止和聲試聽";
+    playGenreProgression();
+  }
+
+  function playGenreProgression() {
+    if (!isPlaying) return;
+    const progressions = {
+      mandopop: [
+        [246.94, 311.13, 369.99, 466.16],
+        [207.65, 246.94, 311.13, 369.99],
+        [164.81, 207.65, 246.94, 311.13],
+        [185.00, 233.08, 277.18, 329.63]
+      ],
+      kpop: [
+        [185.00, 220.00, 277.18, 329.63],
+        [196.00, 246.94, 293.66, 369.99],
+        [185.00, 220.00, 277.18, 329.63],
+        [138.59, 174.61, 207.65, 246.94]
+      ],
+      uspop: [
+        [174.61, 207.65, 261.63, 311.13],
+        [138.59, 174.61, 207.65, 261.63],
+        [207.65, 261.63, 311.13, 392.00],
+        [155.56, 196.00, 233.08, 277.18]
+      ],
+      classical: [
+        [138.59, 164.81, 207.65, 277.18],
+        [146.83, 174.61, 220.00, 277.18],
+        [155.56, 207.65, 246.94, 311.13],
+        [138.59, 164.81, 207.65, 277.18]
+      ]
+    };
+
+    const chords = progressions[state.systemId] || progressions.mandopop;
+    const beatSec = 60 / state.bpm;
+    const chordDur = beatSec * 2;
+    const now = audioCtx.currentTime;
+
+    chords.forEach((chord, cIdx) => {
+      chord.forEach((freq, nIdx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = state.systemId === "kpop" ? "triangle" : "sine";
+        const startTime = now + cIdx * chordDur + nIdx * 0.08;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, startTime + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + chordDur + 0.3);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + chordDur + 0.35);
+      });
+    });
+
+    playTimer = setTimeout(() => {
+      if (isPlaying) playGenreProgression();
+    }, chords.length * chordDur * 1000);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+  function escapeAttr(str) {
+    return String(str).replace(/'/g, "\\'");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderPanel);
+  } else {
+    renderPanel();
+  }
+</script>
+
+<script>
+  // =========================================================================
+  // Joan Miró 216 Web-Safe Colors UX Layer (100% Preserves Core v33)
+  // =========================================================================
+  (function initMiroWebSafeGuidance() {
+    const STEP_COLORS = {
+      1: "#CC3333", // Web-Safe Miró Vermilion Red
+      2: "#3366CC", // Web-Safe Miró Cobalt Blue
+      3: "#FFCC33", // Web-Safe Miró Cadmium Yellow
+      4: "#FF6633", // Web-Safe Miró Terracotta Orange
+      5: "#339966"  // Web-Safe Miró Emerald Green
+    };
+
+    function applyStepColorAccent(stepNum) {
+      const color = STEP_COLORS[stepNum] || STEP_COLORS[1];
+      document.documentElement.style.setProperty("--step-color", color);
+      document.querySelectorAll(".mobile-dot").forEach(d => {
+        d.classList.toggle("active", Number(d.dataset.mstep) === stepNum);
+      });
+    }
+
+    window.toggleMiroTheme = function() {
+      const isSand = document.body.classList.toggle("sand-miro");
+      localStorage.setItem("music_ws_v33_miro_websafe_theme", isSand ? "sand" : "night");
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = isSand ? "🌙 星夜米羅" : "🏜️ 暖沙畫布";
+      if (typeof showToast === "function") {
+        showToast(isSand ? "🏜️ 已切換為網路安全色「暖沙畫布」(#CCCC99)" : "🌙 已切換為網路安全色「星夜米羅」(#000033)");
+      }
+    };
+
+    if (localStorage.getItem("music_ws_v33_miro_websafe_theme") === "sand") {
+      document.body.classList.add("sand-miro");
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = "🌙 星夜米羅";
+    }
+
+    window.quickCopyStylePrompt = function() {
+      if (typeof buildSunoStylePrompt !== "function") return;
+      navigator.clipboard.writeText(buildSunoStylePrompt()).then(() => {
+        if (typeof showToast === "function") showToast("📋 已複製目前 Style 風格提示詞！");
+      });
+    };
+
+    if (typeof window.goStep === "function") {
+      const _origGoStep = window.goStep;
+      window.goStep = function(stepNum) {
+        _origGoStep(stepNum);
+        applyStepColorAccent(state.step);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
+
+    if (typeof window.drawWaveformCanvas === "function") {
+      window.drawWaveformCanvas = function() {
+        const canvas = document.getElementById("waveformCanvas");
+        if (!canvas || !uploadedAudio.peaks.length) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(300, rect.width * dpr);
+        canvas.height = 82 * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        const w = rect.width || 600;
+        const h = 82;
+        ctx.clearRect(0, 0, w, h);
+
+        const peaks = uploadedAudio.peaks;
+        const barW = w / peaks.length;
+        const palette = ["#CC3333", "#FFCC33", "#3366CC", "#339966"];
+        peaks.forEach((p, idx) => {
+          const barH = Math.max(4, p * (h - 12));
+          const x = idx * barW;
+          const y = (h - barH) / 2;
+          ctx.fillStyle = palette[idx % palette.length];
+          ctx.fillRect(x + 1, y, Math.max(2, barW - 2), barH);
+        });
+      };
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        if (typeof closeJsonModal === "function") closeJsonModal();
+        if (typeof closeGuideModal === "function") closeGuideModal();
+      } else if (e.altKey && e.key === "ArrowRight") {
+        e.preventDefault();
+        if (typeof goStep === "function") goStep(state.step + 1);
+      } else if (e.altKey && e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (typeof goStep === "function") goStep(state.step - 1);
+      }
+    });
+
+    applyStepColorAccent(1);
+  })();
+</script>
+
+</body>
+</html>
