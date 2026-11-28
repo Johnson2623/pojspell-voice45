@@ -3766,7 +3766,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
               <h4 style="margin:0;">${isLyricMode() ? '🎤 完整歌詞與結構指令（Custom Lyrics Box）' : '🎼 純音樂段落結構與動態指令（Instrumental Prompt）'}</h4>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn-miro-blue" style="padding:7px 12px; font-size:12.5px;" id="btnTrans-fullOutputBox" onclick="translateOutputBox('fullOutputBox')">🌐 翻譯為英文</button>
+                <button class="btn-miro-blue" style="padding:7px 12px; font-size:12.5px;" id="btnTrans-fullOutputBox" onclick="translateOutputBox('fullOutputBox')">🌐 Style of Music翻譯為英文</button>
                 <button class="btn-secondary" style="padding:7px 12px; font-size:12.5px;" onclick="restoreChineseOutputBox('fullOutputBox')">↩️ 恢復中文</button>
                 <button class="btn-primary" onclick="copyText('fullOutputBox')">📋 一鍵複製完整作品</button>
               </div>
@@ -4521,7 +4521,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               : "🌐 API 忙碌，已使用離線音樂詞庫翻譯為英文");
           }
         } finally {
-          if (btn) { btn.disabled = false; btn.textContent = "🌐 翻譯為英文"; }
+          if (btn) { btn.disabled = false; btn.textContent = (boxId === "fullOutputBox") ? "🌐 Style of Music翻譯為英文" : "🌐 翻譯為英文"; }
         }
       } else {
         box.textContent = offlineTranslateMusicText(textToTranslate) + preservedSuffix;
