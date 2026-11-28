@@ -2045,6 +2045,733 @@
     });
   })();
 
+
+  // =========================================================================
+  // 1C. EXPAND THEME INSPIRATION LIBRARY: 8 CATEGORIES x 20 THEMES PER GENRE
+  // =========================================================================
+  (function populate8x20ThemeCategories() {
+    const EXPANDED_THEMES = {
+  "mandopop": {
+    "都會夜色": [
+      "霓虹",
+      "末班車",
+      "微醺",
+      "雨夜",
+      "舊戲院",
+      "街角咖啡",
+      "路燈",
+      "深夜廣播",
+      "午夜便利店",
+      "台北天橋",
+      "城市倒影",
+      "高架橋車流",
+      "酒吧殘杯",
+      "霓虹櫥窗",
+      "夜班計程車",
+      "屋頂晚風",
+      "凌晨三點",
+      "空蕩捷運",
+      "微光小巷",
+      "都會天際線"
+    ],
+    "離別記憶": [
+      "散場",
+      "老照片",
+      "未寄出的信",
+      "車站月台",
+      "背影",
+      "時光膠囊",
+      "褪色",
+      "重逢",
+      "泛黃日記",
+      "機場離別",
+      "遺留外套",
+      "舊電影票",
+      "分手雨天",
+      "最後擁抱",
+      "無聲告別",
+      "空著的副駕",
+      "塵封吉他",
+      "夏末微風",
+      "轉身瞬間",
+      "回不去的青春"
+    ],
+    "古典詩意": [
+      "青石板",
+      "煙雨",
+      "竹林",
+      "明月",
+      "長安",
+      "折柳",
+      "紙傘",
+      "紅塵",
+      "江南小橋",
+      "古琴餘韻",
+      "落花流水",
+      "殘陽如血",
+      "霜染楓林",
+      "孤舟遠影",
+      "青花瓷色",
+      "墨韻書香",
+      "閣樓燈影",
+      "桃花源境",
+      "寒梅傲雪",
+      "千年盟約"
+    ],
+    "人生感悟": [
+      "倔強",
+      "孤勇",
+      "歲月",
+      "微光",
+      "成長",
+      "釋懷",
+      "奔赴",
+      "初心",
+      "逆風飛翔",
+      "破繭重生",
+      "平凡英雄",
+      "獨自前行",
+      "時間答案",
+      "不負遇見",
+      "風雨兼程",
+      "微笑面對",
+      "夢想清單",
+      "跌倒再起",
+      "溫柔堅定",
+      "餘生漫長"
+    ],
+    "戀愛心動": [
+      "初戀悸動",
+      "牽手漫步",
+      "煙火大會",
+      "曖昧試探",
+      "微甜告白",
+      "星空約定",
+      "耳機共享",
+      "單車後座",
+      "心跳加速",
+      "眼神交會",
+      "午後陽光",
+      "白色襯衫",
+      "偷瞄側臉",
+      "專屬稱呼",
+      "雨中共傘",
+      "深夜通話",
+      "浪漫驚喜",
+      "雙向奔赴",
+      "溫柔偏愛",
+      "永恆誓言"
+    ],
+    "青春校園": [
+      "畢業季節",
+      "教室靠窗",
+      "黑板粉筆",
+      "操場晚風",
+      "制服裙擺",
+      "鳳凰花開",
+      "課桌塗鴉",
+      "放學鐘聲",
+      "社團練習",
+      "夏日汽水",
+      "考卷摺痕",
+      "單車鈴聲",
+      "秘密紙條",
+      "校門銀杏",
+      "青春誓言",
+      "暗戀背影",
+      "圖書館午後",
+      "同學錄留言",
+      "藍天白雲",
+      "無畏年少"
+    ],
+    "鄉愁與歲月": [
+      "故鄉月色",
+      "阿嬤老宅",
+      "稻浪翻湧",
+      "巷口麵攤",
+      "老式收音機",
+      "童年紙飛機",
+      "外婆搖椅",
+      "海邊漁火",
+      "山城霧氣",
+      "火車鳴笛",
+      "中秋團圓",
+      "紅磚古厝",
+      "夏日蟬鳴",
+      "舊時光影",
+      "家書抵萬金",
+      "微風過田野",
+      "廟口燈籠",
+      "歲月斑駁",
+      "歸途燈火",
+      "溫暖炊煙"
+    ],
+    "治癒與自我": [
+      "擁抱自己",
+      "慢步調生活",
+      "獨處美學",
+      "深呼吸",
+      "放過自己",
+      "海邊散心",
+      "晨曦微光",
+      "雨過天晴",
+      "療癒日常",
+      "找回平靜",
+      "內心花園",
+      "星辰作伴",
+      "溫熱茶香",
+      "傾聽心跳",
+      "重新出發",
+      "不慌不忙",
+      "與孤獨和解",
+      "點亮心燈",
+      "微小確幸",
+      "自由靈魂"
+    ]
+  },
+  "kpop": {
+    "Y2K 青春悸動": [
+      "心動訊號",
+      "首爾凌晨",
+      "耳機分享",
+      "復古相機",
+      "汽水氣泡",
+      "夏夜操場",
+      "秘密日記",
+      "千禧貼紙",
+      "卡帶隨身聽",
+      "初戀濾鏡",
+      "課後夕陽",
+      "藍色牛仔",
+      "手機吊飾",
+      "心跳節拍",
+      "甜美暗戀",
+      "泡泡糖味道",
+      "街頭拍立得",
+      "微風單車",
+      "週末漢江",
+      "青春無限循環"
+    ],
+    "賽博未來感": [
+      "全息投影",
+      "霓虹幻影",
+      "數據風暴",
+      "引力失重",
+      "午夜超跑",
+      "鏡像迷宮",
+      "覺醒",
+      "虛擬時空",
+      "數位錯頻",
+      "量子跳躍",
+      "星際座標",
+      "未來訊號",
+      "賽博蝴蝶",
+      "神經連結",
+      "光速穿越",
+      "超維空間",
+      "電光脈衝",
+      "機械心跳",
+      "虛擬王座",
+      "次元裂縫"
+    ],
+    "自信魅力": [
+      "聚光燈",
+      "皇冠",
+      "無所畏懼",
+      "打破規則",
+      "紅毯",
+      "致命吸引",
+      "主場",
+      "女王降臨",
+      "燃炸舞台",
+      "高跟鞋節奏",
+      "眼神鎖定",
+      "逆風稱王",
+      "金色麥克風",
+      "耀眼登場",
+      "天生焦點",
+      "不可複製",
+      "極致張揚",
+      "全場沸騰",
+      "掌控節拍",
+      "絕對領域"
+    ],
+    "夢幻暗黑": [
+      "月蝕",
+      "黑天鵝",
+      "玫瑰荊棘",
+      "午夜鐘聲",
+      "迷霧森林",
+      "水晶球",
+      "催眠",
+      "絲絨毒藥",
+      "哥德城堡",
+      "暗夜假面",
+      "紫羅蘭幻境",
+      "神秘塔羅",
+      "鏡中倒影",
+      "墜落天使",
+      "緋紅月光",
+      "禁忌花園",
+      "幽藍蝴蝶",
+      "暗影圓舞曲",
+      "夢境邊緣",
+      "魅惑咒語"
+    ],
+    "夏日派對": [
+      "熱帶海灘",
+      "霓虹泳池",
+      "冰鎮氣泡",
+      "浪花節奏",
+      "盛夏狂歡",
+      "日落沙灘",
+      "棕櫚微風",
+      "煙火夜空",
+      "音樂節拍",
+      "陽光微笑",
+      "彩色墨鏡",
+      "夏夜兜風",
+      "海風輕拂",
+      "派對燈球",
+      "無盡暑假",
+      "沁涼果香",
+      "星光露營",
+      "熱情舞步",
+      "活力滿格",
+      "仲夏之夢"
+    ],
+    "首爾都會戀愛": [
+      "漢江夜景",
+      "江南燈火",
+      "弘大街頭",
+      "深夜咖啡廳",
+      "南山塔鎖",
+      "雨中首爾",
+      "地鐵邂逅",
+      "凌晨兩點",
+      "浪漫初雪",
+      "街角便利店",
+      "霓虹看板",
+      "梨泰院夜色",
+      "微醺告白",
+      "櫻花大道",
+      "屋塔房星空",
+      "城市微風",
+      "暖手咖啡",
+      "轉角重逢",
+      "都會曖昧",
+      "首爾日記"
+    ],
+    "追夢與蛻變": [
+      "練習室汗水",
+      "破繭成蝶",
+      "逆襲奇蹟",
+      "星光大道",
+      "無畏跌倒",
+      "燃燒初心",
+      "飛向宇宙",
+      "突破極限",
+      "夢想啟航",
+      "閃耀瞬間",
+      "堅持到底",
+      "迎風奔跑",
+      "青春宣言",
+      "照亮黑夜",
+      "改寫命運",
+      "萬眾矚目",
+      "勇敢做自己",
+      "攀登巔峰",
+      "金色獎盃",
+      "不滅星火"
+    ],
+    "離別與虐戀": [
+      "錯頻心跳",
+      "海市蜃樓",
+      "冷掉的香水",
+      "淚濕眼眶",
+      "背對背離開",
+      "無法挽回",
+      "空白對話框",
+      "凌晨失眠",
+      "殘留體溫",
+      "破碎誓言",
+      "愛情迷宮",
+      "漸行漸遠",
+      "寂寞回音",
+      "雨夜獨白",
+      "偽裝微笑",
+      "回憶反噬",
+      "最後一支舞",
+      "心痛訊號",
+      "時間凍結",
+      "放手成全"
+    ]
+  },
+  "uspop": {
+    "公路與城市": [
+      "California",
+      "Brooklyn",
+      "Midnight Highway",
+      "Neon Motel",
+      "Sunset Blvd",
+      "Rooftop",
+      "Rainy Cab",
+      "Route 66",
+      "City Skyline",
+      "Downtown Lights",
+      "Coastline Drive",
+      "Empty Diner",
+      "Subway Echo",
+      "Hollywood Hills",
+      "Miami Breeze",
+      "Vegas Glow",
+      "Bridge at Dawn",
+      "Convertible Wind",
+      "Pacific Ocean",
+      "Late Night Radio"
+    ],
+    "愛情張力": [
+      "Heartbreak",
+      "Velvet",
+      "Gravity",
+      "Déjà Vu",
+      "Bittersweet",
+      "Afterhours",
+      "Magnetic",
+      "Secret Crush",
+      "Slow Burn",
+      "Tangled Sheets",
+      "Electric Touch",
+      "Mixed Signals",
+      "Fool for You",
+      "Midnight Call",
+      "Pull Me Closer",
+      "Dangerous Love",
+      "Toxic Sweet",
+      "Broken Promises",
+      "Last Kiss",
+      "Stay Tonight"
+    ],
+    "自我與自由": [
+      "Paper Crown",
+      "Wildfire",
+      "Golden Hour",
+      "Unstoppable",
+      "Stardust",
+      "Mirage",
+      "Phoenix",
+      "Bulletproof",
+      "Own the Night",
+      "Rebel Heart",
+      "Break Free",
+      "Chasing Dreams",
+      "Fearless Soul",
+      "No Apologies",
+      "Rise Again",
+      "Diamond Mind",
+      "Limitless Sky",
+      "Born to Shine",
+      "True Colors",
+      "New Chapter"
+    ],
+    "派對與夜生活": [
+      "Disco Ball",
+      "Champagne",
+      "Stereo",
+      "Electric",
+      "Slow Dance",
+      "Afterparty",
+      "Flashlight",
+      "Dancefloor",
+      "Velvet Rope",
+      "Neon Pulse",
+      "Bass Drop",
+      "Midnight Club",
+      "Glitter Rain",
+      "Hands Up",
+      "DJ Spin",
+      "Weekend Fever",
+      "Starlight Lounge",
+      "Cocktail Glow",
+      "VIP Lights",
+      "Until Sunrise"
+    ],
+    "夏日與青春": [
+      "Endless Summer",
+      "Beach Bonfire",
+      "Polaroid",
+      "Roller Skates",
+      "Lemonade",
+      "Starry Night",
+      "Poolside",
+      "Cruising Fast",
+      "First Love",
+      "Ferris Wheel",
+      "Sun-Kissed",
+      "Boardwalk",
+      "Teenage Dream",
+      "Fireflies",
+      "Ocean Waves",
+      "Sunset Kiss",
+      "Retro Arcade",
+      "Palm Trees",
+      "Warm Breeze",
+      "Young & Wild"
+    ],
+    "深夜療癒與獨白": [
+      "3AM Thoughts",
+      "Quiet Room",
+      "Cold Coffee",
+      "Rain on Glass",
+      "Vinyl Static",
+      "Soft Glow",
+      "Empty Chair",
+      "Healing Scars",
+      "Deep Breath",
+      "Paper Planes",
+      "Fading Echo",
+      "Sleepless Mind",
+      "Candlelight",
+      "Honest Letter",
+      "Silent Tears",
+      "Letting Go",
+      "Morning Light",
+      "Peace of Mind",
+      "Lonely Street",
+      "Still Standing"
+    ],
+    "復古懷舊 80s/90s": [
+      "Cassette Tape",
+      "Analog Synth",
+      "Arcade Neon",
+      "VHS Memory",
+      "Retro Diner",
+      "Boombox",
+      "Roller Rink",
+      "Vinyl Record",
+      "Jukebox",
+      "Classic Mustang",
+      "Payphone Call",
+      "Neon Sign",
+      "80s Prom",
+      "Silver Screen",
+      "Chrome Dreams",
+      "Midnight FM",
+      "Old Sneakers",
+      "Vintage Film",
+      "Time Machine",
+      "Golden Era"
+    ],
+    "靈魂與希望": [
+      "Silver Lining",
+      "Higher Ground",
+      "Gospel Choir",
+      "Warm Embrace",
+      "Guiding Light",
+      "Miracle",
+      "Faith & Grace",
+      "Heartbeat",
+      "Soul Revival",
+      "Open Road",
+      "Rising Sun",
+      "Unbreakable",
+      "Love Wins",
+      "Healing Rain",
+      "Promise Land",
+      "Inner Fire",
+      "Together We Stand",
+      "Bright Tomorrow",
+      "Pure Joy",
+      "Endless Hope"
+    ]
+  },
+  "classical": {
+    "自然與宇宙": [
+      "月下海潮",
+      "冬日暴風雪",
+      "晨曦微光",
+      "阿爾卑斯山嵐",
+      "星空旋轉",
+      "秋葉飄零",
+      "雷電風暴",
+      "春日甦醒",
+      "森林低語",
+      "湖面漣漪",
+      "極光舞動",
+      "日出牧歌",
+      "仲夏夜星辰",
+      "海浪拍岸",
+      "雪原寂靜",
+      "山谷回音",
+      "銀河流動",
+      "暮色霞光",
+      "驟雨初歇",
+      "萬物生機"
+    ],
+    "神話與史詩": [
+      "奧菲斯豎琴",
+      "普羅米修斯",
+      "命運女神",
+      "特洛伊城牆",
+      "聖杯騎士",
+      "鳳凰涅槃",
+      "女武神騎行",
+      "諸神黃昏",
+      "阿波羅日車",
+      "海神波塞頓",
+      "英雄凱旋",
+      "史詩遠征",
+      "失落亞特蘭提斯",
+      "聖火傳承",
+      "宿命決鬥",
+      "宙斯雷霆",
+      "奇幻精靈",
+      "古希臘神殿",
+      "不朽傳說",
+      "王者加冕"
+    ],
+    "內心與哲思": [
+      "孤獨沉思",
+      "安魂曲",
+      "永恆之愛",
+      "時間之河",
+      "命運叩門",
+      "狂喜與哀愁",
+      "靈魂獨白",
+      "生死交界",
+      "追憶似水年華",
+      "希望微光",
+      "掙扎與昇華",
+      "靜謐祈禱",
+      "深淵凝視",
+      "內在和平",
+      "宿命抗爭",
+      "悲憫慈悲",
+      "遺憾嘆息",
+      "心靈覺醒",
+      "永恆星光",
+      "歸於寧靜"
+    ],
+    "舞曲與宮廷": [
+      "薩拉班德",
+      "小步舞曲",
+      "威尼斯船歌",
+      "塔朗泰拉",
+      "加沃特舞曲",
+      "夜曲",
+      "維也納圓舞曲",
+      "波蘭舞曲",
+      "馬厝卡舞曲",
+      "吉格舞曲",
+      "帕薩卡利亞",
+      "宮廷假面舞會",
+      "凡爾賽晚宴",
+      "巴洛克組曲",
+      "波麗露節奏",
+      "探戈優雅",
+      "芭蕾精靈舞",
+      "匈牙利狂想",
+      "西班牙佛朗明哥",
+      "宮廷進行曲"
+    ],
+    "四季與田園": [
+      "春之圓舞",
+      "夏日雷雨",
+      "秋收慶典",
+      "冬爐暖火",
+      "牧羊人長笛",
+      "鄉間小徑",
+      "田園交響",
+      "溪水潺潺",
+      "百鳥齊鳴",
+      "麥浪微風",
+      "果園豐收",
+      "清晨露珠",
+      "林間漫步",
+      "夕陽牧歸",
+      "初雪飄落",
+      "山間清泉",
+      "花海綻放",
+      "村莊鐘聲",
+      "靜謐農莊",
+      "自然讚歌"
+    ],
+    "戲劇與歌劇": [
+      "悲劇序曲",
+      "深情詠嘆調",
+      "命運宣敘調",
+      "禁斷之戀",
+      "復仇風暴",
+      "加冕大合唱",
+      "月夜二重唱",
+      "華麗幕間曲",
+      "英雄獨白",
+      "離別嘆息",
+      "神聖誓言",
+      "戲劇高潮",
+      "面具舞會",
+      "終幕悲歌",
+      "狂歡酒歌",
+      "絕望吶喊",
+      "奇蹟降臨",
+      "黎明凱旋",
+      "玫瑰騎士",
+      "永恆謝幕"
+    ],
+    "聖樂與教堂": [
+      "聖母頌",
+      "永恆之光",
+      "管風琴聖詠",
+      "天使合唱",
+      "大教堂鐘聲",
+      "哥德穹頂",
+      "神聖彌撒",
+      "慈悲經",
+      "讚美詩篇",
+      "晨禱清歌",
+      "蠟燭微光",
+      "莊嚴賦格",
+      "神聖靜默",
+      "奇異恩典",
+      "天堂之門",
+      "聖詠對位",
+      "榮耀頌",
+      "祈福鐘響",
+      "神聖交響",
+      "平和安息"
+    ],
+    "光影與印象": [
+      "威尼斯水影",
+      "月光奏鳴",
+      "水妖嬉戲",
+      "雲端漫步",
+      "雨中花園",
+      "教堂倒影",
+      "印象日出",
+      "金色鯉魚",
+      "微風拂柳",
+      "霧中帆影",
+      "星夜倒影",
+      "睡蓮池畔",
+      "光影折射",
+      "水晶噴泉",
+      "海市蜃樓",
+      "銀色霧氣",
+      "紫羅蘭黃昏",
+      "彩色玻璃光",
+      "夢幻泡泡",
+      "水彩詩意"
+    ]
+  }
+};
+
+    Object.keys(EXPANDED_THEMES).forEach(sysId => {
+      if (GENRE_SYSTEMS[sysId]) {
+        GENRE_SYSTEMS[sysId].themeCategories = EXPANDED_THEMES[sysId];
+      }
+    });
+  })();
+
   // =========================================================================
   // 2. UNIVERSAL PROMPT & GUIDE CONTENT
   // =========================================================================
@@ -2089,6 +2816,7 @@
     songTitle: "霓虹散場後",
     themeCategory: "都會夜色",
     selectedKeywords: ["霓虹", "末班車", "微醺"],
+    themeDropdownWord: "霓虹",
     // Step 2: Rhythm, Mood, Melody & Harmony (Expanded)
     bpm: 92,
     timeSignature: "4/4 拍（Rubato 彈性律動）",
@@ -2856,6 +3584,7 @@
     const firstCategory = Object.keys(sys.themeCategories)[0];
     state.themeCategory = firstCategory;
     state.selectedKeywords = sys.themeCategories[firstCategory].slice(0, 3);
+    state.themeDropdownWord = sys.themeCategories[firstCategory][0] || "";
     state.songTitle = sys.defaultTitle;
     loadGenrePreset(sysId, false, sys.presets[0].id);
     showToast(`已切換至「${sys.name}」音樂元素體系`);
@@ -3756,21 +4485,40 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
           <div class="section-block">
             <div class="section-label">${(isAdvMode() && uploadedAudio.geminiAppliedKeywords)
-              ? `主題靈感庫 已經套用Gemini AI 深度解析 <span style="color:var(--accent); font-weight:700;">${escapeHtml(uploadedAudio.geminiAppliedKeywords)}</span> <span class="section-hint">（已選 ${state.selectedKeywords.length} 個）</span>`
-              : `主題靈感庫 <span class="section-hint">先選分類，再點選關鍵詞加入故事（已選 ${state.selectedKeywords.length} 個）</span>`}</div>
+              ? `主題靈感庫 已經套用Gemini AI 深度解析 <span style="color:var(--accent); font-weight:700;">${escapeHtml(uploadedAudio.geminiAppliedKeywords)}</span> <span class="section-hint">（8 大分類｜已選 ${state.selectedKeywords.length} 個）</span>`
+              : `主題靈感庫 <span class="section-hint">先選分類（共 ${catNames.length} 個），再從下方下拉選單挑選常用靈感主題加入故事（已選 ${state.selectedKeywords.length} 個）</span>`}</div>
             <div class="pill-group" style="margin-bottom:12px;">
               ${catNames.map(cat => `
                 <button class="pill-btn ${state.themeCategory === cat ? 'active' : ''}"
-                        onclick="state.themeCategory='${cat}'; renderPanel(); drawWaveformCanvas();">
-                  ${cat}
+                        onclick="selectThemeCategory('${escapeAttr(cat)}')">
+                  ${escapeHtml(cat)}
                 </button>
               `).join("")}
             </div>
-            <div class="pill-group">
-              ${currentWords.map(w => {
-                const active = state.selectedKeywords.includes(w);
-                return `<button class="pill-btn ${active ? 'active' : ''}" onclick="toggleKeyword('${escapeAttr(w)}')">${active ? '✓ ' : '+ '}${escapeHtml(w)}</button>`;
-              }).join("")}
+
+            <div class="section-label subgenre-select-label" style="margin-top:8px;">
+              請選擇「${escapeHtml(state.themeCategory)}」常用靈感主題（共 ${currentWords.length} 種選項，選取即加入故事）
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+              <select id="themeKeywordSelect" class="select-input" style="flex:1; min-width:240px; margin-bottom:0;"
+                      aria-label="選擇「${escapeAttr(state.themeCategory)}」常用靈感主題"
+                      onchange="addThemeKeywordFromDropdown(this.value)">
+                ${currentWords.map((w, idx) => {
+                  const active = state.selectedKeywords.includes(w);
+                  const isCurr = (state.themeDropdownWord === w) || (!currentWords.includes(state.themeDropdownWord) && idx === 0);
+                  return `<option value="${escapeAttr(w)}" ${isCurr ? 'selected' : ''}>${String(idx + 1).padStart(2, '0')}. ${active ? '✓ ' : ''}${escapeHtml(w)}</option>`;
+                }).join("")}
+              </select>
+              <button type="button" class="btn-secondary" style="white-space:nowrap;" onclick="addCurrentDropdownThemeKeyword()">
+                ➕ 加入此主題
+              </button>
+            </div>
+
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">已選故事關鍵詞（點擊可移除）：</span>
+              ${state.selectedKeywords.length
+                ? state.selectedKeywords.map(k => `<button type="button" class="pill-btn active" style="padding:5px 11px; font-size:12.5px;" onclick="toggleKeyword('${escapeAttr(k)}')" title="點擊移除此關鍵詞">✓ ${escapeHtml(k)} ✕</button>`).join("")
+                : '<span style="font-size:12.5px; color:var(--text-muted);">（尚未選取，請從上方 20 種主題選單中挑選）</span>'}
             </div>
           </div>
 
@@ -4235,6 +4983,38 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     }
     renderPanel();
     drawWaveformCanvas();
+  }
+
+  function selectThemeCategory(cat) {
+    state.themeCategory = cat;
+    const words = (currentSystem().themeCategories && currentSystem().themeCategories[cat]) || [];
+    state.themeDropdownWord = words[0] || "";
+    renderPanel();
+    drawWaveformCanvas();
+  }
+
+  function addThemeKeywordFromDropdown(word) {
+    if (!word) return;
+    state.themeDropdownWord = word;
+    if (!state.selectedKeywords.includes(word)) {
+      state.selectedKeywords.push(word);
+      if (isLyricMode() && !state.lyricsManuallyEdited && !uploadedAudio.lastAppliedReport) {
+        generateStyleMatchedLyrics(false);
+      }
+      renderPanel();
+      drawWaveformCanvas();
+      showToast(`✅ 已加入靈感主題「${word}」`);
+    } else {
+      renderPanel();
+      drawWaveformCanvas();
+      showToast(`✓ 「${word}」已在已選關鍵詞中（點擊下方標籤可移除）`);
+    }
+  }
+
+  function addCurrentDropdownThemeKeyword() {
+    const sel = document.getElementById("themeKeywordSelect");
+    const word = sel ? sel.value : state.themeDropdownWord;
+    if (word) addThemeKeywordFromDropdown(word);
   }
 
   function toggleArrayItem(key, item) {
