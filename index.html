@@ -1067,7 +1067,7 @@
     }
   </style>
 </head>
-<body>
+<body class="sand-miro">
 
 <div class="app-container">
   <!-- Top Sticky Miró Command Bar -->
@@ -1085,27 +1085,13 @@
       <div>
         <div class="brand-title-line">
           <span>AI 跨界音樂元素工作站</span>
-          <span class="ver-pill">v33 米羅暗夜深藍網路安全色版</span>
         </div>
-        <div class="brand-sub-line">216 標準網路安全色（Web-Safe）× 米羅原色操作引導 × 28 項深度音樂基因</div>
       </div>
     </div>
     <div class="utility-actions">
-      <button class="btn-secondary" id="themeToggleBtn" onclick="toggleMiroTheme()" title="切換深藍星夜 / 暖沙網路安全色畫布">🏜️ 暖沙畫布</button>
+      <button class="btn-secondary" id="themeToggleBtn" onclick="toggleMiroTheme()" title="切換暖沙畫布 / 深藍星夜網路安全色">🌙 星夜米羅</button>
       <button class="btn-accent-outline" onclick="openGuideModal('prompt')">📖 使用指南 / 指令庫</button>
       <button class="btn-secondary" onclick="openJsonModal()">🧬 JSON 匯入匯出</button>
-      <button class="btn-secondary" onclick="toggleAudioPreview()" id="audioBtn">🔊 試聽和聲動機</button>
-    </div>
-  </div>
-
-  <!-- Miró Web-Safe Color-Guided Operation Legend Bar -->
-  <div class="miro-legend-bar" aria-label="米羅網路安全色操作導引">
-    <span class="legend-title">🎨 網路安全色操作導引：</span>
-    <div class="legend-items">
-      <span class="legend-chip"><span class="l-dot red"></span>#CC3333 米羅紅＝執行／生成／下一步</span>
-      <span class="legend-chip"><span class="l-dot blue"></span>#3366CC 鈷藍＝AI 解析／樂理／指南</span>
-      <span class="legend-chip"><span class="l-dot yellow"></span>#FFCC33 太陽黃＝已選中／焦點</span>
-      <span class="legend-chip"><span class="l-dot green"></span>#339966 翠綠＝試聽／完成與輸出</span>
     </div>
   </div>
 
@@ -4253,7 +4239,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
     window.toggleMiroTheme = function() {
       const isSand = document.body.classList.toggle("sand-miro");
-      localStorage.setItem("music_ws_v33_miro_websafe_theme", isSand ? "sand" : "night");
+      localStorage.setItem("music_ws_v33_miro_websafe_theme_v8", isSand ? "sand" : "night");
       const btn = document.getElementById("themeToggleBtn");
       if (btn) btn.textContent = isSand ? "🌙 星夜米羅" : "🏜️ 暖沙畫布";
       if (typeof showToast === "function") {
@@ -4261,7 +4247,12 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       }
     };
 
-    if (localStorage.getItem("music_ws_v33_miro_websafe_theme") === "sand") {
+    // 啟動內定為「🏜️ 暖沙畫布」，僅在使用者手動切換並儲存為 night 時才改為星夜米羅
+    if (localStorage.getItem("music_ws_v33_miro_websafe_theme_v8") === "night") {
+      document.body.classList.remove("sand-miro");
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = "🏜️ 暖沙畫布";
+    } else {
       document.body.classList.add("sand-miro");
       const btn = document.getElementById("themeToggleBtn");
       if (btn) btn.textContent = "🌙 星夜米羅";
