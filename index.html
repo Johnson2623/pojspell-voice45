@@ -288,15 +288,9 @@
       color: #CCCCCC;
     }
 
-    /* Miró Rainbow Step Progress Bar */
+    /* Miró Rainbow Step Progress Bar (hidden on both desktop & mobile) */
     .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-panel);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-      margin-bottom: 18px;
+      display: none !important;
     }
     .progress-fill {
       height: 100%;
@@ -444,7 +438,6 @@
     .main-panel {
       background: var(--bg-panel);
       border: 2px solid var(--border-subtle);
-      border-top: 7px solid var(--step-color);
       border-radius: var(--radius-xl);
       padding: 28px 32px;
       min-height: 620px;
@@ -1113,14 +1106,15 @@
       }
       .mode-tab small { display: none; }
       .mode-tab .mode-icon { display: none; }
-      .progress-track { margin-bottom: 12px; height: 6px; }
+      .progress-track { display: none !important; }
+      .workspace-grid { gap: 0; }
 
-      /* 2. 扁平化手機卡片：移除外層 main-panel 雙重框線與留白 */
+      /* 2. 扁平化手機卡片：移除外層 main-panel 雙重框線、上方色條與多餘留白 */
       .main-panel {
-        padding: 12px 4px;
+        padding: 4px 4px 12px;
         background: transparent;
         border: none;
-        border-top: 5px solid var(--step-color);
+        border-top: none;
         border-radius: 0;
         box-shadow: none;
         min-height: auto;
@@ -1287,7 +1281,7 @@
     <aside class="sidebar">
       <div class="sidebar-nav-card">
         <button class="step-nav-btn active" data-step="1" onclick="goStep(1)">
-          <span id="nav-label-1">1 構想與曲風元素</span>
+          <span id="nav-label-1">1 構想與曲風元素(含歌詞初階)</span>
           <span class="step-badge">起點</span>
         </button>
         <button class="step-nav-btn" data-step="2" onclick="goStep(2)">
@@ -2072,10 +2066,10 @@
     };
     document.getElementById("modeLabelTag").textContent = modeNames[mode];
     const step1LabelMap = {
-      lyric_basic: "1 構想與曲風元素",
-      inst_basic: "1 選擇四大曲風資料庫",
-      lyric_adv: "1 音檔上傳與曲風元素",
-      inst_adv: "1 音檔上傳與曲風元素"
+      lyric_basic: "1 構想與曲風元素(含歌詞初階)",
+      inst_basic: "1 選擇四大曲風資料庫(純音樂初階)",
+      lyric_adv: "1 音檔上傳與曲風元素(含歌詞高階)",
+      inst_adv: "1 音檔上傳與曲風元素(純音樂高階)"
     };
     const nav1 = document.getElementById("nav-label-1");
     if (nav1) nav1.textContent = step1LabelMap[mode] || "1 音檔上傳與曲風元素";
@@ -3310,7 +3304,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
         panel.innerHTML = `
           <div class="panel-header">
-            <div class="panel-title">${state.mode === 'lyric_basic' ? '1 構想與曲風元素' : (state.mode === 'inst_basic' ? '1 選擇四大曲風資料庫' : '1 音檔上傳與曲風元素')}</div>
+            <div class="panel-title">${state.mode === 'lyric_basic' ? '1 構想與曲風元素(含歌詞初階)' : (state.mode === 'inst_basic' ? '1 選擇四大曲風資料庫(純音樂初階)' : (state.mode === 'lyric_adv' ? '1 音檔上傳與曲風元素(含歌詞高階)' : '1 音檔上傳與曲風元素(純音樂高階)'))}</div>
             <div class="panel-subtitle">${state.mode === 'lyric_basic'
               ? '請先選擇目標音樂元素體系（四大曲風資料庫），並決定新歌名與主題關鍵詞。'
               : (state.mode === 'inst_basic'
