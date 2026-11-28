@@ -4475,6 +4475,17 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
         _outputOriginals[boxId] = currentText;
       }
       const sourceText = _outputOriginals[boxId];
+      const divider = "----------------------------------------";
+      const splitOnlyAboveDivider = (boxId === "fullOutputBox" && sourceText.includes(divider));
+
+      let textToTranslate = sourceText;
+      let preservedSuffix = "";
+      if (splitOnlyAboveDivider) {
+        const divIdx = sourceText.indexOf(divider);
+        textToTranslate = sourceText.slice(0, divIdx).trimEnd();
+        preservedSuffix = "\n" + sourceText.slice(divIdx);
+      }
+
       const apiKey = (uploadedAudio.geminiApiKey || "").trim();
 
       if (apiKey) {
@@ -4482,7 +4493,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
         try {
           const selectedModel = uploadedAudio.geminiModel || "gemini-3-flash-preview";
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const prompt = `You are a professional music producer and translator for Suno/Udio AI music prompts. Translate ALL Chinese text in the following music prompt/blueprint into concise, natural, idiomatic English music-production terminology. Preserve all formatting, line breaks, section brackets like [Section 1: ...], pipe separators (|), BPM numbers, and musical keys. Output ONLY the translated English text without any markdown code fences or commentary:\n\n${sourceText}`;
+          const prompt = `You are a professional music producer and translator for Suno/Udio AI music prompts. Translate ALL Chinese text in the following music prompt/blueprint into concise, natural, idiomatic English music-production terminology. Preserve all formatting, line breaks, section brackets, pipe separators (|), BPM numbers, and musical keys. Output ONLY the translated English text without any markdown code fences or commentary:\n\n${textToTranslate}`;
 
           const res = await fetch(endpoint, {
             method: "POST",
@@ -4496,17 +4507,29 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
           const data = await res.json();
           const translated = (data.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
           if (!translated) throw new Error("Empty response");
-          box.textContent = translated;
-          if (typeof showToast === "function") showToast("🌐 已透過 Gemini AI 翻譯為英文！");
+          box.textContent = translated + preservedSuffix;
+          if (typeof showToast === "function") {
+            showToast(splitOnlyAboveDivider
+              ? "🌐 已透過 Gemini AI 翻譯分隔線以上內容為英文（分隔線以下保留原輸出）"
+              : "🌐 已透過 Gemini AI 翻譯為英文！");
+          }
         } catch (err) {
-          box.textContent = offlineTranslateMusicText(sourceText);
-          if (typeof showToast === "function") showToast("🌐 API 忙碌，已使用離線音樂詞庫翻譯為英文");
+          box.textContent = offlineTranslateMusicText(textToTranslate) + preservedSuffix;
+          if (typeof showToast === "function") {
+            showToast(splitOnlyAboveDivider
+              ? "🌐 API 忙碌，已離線翻譯分隔線以上內容（分隔線以下保留原輸出）"
+              : "🌐 API 忙碌，已使用離線音樂詞庫翻譯為英文");
+          }
         } finally {
           if (btn) { btn.disabled = false; btn.textContent = "🌐 翻譯為英文"; }
         }
       } else {
-        box.textContent = offlineTranslateMusicText(sourceText);
-        if (typeof showToast === "function") showToast("🌐 已使用內建音樂詞庫翻譯為英文（填入 API Key 可享 AI 全文潤譯）");
+        box.textContent = offlineTranslateMusicText(textToTranslate) + preservedSuffix;
+        if (typeof showToast === "function") {
+          showToast(splitOnlyAboveDivider
+            ? "🌐 已將分隔線以上翻譯為英文（分隔線以下保留原輸出）"
+            : "🌐 已使用內建音樂詞庫翻譯為英文（填入 API Key 可享 AI 全文潤譯）");
+        }
       }
     };
 
