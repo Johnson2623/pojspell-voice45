@@ -1596,7 +1596,8 @@
           melodyContour: "主歌級進低迴（Stepwise）＋副歌大六度／八度戲劇跳進",
           moods: ["深沉哀婉", "懷舊電影感", "克制深情", "宿命感"],
           emotionalArc: "低吟壓抑 → 副歌八度爆發 → 尾奏留白餘韻",
-          vocalStyle: "女中低音（Contralto）絲絨胸聲＋延遲顫音",
+          vocalPresetCategory: "按四大領域精選（推薦）",
+    vocalStyle: "女中低音（Contralto）絲絨胸聲＋延遲顫音",
           vocalRange: "F#3 - E5（跨12度）",
           chestRatio: 82, reverbLevel: 65,
           vocalTechniques: "句尾延遲顫音（Delayed Vibrato）＋氣聲轉真聲過渡",
@@ -4344,6 +4345,144 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   // 9. DYNAMIC PANEL RENDERER (STEPS 1 TO 5)
   // =========================================================================
 
+
+  const VOCAL_PRESET_CATALOG = {
+    "按四大領域精選（推薦）": {
+      mandopop: [
+        "女中低音（Contralto）絲絨胸聲＋延遲顫音",
+        "氣聲 R&B 轉音（Melisma）＋戲曲韻味咬字",
+        "男中音（Baritone）磁性敘事＋真假音流暢切換",
+        "清亮抒情女高音（Lyric Soprano）＋副歌情感爆發",
+        "民謠溫暖氣聲吟唱（Intimate Acoustic Vocal）",
+        "男女對唱（Duet）主歌交替敘事＋副歌八度齊唱"
+      ],
+      kpop: [
+        "高音 Belting 爆發＋冷豔態度 Rap＋多聲部和聲",
+        "Y2K 清甜氣聲（Breathy Pop）＋精準節奏切分",
+        "男團力量型主唱（Power Tenor）＋高音 Ad-lib 堆疊",
+        "夢幻空靈假音（Ethereal Falsetto）＋低語耳語過門",
+        "活力元氣少女合唱（Bright Ensemble）＋洗腦 Hook 疊唱",
+        "R&B 靈魂主唱＋節奏感 Melodic Rap 交替"
+      ],
+      uspop: [
+        "流行真假音流暢切換（Falsetto Flip）＋現代氣聲",
+        "當代 R&B 慵懶轉音（Sultry Melisma）＋貼耳低語",
+        "靈魂樂（Soul）厚實胸腔共鳴＋高音 Belting 爆發",
+        "80s 復古寬廣混響主唱（Anthemic Synth-Pop Vocal）",
+        "美式民謠原聲敘事（Warm Indie Folk Storytelling）",
+        "沙啞搖滾流行嗓音（Gritty Pop-Rock Vocal）"
+      ],
+      classical: [
+        "戲劇女高音 / 次女高音美聲（Bel Canto Operatic）",
+        "巴洛克清亮花腔美聲（Baroque Coloratura）",
+        "抒情男高音（Lyric Tenor）義大利美聲連音（Legato）",
+        "莊嚴男低音（Basso Profondo）教堂聖詠共鳴",
+        "交響混聲四部合唱（SATB Symphonic Choir）",
+        "純淨童聲／女聲聖潔獨唱（Ethereal Sacred Solo）"
+      ]
+    },
+    "按聲部與音色質地": [
+      "女中低音（Contralto）絲絨胸聲＋延遲顫音",
+      "清亮抒情女高音（Lyric Soprano）＋頭腔清透共鳴",
+      "溫暖女中音（Mezzo-Soprano）混合共鳴＋細膩氣聲",
+      "抒情男高音（Lyric Tenor）清亮穿透＋高音延展",
+      "磁性男中音（Baritone）貼耳低吟＋醇厚胸腔共鳴",
+      "自然氣聲吟唱（Breathy Natural Vocal）＋貼近麥克風呼吸感",
+      "微沙啞顆粒感嗓音（Raspy / Gritty Soulful Vocal）",
+      "戲劇女高音 / 次女高音美聲（Bel Canto Operatic）"
+    ],
+    "按演唱技巧與爆發力": [
+      "氣聲 R&B 轉音（Melisma）＋戲曲韻味咬字",
+      "高音 Belting 爆發＋冷豔態度 Rap＋多聲部和聲",
+      "流行真假音流暢切換（Falsetto Flip）",
+      "主歌低語敘事（Spoken-Sung）→ 副歌八度全開爆發",
+      "句尾延遲顫音（Delayed Vibrato）＋漸弱氣聲收尾",
+      "巴洛克清亮花腔美聲（Baroque Coloratura）＋快速音階跑動",
+      "靈魂樂式即興轉音（Soulful Ad-libs & Runs）",
+      "雙軌主唱疊錄（Vocal Doubling）＋三度／六度合音"
+    ]
+  };
+
+  const VOCAL_TECHNIQUE_PRESETS = [
+    "句尾延遲顫音（Delayed Vibrato）＋氣聲轉真聲過渡",
+    "R&B 滑音與花腔轉音（Melisma Runs）＋切分律動咬字",
+    "副歌高音實聲爆發（Belting）＋高音 Ad-lib 衝刺",
+    "輕柔氣聲起音（Breathy Attack）＋句尾漸弱留白",
+    "主歌貼耳低語敘事 → 副歌混合共鳴（Mix Voice）全開",
+    "義大利傳統美聲連音（Bel Canto Legato）＋強弱漸變（Messa di Voce）"
+  ];
+
+  const VOCAL_DICTION_AND_HARMONY_PRESETS = [
+    {
+      label: "溫暖敘事抒情（圓潤母音＋三度女聲合音）",
+      diction: "字頭圓潤飽滿、母音拉長共鳴、語氣貼近敘事口吻",
+      backing: "副歌第二遍加入三度／六度溫暖女聲合音鋪底"
+    },
+    {
+      label: "現代流行／K-Pop 俐落咬字（節奏切分＋多層和聲疊錄）",
+      diction: "子音清晰俐落、具備現代流行語感切分與連讀彈性",
+      backing: "主歌雙軌疊錄（Double Tracking）＋副歌八度齊唱與即興 Ad-lib"
+    },
+    {
+      label: "國風／詩意雅韻（戲曲韻味轉折＋空靈高音伴唱）",
+      diction: "保留東方詩詞平仄韻律與細膩氣聲轉折，咬字雅緻",
+      backing: "橋段與尾奏加入空靈氣聲長音合音（Ethereal Pad Vocals）"
+    },
+    {
+      label: "慵懶深夜 R&B（微醺連讀＋低音和聲墊底）",
+      diction: "語氣放鬆微醺、母音滑順連讀、重音延遲後拍",
+      backing: "副歌加入低八度耳語和聲與立體聲左右 PAN 疊唱"
+    },
+    {
+      label: "古典美聲／聖詠（純淨母音共鳴＋四部合唱應答）",
+      diction: "義大利文／拉丁文母音純淨共鳴，子音清晰穿透樂團",
+      backing: "加入交響混聲四部合唱（SATB Choir）營造神聖史詩層次"
+    }
+  ];
+
+  function getVocalStyleDropdownOptions() {
+    const cat = state.vocalPresetCategory || "按四大領域精選（推薦）";
+    if (cat === "按四大領域精選（推薦）") {
+      return VOCAL_PRESET_CATALOG[cat][state.systemId] || VOCAL_PRESET_CATALOG[cat].mandopop;
+    }
+    return VOCAL_PRESET_CATALOG[cat] || VOCAL_PRESET_CATALOG["按聲部與音色質地"];
+  }
+
+  function selectVocalPresetCategory(cat) {
+    state.vocalPresetCategory = cat;
+    const opts = getVocalStyleDropdownOptions();
+    if (opts.length) {
+      state.vocalStyle = opts[0];
+      updateSummaryBox();
+    }
+    renderPanel();
+  }
+
+  function setVocalStyleFromDropdown(val) {
+    if (!val) return;
+    state.vocalStyle = val;
+    updateSummaryBox();
+    renderPanel();
+    showToast(`🎤 已套用人聲聲線：${val.split("（")[0]}`);
+  }
+
+  function setVocalTechniqueFromDropdown(val) {
+    if (!val) return;
+    state.vocalTechniques = val;
+    renderPanel();
+    showToast("✨ 已更新細部唱腔與裝飾音技巧");
+  }
+
+  function setVocalDictionHarmonyFromDropdown(idxStr) {
+    const idx = Number(idxStr);
+    const item = VOCAL_DICTION_AND_HARMONY_PRESETS[idx];
+    if (!item) return;
+    state.vocalDiction = item.diction;
+    state.backingVocals = item.backing;
+    renderPanel();
+    showToast("🎶 已同步套用咬字發音與和聲疊錄配置");
+  }
+
   function renderStep1RecapCard(sys, compact = false) {
     const step1Title = state.mode === 'lyric_basic'
       ? '1 構想與曲風元素(含歌詞初階)'
@@ -5067,14 +5206,35 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             <div class="section-block info-card">
               <h4>🎤 ${renderAppliedFieldLabel('人聲聲線與演唱技巧', 14)}</h4>
               ${renderOptionAiBadge([14, 15, 16, 17])}
-              <div class="pill-group" style="margin-bottom:12px;">
-                ${vocalPresets.map(v => `
-                  <button class="pill-btn ${state.vocalStyle === v ? 'active' : ''}"
-                          onclick="state.vocalStyle='${v}'; renderPanel();">
-                    ${v}
-                  </button>
-                `).join("")}
-              </div>
+              ${(() => {
+                const vocalCats = Object.keys(VOCAL_PRESET_CATALOG);
+                const activeCat = vocalCats.includes(state.vocalPresetCategory) ? state.vocalPresetCategory : vocalCats[0];
+                const vocalOpts = getVocalStyleDropdownOptions();
+                const hasCustomVal = state.vocalStyle && !vocalOpts.includes(state.vocalStyle);
+                return `
+                  <div class="section-label" style="font-size:13px; margin-bottom:6px;">步驟 A：先選擇人聲分類維度</div>
+                  <div class="pill-group" style="margin-bottom:12px;">
+                    ${vocalCats.map(cat => `
+                      <button type="button" class="pill-btn ${activeCat === cat ? 'active' : ''}"
+                              onclick="selectVocalPresetCategory('${escapeAttr(cat)}')">
+                        ${escapeHtml(cat)}
+                      </button>
+                    `).join("")}
+                  </div>
+                  <div class="section-label subgenre-select-label" style="font-size:13px;">
+                    步驟 B：請選擇「${escapeHtml(activeCat === '按四大領域精選（推薦）' ? sys.name : activeCat)}」人聲聲線預設（共 ${vocalOpts.length} 種）
+                  </div>
+                  <select id="vocalStyleSelect" class="select-input" style="margin-bottom:10px;"
+                          aria-label="選擇人聲聲線與演唱技巧預設"
+                          onchange="setVocalStyleFromDropdown(this.value)">
+                    ${hasCustomVal ? `<option value="${escapeAttr(state.vocalStyle)}" selected>★ 目前自訂／AI解析：${escapeHtml(state.vocalStyle)}</option>` : ''}
+                    ${vocalOpts.map((v, i) => `
+                      <option value="${escapeAttr(v)}" ${state.vocalStyle === v ? 'selected' : ''}>${String(i + 1).padStart(2, '0')}. ${escapeHtml(v)}</option>
+                    `).join("")}
+                  </select>
+                `;
+              })()}
+              <div class="section-label" style="font-size:12.5px; color:var(--text-secondary);">可直接微調目前人聲聲線描述：</div>
               <input type="text" class="text-input" value="${escapeHtml(state.vocalStyle)}" oninput="state.vocalStyle=this.value; updateSummaryBox();" />
               ${isAdvMode() ? `
                 <div class="two-col" style="margin-top:8px;">
@@ -5088,19 +5248,42 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
                     <input type="text" class="text-input" value="${escapeHtml(state.vocalRange)}" oninput="state.vocalRange=this.value;" />
                   </div>
                 </div>
+                <div style="margin-bottom:10px;">
+                  <div class="section-label subgenre-select-label" style="font-size:13px;">
+                    ${renderAppliedFieldLabel('細部唱腔與裝飾音技巧（下拉快速套用或下方微調）', 16)}
+                  </div>
+                  <select id="vocalTechSelect" class="select-input" style="margin-bottom:8px;"
+                          aria-label="選擇細部唱腔與裝飾音技巧"
+                          onchange="setVocalTechniqueFromDropdown(this.value)">
+                    ${!VOCAL_TECHNIQUE_PRESETS.includes(state.vocalTechniques) ? `<option value="${escapeAttr(state.vocalTechniques)}" selected>★ 目前設定：${escapeHtml(state.vocalTechniques)}</option>` : ''}
+                    ${VOCAL_TECHNIQUE_PRESETS.map((t, i) => `
+                      <option value="${escapeAttr(t)}" ${state.vocalTechniques === t ? 'selected' : ''}>${String(i + 1).padStart(2, '0')}. ${escapeHtml(t)}</option>
+                    `).join("")}
+                  </select>
+                  <input type="text" class="text-input" value="${escapeHtml(state.vocalTechniques)}" oninput="state.vocalTechniques=this.value;" />
+                </div>
+                <div style="margin-bottom:10px;">
+                  <div class="section-label subgenre-select-label" style="font-size:13px;">
+                    ${renderAppliedFieldLabel('咬字語韻與和聲疊錄組合（下拉一鍵套用，下方可分別微調）', 17)}
+                  </div>
+                  <select id="vocalDictionHarmonySelect" class="select-input" style="margin-bottom:8px;"
+                          aria-label="選擇咬字語韻與和聲疊錄組合"
+                          onchange="setVocalDictionHarmonyFromDropdown(this.value)">
+                    <option value="">-- 點此從 5 組專業咬字＋合音配置中挑選 --</option>
+                    ${VOCAL_DICTION_AND_HARMONY_PRESETS.map((item, i) => `
+                      <option value="${i}">${String(i + 1).padStart(2, '0')}. ${escapeHtml(item.label)}</option>
+                    `).join("")}
+                  </select>
+                </div>
                 <div class="two-col">
                   <div>
-                    <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('細部唱腔與裝飾音技巧（Vibrato / Melisma）', 16)}</div>
-                    <input type="text" class="text-input" value="${escapeHtml(state.vocalTechniques)}" oninput="state.vocalTechniques=this.value;" />
-                  </div>
-                  <div>
-                    <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('咬字發音與和聲疊錄層次', 17)}</div>
+                    <div class="section-label" style="font-size:13px;">咬字發音與語氣表情（Vocal Diction）</div>
                     <input type="text" class="text-input" value="${escapeHtml(state.vocalDiction)}" oninput="state.vocalDiction=this.value;" />
                   </div>
-                </div>
-                <div>
-                  <div class="section-label" style="font-size:13px;">和聲編排與疊錄層次（Backing Vocals & Harmonies）</div>
-                  <input type="text" class="text-input" value="${escapeHtml(state.backingVocals)}" oninput="state.backingVocals=this.value;" />
+                  <div>
+                    <div class="section-label" style="font-size:13px;">和聲編排與疊錄層次（Backing Vocals & Harmonies）</div>
+                    <input type="text" class="text-input" value="${escapeHtml(state.backingVocals)}" oninput="state.backingVocals=this.value;" />
+                  </div>
                 </div>
               ` : ''}
             </div>
