@@ -2990,6 +2990,27 @@
                 <div style="font-size:13px; line-height:1.6;">
                   上傳 <strong>MP3 / WAV / M4A / FLAC</strong> 音檔後，系統會自動繪製波形、偵測 BPM 與動態範圍，並<strong>自動匹配最相符的音樂體系與主奏樂器</strong>（例如上傳韋瓦第《四季》會自動匹配巴洛克小提琴與弦樂團，不會誤判為鋼琴）；若已填入 Gemini API Key，更會啟動 AI 深度拆解 28 項元素。
                 </div>
+                <table class="guide-table" style="margin:8px 0 0; font-size:12.5px;">
+                  <thead>
+                    <tr>
+                      <th style="width:140px;">比較項目</th>
+                      <th><code>gemini-3-flash-preview</code>（預設輕量高速模型）</th>
+                      <th><code>gemini-3.1-pro-preview</code>（最高精度旗艦模型）</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>樂理與配器拆解細膩度</strong></td>
+                      <td>準確抓取曲風體系、BPM、主奏樂器、情緒與基本曲式架構。</td>
+                      <td>對<strong>複雜和弦進行級數（如轉調、延伸和弦）、多聲部交響對位、細微唱腔技巧、混音聲場定位</strong>及<strong>同格律新詞押韻品質</strong>的還原度更高。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>最適合使用時機</strong></td>
+                      <td>日常快速測試、流行歌曲快速抓曲風與節奏、或使用免費 API Key 頻繁嘗試不同音檔。</td>
+                      <td>古典交響樂（如多樂器室內樂、協奏曲）、爵士／前衛編曲、需要精細 28 項全參數與高水準同格律填詞的作品。</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
               • <strong>四大領域與子流派</strong>：點選華語、K-Pop、美國流行或古典樂卡片，並透過黑字白底下拉選單挑選經典編曲子流派。<br>
               • <strong>歌名與主題靈感庫</strong>：輸入目標新歌名（或按「🎲 一鍵隨機靈感」），從 8 大分類與 20 個細項關鍵詞中挑選意象；含歌詞模式還可透過「📄 文章／文件（.txt / .docx / .pdf）／網址轉歌詞工作室」直接把文章改編成押韻歌詞。
