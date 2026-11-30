@@ -1412,7 +1412,7 @@
     <button class="btn-secondary mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileUtilityMenu()" aria-expanded="false">☰ 選單</button>
     <div class="utility-actions" id="utilityActions">
       <button class="btn-secondary" id="themeToggleBtn" onclick="toggleMiroTheme()" title="切換暖沙畫布 / 深藍星夜網路安全色">星夜米羅</button>
-      <button class="btn-accent-outline" onclick="openGuideModal('prompt')">使用指南 / 指令庫</button>
+      <button class="btn-accent-outline" onclick="openGuideModal('manual')">使用指南 / 指令庫</button>
       <button class="btn-secondary" onclick="openJsonModal()">JSON 匯入匯出</button>
     </div>
   </div>
@@ -1545,9 +1545,10 @@
     </div>
 
     <div class="guide-tabs">
-      <button class="guide-tab-btn active" id="gtab-prompt" onclick="switchGuideTab('prompt')">1. 萬用音樂元素提取指令（免 API Key 對話法）</button>
-      <button class="guide-tab-btn" id="gtab-apikey" onclick="switchGuideTab('apikey')">2. Gemini API Key 免費申請與模型說明</button>
-      <button class="guide-tab-btn" id="gtab-permissions" onclick="switchGuideTab('permissions')">3. 多人共用與功能權限一覽</button>
+      <button class="guide-tab-btn active" id="gtab-manual" onclick="switchGuideTab('manual')">1. 操作手冊</button>
+      <button class="guide-tab-btn" id="gtab-prompt" onclick="switchGuideTab('prompt')">2. 萬用音樂元素提取指令（免 API Key 對話法）</button>
+      <button class="guide-tab-btn" id="gtab-apikey" onclick="switchGuideTab('apikey')">3. Gemini API Key 免費申請與模型說明</button>
+      <button class="guide-tab-btn" id="gtab-permissions" onclick="switchGuideTab('permissions')">4. 多人共用與功能權限一覽</button>
     </div>
 
     <div id="guideBody"></div>
@@ -2924,7 +2925,7 @@
   // =========================================================================
   // 4. GUIDE MODAL RENDERER
   // =========================================================================
-  function openGuideModal(tab = "prompt") {
+  function openGuideModal(tab = "manual") {
     document.getElementById("guideModal").classList.add("open");
     switchGuideTab(tab);
   }
@@ -2934,13 +2935,95 @@
   }
 
   function switchGuideTab(tab) {
-    ["prompt", "apikey", "permissions"].forEach(id => {
+    ["manual", "prompt", "apikey", "permissions"].forEach(id => {
       const btn = document.getElementById("gtab-" + id);
       if (btn) btn.classList.toggle("active", id === tab);
     });
     const body = document.getElementById("guideBody");
 
-    if (tab === "prompt") {
+    if (tab === "manual") {
+      body.innerHTML = `
+        <div class="info-card" style="margin-bottom:14px; border:1.5px solid var(--miro-blue);">
+          <h4>📘 AI 跨界音樂元素工作站｜完整操作手冊（快速上手與全功能指南）</h4>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:0;">
+            本工作站專為 <strong>Suno AI 音樂創作</strong>設計，支援<strong>電腦版與手機版</strong>瀏覽器操作，提供「<strong>暖沙畫布</strong>」與「<strong>星夜米羅</strong>」雙主題切換，並內建<strong>四大音樂領域（華語流行經典、韓國 K-Pop、美國流行音樂、古典交響與室內樂）</strong>共 80 種經典編曲子流派與 640 組靈感關鍵詞。
+          </p>
+        </div>
+
+        <div class="info-card" style="margin-bottom:14px;">
+          <h4>🎛️ 一、頂部四大創作模式切換（依需求挑選）</h4>
+          <table class="guide-table" style="margin-bottom:0;">
+            <thead>
+              <tr><th style="width:175px;">創作模式</th><th>適用情境與特色說明</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🎤 含歌詞初階</strong></td>
+                <td>快速決定曲風、歌名、關鍵詞、情緒、人聲聲線與同格律新詞，適合快速產出可演唱歌曲。</td>
+              </tr>
+              <tr>
+                <td><strong>🎻 純音樂初階</strong></td>
+                <td>專注四大體系純演奏配器，自動關閉人聲設定並轉為純樂器演奏結構指令。</td>
+              </tr>
+              <tr>
+                <td><strong>🧠 含歌詞高階</strong></td>
+                <td>開放「參考音檔上傳解析」與完整 28 項專業參數（含律動感、和弦級數、胸腔共鳴比例、咬字合音、混音聲場與動態對比）。</td>
+              </tr>
+              <tr>
+                <td><strong>🎼 純音樂高階</strong></td>
+                <td>適合交響樂、協奏曲、電影配樂與純器樂創作，可上傳參考音檔並精調主奏技法、聲部對位、織體密度與音樂廳殘響。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-card" style="margin-bottom:14px;">
+          <h4>🧭 二、五步驟創作流程總覽（點擊步驟圓點或上／下一步自由切換）</h4>
+          <ol class="guide-step-list">
+            <li>
+              <strong>步驟 1｜構想與曲風元素（高階模式含音檔上傳解析）</strong><br>
+              • <strong>參考音檔提取（高階模式）</strong>：上傳 MP3 / WAV / M4A / FLAC 音檔後，系統會自動繪製波形、偵測 BPM 與動態範圍，並自動匹配最相符的音樂體系與主奏樂器（例如上傳韋瓦第《四季》會自動匹配巴洛克小提琴與弦樂團，不會誤判為鋼琴）；若已填入 Gemini API Key，更會啟動 AI 深度拆解 28 項元素。<br>
+              • <strong>四大領域與子流派</strong>：點選華語、K-Pop、美國流行或古典樂卡片，並透過黑字白底下拉選單挑選經典編曲子流派。<br>
+              • <strong>歌名與主題靈感庫</strong>：輸入目標新歌名（或按「🎲 一鍵隨機靈感」），從 8 大分類與 20 個細項關鍵詞中挑選意象；含歌詞模式還可透過「📄 文章／文件（.txt / .docx / .pdf）／網址轉歌詞工作室」直接把文章改編成押韻歌詞。
+            </li>
+            <li>
+              <strong>步驟 2｜曲風情緒、旋律與和聲進行</strong><br>
+              • 頁面頂端會自動顯示<strong>步驟 1 已套用設定摘要</strong>（附「✏️ 返回修改步驟 1」按鈕）。<br>
+              • 可調整<strong>基礎速度（BPM）</strong>、從各領域專屬下拉選單選擇<strong>拍號與基礎律動</strong>、複選<strong>核心情緒氛圍</strong>，並透過白話說明的「<strong>歌曲底色與和弦氣氛標籤</strong>」輕鬆設定旋律起伏與和聲色彩。
+            </li>
+            <li>
+              <strong>步驟 3｜人聲聲學、配器編制與混音音場</strong><br>
+              • 頁面頂端以超緊湊行距同步顯示<strong>步驟 1 與步驟 2 已選項</strong>。<br>
+              • <strong>含歌詞模式</strong>：先選「人聲分類維度（按四大領域精選／按聲部音色／按演唱技巧）」，再從下拉選單挑選聲線預設；高階模式另提供「細部唱腔技巧」與「咬字語韻＋和聲疊錄」雙下拉快捷選單。<br>
+              • <strong>純音樂模式</strong>：設定核心主奏樂器、演奏技法、副旋律對位與織體密度。<br>
+              • <strong>核心伴奏配器</strong>：點選增減樂器標籤（支援「🎹 試聽和聲與動機」即時聆聽旋律與和弦效果）。
+            </li>
+            <li>
+              <strong>步驟 4｜曲式結構、動機發展與同格律新詞</strong><br>
+              • 頁面頂端以超緊湊行距彙整<strong>步驟 1、2、3 已選項</strong>。<br>
+              • 可自由新增、刪除或上下調整<strong>曲式結構時間軸（Song Form）</strong>順序；含歌詞模式點擊「<strong>✨ 依最新曲式順序生成對應歌詞</strong>」，即會按您排好的段落順序與押韻格律產出完整新詞，也可在下方編輯區直接修改。
+            </li>
+            <li>
+              <strong>步驟 5｜輸出與 Suno Custom 模式直傳專區</strong><br>
+              • 頁面頂端完整列出<strong>步驟 1～4 全部已選項總覽</strong>（附 <code>改 1</code>～<code>改 4</code> 快捷跳轉鈕）。<br>
+              • <strong>🚀 Suno Custom 模式直傳專區</strong>提供三組獨立一鍵複製：<br>
+              &nbsp;&nbsp;① <strong>Song Title</strong>：一鍵複製純淨歌名，貼入 Suno 的 Title 欄。<br>
+              &nbsp;&nbsp;② <strong>Style of Music 英文標籤</strong>：可切換「✨ 完整版 Style 標籤（可自選勾選子流派、關鍵詞、和聲、人聲/主奏、混音細節）」或「⚡ 精簡核心版」，自動轉為 Suno 高辨識度英文標籤並即時計算字元數（上限 1000 字元）。<br>
+              &nbsp;&nbsp;③ <strong>Custom Lyrics / Instrumental Structure</strong>：自動將段落標準化為 Suno 專屬的 <code>[Intro]</code>、<code>[Verse 1]</code>、<code>[Chorus]</code>、<code>[Bridge]</code>、<code>[Outro]</code> 格式，一鍵複製即可貼入 Suno 歌詞欄開始生成音樂！
+            </li>
+          </ol>
+        </div>
+
+        <div class="info-card" style="margin-bottom:0;">
+          <h4>💡 三、實用小技巧</h4>
+          <ul style="margin:0; padding-left:20px; font-size:13.5px; line-height:1.7; color:var(--text-secondary);">
+            <li><strong>右上角主題切換</strong>：可在「🎨 暖沙畫布（日間明亮護眼）」與「🌌 星夜米羅（深色高對比）」之間隨時切換，所有下拉選單均維持清晰<strong>黑字白底</strong>。</li>
+            <li><strong>JSON 專案備份與分享</strong>：在步驟 5 點擊「⬇️ 下載 .json」可保存完整 28 項音樂元素設定檔；日後隨時從右上角「🧬 音樂元素庫 / JSON 匯入匯出」貼回即可還原全部參數。</li>
+            <li><strong>免 API Key 也能用 AI 深度解析</strong>：點擊本視窗上方「<strong>2. 萬用音樂元素提取指令</strong>」複製指令，貼給任意 AI 對話框分析音檔後，將產出的 JSON 貼回本工作站即可。</li>
+          </ul>
+        </div>
+      `;
+    } else if (tab === "prompt") {
       body.innerHTML = `
         <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">
           若您或訪客<strong>不想申請 API Key 或未綁定帳單</strong>，只要在免費的 Gemini 對話視窗上傳音檔，貼上這組「萬用專家級分析指令」，產出 JSON 後複製貼回本工作站右上角的「🧬 音樂元素庫 / JSON 匯入匯出」即可完成無縫二創！
@@ -3051,7 +3134,7 @@
             <tr>
               <td><strong>軌道 B：Gemini 3.1 Pro 深度元素解析</strong><br><span style="font-size:12px;color:#a0a0a0;">上傳音檔由 AI 聽寫歌詞、分析細部和聲與配器</span></td>
               <td><strong style="color:var(--accent);">✅ 需自行填入</strong></td>
-              <td>為保護您的額度不被公開網頁爬蟲盜用，每位訪客若想直接使用網頁內建的軌道 B，需輸入他們自己的金鑰（僅存於訪客自己的瀏覽器 <code>localStorage</code> 中，彼此完全隔離）；若訪客沒有金鑰，亦可改用頁籤 1 的「對話框指令法」。</td>
+              <td>為保護您的額度不被公開網頁爬蟲盜用，每位訪客若想直接使用網頁內建的軌道 B，需輸入他們自己的金鑰（僅存於訪客自己的瀏覽器 <code>localStorage</code> 中，彼此完全隔離）；若訪客沒有金鑰，亦可改用頁籤 2 的「對話框指令法」。</td>
             </tr>
           </tbody>
         </table>
