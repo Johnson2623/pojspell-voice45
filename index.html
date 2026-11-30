@@ -4961,6 +4961,40 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             </div>
           </div>
 
+          <div class="section-block info-card" style="border:2px solid var(--miro-blue);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h4 style="margin:0;">🚀 Suno Custom 模式直傳專區（純淨標籤 ＋ 分欄一鍵複製）</h4>
+              <span style="font-size:12px; color:var(--text-secondary);">已自動過濾說明雜訊並轉換為 Suno 英文 Style 與 [Section] 結構</span>
+            </div>
+
+            <!-- 1. Title Row -->
+            <div style="margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                <span class="section-label" style="margin:0; font-size:13px;">① Song Title（貼入 Suno 歌名欄）</span>
+                <button type="button" class="btn-primary" style="padding:6px 12px; font-size:12.5px;" onclick="copyText('sunoCleanTitleBox')">📋 一鍵複製歌名（Title）</button>
+              </div>
+              <div class="code-box" id="sunoCleanTitleBox" style="max-height:none; padding:10px 12px;">${escapeHtml(state.songTitle)}</div>
+            </div>
+
+            <!-- 2. Clean Style of Music Tags Row -->
+            <div style="margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                <span class="section-label" style="margin:0; font-size:13px;">② Style of Music 純淨英文標籤（${buildSunoCleanStyleTags().length} / 1000 字元｜貼入 Suno 曲風欄）</span>
+                <button type="button" class="btn-miro-blue" style="padding:6px 12px; font-size:12.5px;" onclick="copyText('sunoCleanStyleBox')">📋 一鍵複製 Style 標籤</button>
+              </div>
+              <div class="code-box" id="sunoCleanStyleBox" style="max-height:140px;">${escapeHtml(buildSunoCleanStyleTags())}</div>
+            </div>
+
+            <!-- 3. Clean Lyrics / Instrumental Structure Row -->
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                <span class="section-label" style="margin:0; font-size:13px;">③ ${isLyricMode() ? 'Custom Lyrics 純淨歌詞（標準 [Verse]/[Chorus] 標籤｜貼入 Suno 歌詞欄）' : 'Instrumental Structure 純音樂結構指令（貼入 Suno Custom 欄）'}</span>
+                <button type="button" class="btn-miro-green" style="padding:6px 12px; font-size:12.5px;" onclick="copyText('sunoCleanLyricsBox')">📋 一鍵複製${isLyricMode() ? '歌詞（Lyrics）' : '結構（Structure）'}</button>
+              </div>
+              <div class="code-box" id="sunoCleanLyricsBox" style="max-height:240px;">${escapeHtml(buildSunoCleanLyricsOrStructure())}</div>
+            </div>
+          </div>
+
           <div class="two-col section-block">
             <div class="info-card">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
@@ -5183,6 +5217,190 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
     renderPanel();
     showToast(`↺ 已還原「${sys.name}」預設曲式結構`);
+  }
+
+
+  function buildSunoCleanStyleTags() {
+    const sys = currentSystem();
+    const genreMap = {
+      mandopop: "Mandopop, C-Pop",
+      kpop: "K-Pop, Korean Pop",
+      uspop: "US Pop, Contemporary Pop",
+      classical: "Classical Orchestral, Chamber Music"
+    };
+    const moodDict = {
+      "深沉哀婉": "melancholic, poignant",
+      "懷舊電影感": "nostalgic, cinematic",
+      "克制深情": "intimate, restrained, emotional",
+      "都會浪漫": "urban romantic, lush",
+      "古今交錯": "neo-traditional fusion",
+      "戲劇衝突": "dramatic, intense",
+      "青春悸動": "youthful, uplifting",
+      "清新微甜": "fresh, sweet, breezy",
+      "深夜告白": "late-night, tender, heartfelt",
+      "微醺放鬆": "chill, laid-back, warm",
+      "真摯靈魂": "soulful, sincere",
+      "史詩悲壯": "epic, sweeping, tragic",
+      "輕盈通透": "airy, light, ethereal",
+      "高能量爆發": "high-energy, explosive",
+      "宿命感": "fateful, emotional",
+      "慵懶性感": "sultry, smooth, groovy",
+      "細膩含蓄": "delicate, nuanced",
+      "霸氣自信": "confident, bold, fierce",
+      "微醺狂歡": "euphoric, party, upbeat",
+      "午夜馳騁": "midnight drive, atmospheric",
+      "Y2K 復古夢幻": "Y2K retro, dreamy",
+      "未來賽博感": "futuristic, cyber-pop",
+      "復古摩登": "retro-modern, synth-driven",
+      "夢幻暗黑": "dark dreamy, mystical",
+      "戲劇反轉": "dynamic beat switch, dramatic",
+      "詩意唯美": "poetic, lyrical, lush",
+      "莊嚴理性": "stately, refined, structured",
+      "崇高輝煌": "majestic, triumphant, grand",
+      "建築般精密": "intricate counterpoint, precise",
+      "莊重輝煌": "solemn, grand",
+      "深邃詩意": "profound, expressive",
+      "靈動跳躍": "playful, agile, lively"
+    };
+    const instDict = {
+      "鋼琴": "grand piano", "平台鋼琴": "grand piano", "電鋼琴": "Rhodes electric piano",
+      "弦樂": "lush strings", "小提琴": "solo violin", "大提琴": "solo cello",
+      "木吉他": "acoustic guitar", "電吉他": "electric guitar", "尼龍弦": "nylon guitar",
+      "薩克斯風": "saxophone", "二胡": "erhu", "古箏": "guzheng", "笛": "flute", "長笛": "flute",
+      "合成器": "analog synth", "貝斯": "warm bass", "808": "808 sub bass",
+      "爵士鼓": "acoustic drums", "鼓組": "crisp drums", "管風琴": "pipe organ",
+      "豎琴": "harp", "法國號": "french horn", "銅管": "brass section", "定音鼓": "timpani"
+    };
+
+    const tags = [];
+    tags.push(genreMap[sys.id] || sys.enName);
+    tags.push(`${state.bpm} BPM`);
+    const meterMatch = (state.timeSignature || "").match(/\d+\/\d+/);
+    if (meterMatch) tags.push(`${meterMatch[0]} time`);
+
+    // Map key root if recognizable
+    const keyMatch = (state.keyHarmony || "").match(/([A-G][#b]?)\s*(大調|小調|Major|Minor)/i);
+    if (keyMatch) {
+      const root = keyMatch[1];
+      const modeEn = /小調|Minor/i.test(keyMatch[2]) ? "minor" : "major";
+      tags.push(`${root} ${modeEn}`);
+    }
+
+    // Map moods to clean English Suno style descriptors
+    state.moods.forEach(m => {
+      if (moodDict[m]) tags.push(moodDict[m]);
+      else if (/^[A-Za-z0-9\s\-&]+$/.test(m)) tags.push(m.toLowerCase());
+    });
+
+    // Map instruments to clean English descriptors
+    const instSource = [state.leadInstrument || "", ...(state.instruments || [])].join(" ");
+    Object.keys(instDict).forEach(zhKey => {
+      if (instSource.includes(zhKey) && !tags.includes(instDict[zhKey])) {
+        tags.push(instDict[zhKey]);
+      }
+    });
+
+    if (isLyricMode()) {
+      const v = state.vocalStyle || "";
+      if (v.includes("女")) tags.push("female vocal");
+      else if (v.includes("男")) tags.push("male vocal");
+      else if (v.includes("合唱")) tags.push("choir, layered vocals");
+      else tags.push("expressive vocal");
+      tags.push("studio master");
+    } else {
+      tags.push("instrumental only, no vocals, studio master");
+    }
+
+    // Deduplicate and keep within Suno's sweet spot (< 200 chars preferred, max 1000)
+    const uniqueTags = [];
+    tags.forEach(t => {
+      const clean = t.trim();
+      if (clean && !uniqueTags.includes(clean)) uniqueTags.push(clean);
+    });
+    return uniqueTags.join(", ");
+  }
+
+  function buildSunoCleanLyricsOrStructure() {
+    const sectionTagMap = [
+      [/前奏|Intro/i, "[Intro]"],
+      [/主歌\s*A|Verse\s*1|主歌/i, "[Verse 1]"],
+      [/主歌\s*B|Verse\s*2/i, "[Verse 2]"],
+      [/導歌|Pre-Chorus/i, "[Pre-Chorus]"],
+      [/副歌|Chorus/i, "[Chorus]"],
+      [/間奏|Interlude|Solo/i, "[Instrumental Interlude]"],
+      [/橋段|Bridge/i, "[Bridge]"],
+      [/尾奏|Outro/i, "[Outro]"]
+    ];
+    const mapSectionTag = (raw) => {
+      for (const [rx, tag] of sectionTagMap) {
+        if (rx.test(raw)) return tag;
+      }
+      return `[${raw.replace(/[\[\]]/g, "")}]`;
+    };
+
+    if (!isLyricMode()) {
+      const cleanTags = buildSunoCleanStyleTags();
+      const lines = [
+        `[Instrumental: ${cleanTags}]`,
+        ""
+      ];
+      state.formStructure.forEach((sec, idx) => {
+        const tag = mapSectionTag(sec);
+        lines.push(`${tag}`);
+        lines.push(`(${idx === 0 ? "Atmospheric opening" : (idx === state.formStructure.length - 1 ? "Expressive fade out" : "Melodic development")}, ${state.bpm} BPM)`);
+        lines.push("");
+      });
+      lines.push("[End]");
+      return lines.join("\n").trim();
+    }
+
+    // Strip non-Suno header metadata and normalize Chinese section brackets to Suno-friendly [Section] tags
+    let rawLyrics = (state.generatedLyrics || "").trim();
+    rawLyrics = rawLyrics
+      .replace(/\[前奏[^\]]*\]/g, "[Intro]")
+      .replace(/\[主歌\s*1[^\]]*\]/g, "[Verse 1]")
+      .replace(/\[主歌\s*A[^\]]*\]/g, "[Verse 1]")
+      .replace(/\[主歌\s*2[^\]]*\]/g, "[Verse 2]")
+      .replace(/\[主歌\s*B[^\]]*\]/g, "[Verse 2]")
+      .replace(/\[主歌[^\]]*\]/g, "[Verse]")
+      .replace(/\[導歌[^\]]*\]/g, "[Pre-Chorus]")
+      .replace(/\[副歌[^\]]*\]/g, "[Chorus]")
+      .replace(/\[間奏[^\]]*\]/g, "[Instrumental Interlude]")
+      .replace(/\[橋段[^\]]*\]/g, "[Bridge]")
+      .replace(/\[尾奏[^\]]*\]/g, "[Outro]");
+    return rawLyrics;
+  }
+
+  function copyDirectString(text, label) {
+    if (!text) {
+      showToast("⚠️ 目前沒有可複製的內容");
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`📋 已複製「${label}」（可直接貼入 Suno）`);
+      }).catch(() => {
+        fallbackCopyText(text, label);
+      });
+    } else {
+      fallbackCopyText(text, label);
+    }
+  }
+
+  function fallbackCopyText(text, label) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(`📋 已複製「${label}」（可直接貼入 Suno）`);
+    } catch (e) {
+      showToast("⚠️ 複製失敗，請手動選取文字複製");
+    }
+    document.body.removeChild(ta);
   }
 
   function buildSunoStylePrompt() {
