@@ -4251,7 +4251,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   // 9. DYNAMIC PANEL RENDERER (STEPS 1 TO 5)
   // =========================================================================
 
-  function renderStep1RecapCard(sys) {
+  function renderStep1RecapCard(sys, compact = false) {
     const step1Title = state.mode === 'lyric_basic'
       ? '1 構想與曲風元素(含歌詞初階)'
       : (state.mode === 'inst_basic'
@@ -4264,19 +4264,25 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       ? state.selectedKeywords.join('、')
       : '（尚未選取）';
 
+    const cardPad = compact ? '10px 12px' : '14px 16px';
+    const hdrMargin = compact ? '4px' : '10px';
+    const gridGap = compact ? '1px 12px' : '8px 16px';
+    const lineH = compact ? '1.18' : '1.55';
+    const fontSz = compact ? '13px' : '13.5px';
+
     return `
-      <div class="section-block info-card" style="padding:14px 16px; border:1.5px solid var(--miro-blue);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h4 style="margin:0; font-size:15px;">📌 已套用「${escapeHtml(step1Title)}」設定摘要</h4>
-          <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="goStep(1)">✏️ 返回修改步驟 1</button>
+      <div class="section-block info-card" style="padding:${cardPad}; border:1.5px solid var(--miro-blue);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:${hdrMargin}; line-height:${lineH};">
+          <h4 style="margin:0; font-size:14.5px; line-height:${lineH};">📌 已套用「${escapeHtml(step1Title)}」設定摘要</h4>
+          <button type="button" class="btn-secondary" style="padding:3px 9px; font-size:12px; line-height:1.15;" onclick="goStep(1)">✏️ 返回修改步驟 1</button>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px 16px; font-size:13.5px; line-height:1.55;">
-          <div><span style="color:var(--text-secondary);">音樂元素體系：</span><strong>${sys.icon} ${escapeHtml(sys.name)}</strong></div>
-          <div><span style="color:var(--text-secondary);">經典編曲子流派：</span><strong>${escapeHtml(state.sourceLabel)}</strong></div>
-          <div><span style="color:var(--text-secondary);">${titleLabel}：</span><strong>《${escapeHtml(state.songTitle)}》</strong></div>
-          <div><span style="color:var(--text-secondary);">主題靈感分類：</span><strong>${escapeHtml(state.themeCategory)}</strong></div>
-          <div style="grid-column:1 / -1;"><span style="color:var(--text-secondary);">已選靈感關鍵詞：</span><strong>${escapeHtml(keywordsText)}</strong></div>
-          ${isAdvMode() ? `<div style="grid-column:1 / -1;"><span style="color:var(--text-secondary);">原曲風格與時代美學：</span><strong>${escapeHtml(state.eraAesthetics)}</strong></div>` : ''}
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:${gridGap}; font-size:${fontSz}; line-height:${lineH};">
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">音樂元素體系：</span><strong>${sys.icon} ${escapeHtml(sys.name)}</strong></div>
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">經典編曲子流派：</span><strong>${escapeHtml(state.sourceLabel)}</strong></div>
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">${titleLabel}：</span><strong>《${escapeHtml(state.songTitle)}》</strong></div>
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">主題靈感分類：</span><strong>${escapeHtml(state.themeCategory)}</strong></div>
+          <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">已選靈感關鍵詞：</span><strong>${escapeHtml(keywordsText)}</strong></div>
+          ${isAdvMode() ? `<div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">原曲風格與時代美學：</span><strong>${escapeHtml(state.eraAesthetics)}</strong></div>` : ''}
         </div>
       </div>
     `;
@@ -4714,6 +4720,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               : '專注於純音樂的核心主奏樂器、演奏技法、副旋律對位、織體密度與音樂廳聲場。'}</div>
           </div>
 
+          ${renderStep1RecapCard(sys, true)}
           ${renderGlobalAppliedBanner()}
           ${isLyricMode() ? `
             <div class="section-block info-card">
