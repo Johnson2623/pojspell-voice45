@@ -2794,7 +2794,7 @@
    - 解析主歌與副歌的旋律輪廓、音程跳進設計與音域跨度。
 
 2. 編曲配器與音場織體（Orchestration & Texture）：
-   - 依序拆解「弦樂組 / 鍵盤與合成器組 / 木管與銅管組 / 節奏與低音組 / 吉他與特殊音效」的具體樂器型號或音色特徵、演奏技法（如滑音、輪指、Gated Reverb 軍鼓、808 次低音）及其在各段落的編曲功能。
+   - 【核心要求】必須100%忠實反映音檔實際聽到的主奏樂器與編制（例如若為弦樂合奏或協奏曲如韋瓦第《四季》，必須明確將「獨奏小提琴、弦樂合奏團、大鍵琴數字低音」列為核心主奏，嚴禁未聽出鋼琴卻誤填鋼琴），並依序拆解各聲部樂器音色特徵、演奏技法（如跳音 Spiccato、揉弦、滑音、輪指、Gated Reverb 軍鼓、808 次低音）及其編曲功能。
 
 3. 人聲聲學與混音製作工程（Vocal Acoustics & Mixing）：
    - 若為人聲曲目，分析演唱者聲部（女低音、高音 Belting、氣聲 R&B、美聲詠嘆調等）、胸腔與頭腔共鳴比例、咬字與顫音（Vibrato / Melisma）技巧；若為純演奏曲，則分析主奏樂器的觸鍵或運弓表情。
@@ -2827,6 +2827,14 @@
     themeCategory: "時代敘事離別",
     selectedKeywords: ["末班車月台", "散場舊戲院", "未寄出的信"],
     themeDropdownWord: "末班車月台",
+    sunoStyleMode: "full",
+    sunoStyleOpts: {
+      subgenre: true,
+      keywords: true,
+      harmony: true,
+      vocalOrLead: true,
+      production: true
+    },
     // Step 2: Rhythm, Mood, Melody & Harmony (Expanded)
     bpm: 92,
     timeSignature: "4/4 拍（Rubato 彈性律動）",
@@ -3192,7 +3200,7 @@
         showToast(`✅ 音檔上傳完成，偵測到已輸入 API Key，自動啟動「🧠 軌道 B：Gemini AI 深度解析」...`);
         await runGeminiDeepAnalysis();
       } else {
-        showToast(`✅ 波形與基礎聲學提取完成（偵測約 ${detectedBpm} BPM）`);
+        applyOfflineAcousticExtraction();
       }
     } catch (err) {
       showToast(`⚠️ 音檔解碼失敗：${err.message}`);
@@ -3236,12 +3244,15 @@
   }
 
   function classifyGenreFromAcoustics(bpm, dynamicRangeDb, zcrRate, fileName) {
-    const lower = fileName.toLowerCase();
-    if (/symphony|concerto|sonata|op\.|chopin|bach|mozart|beethoven|piano|violin|古典|交響|夜曲/.test(lower)) {
+    const lower = (fileName || "").toLowerCase();
+    if (/vivaldi|four\s*seasons|spring|summer|autumn|winter|baroque|harpsichord|strings?|quartet|cello|symphony|concerto|sonata|op\.|chopin|bach|mozart|beethoven|tchaikovsky|debussy|ravel|paganini|handel|haydn|mahler|brahms|schubert|liszt|rachmaninoff|piano|violin|古典|交響|協奏|弦樂|小提琴|大提琴|四季|巴洛克|夜曲|奏鳴曲|圓舞曲|詠嘆調/.test(lower)) {
       return GENRE_SYSTEMS.classical;
     }
-    if (/kpop|k-pop|blackpink|newjeans|bts|aespa|ive|twice|exo|韓|신기루/.test(lower)) {
+    if (/kpop|k-pop|blackpink|newjeans|bts|aespa|ive|twice|exo|stray\s*kids|lesserafim|le\s*sserafim|韓|신기루/.test(lower)) {
       return GENRE_SYSTEMS.kpop;
+    }
+    if (/billboard|taylor|weeknd|dua\s*lipa|bruno\s*mars|synthwave|80s|r&b|folk|country/.test(lower)) {
+      return GENRE_SYSTEMS.uspop;
     }
     if (dynamicRangeDb > 13.5 && bpm < 112) {
       return GENRE_SYSTEMS.classical;
@@ -3253,6 +3264,71 @@
       return GENRE_SYSTEMS.uspop;
     }
     return GENRE_SYSTEMS.mandopop;
+  }
+
+  function matchBestPresetForAudio(sys, bpm, dynamicRangeDb, zcrRate, fileName) {
+    const lower = (fileName || "").toLowerCase();
+    const presets = sys.presets || [];
+    const findById = (id) => presets.find(p => p.id === id);
+
+    if (sys.id === "classical") {
+      if (/vivaldi|four\s*seasons|四季|baroque|巴洛克|bach|巴赫|handel|韓德爾|harpsichord|大鍵琴|fugue|賦格/.test(lower)) {
+        return findById("class_baroque") || presets[0];
+      }
+      if (/quartet|四重奏|chamber|室內樂/.test(lower)) {
+        return findById("class_string_quartet") || findById("class_baroque") || presets[0];
+      }
+      if (/violin|小提琴|paganini/.test(lower)) {
+        return findById("class_violin_concerto") || findById("class_baroque") || presets[0];
+      }
+      if (/cello|大提琴|elgar/.test(lower)) {
+        return findById("class_cello_solo") || presets[0];
+      }
+      if (/chopin|蕭邦|nocturne|夜曲|piano|鋼琴|sonata|奏鳴曲|liszt|李斯特/.test(lower)) {
+        return findById("class_chopin_nocturne") || presets[0];
+      }
+      if (/debussy|ravel|德布西|拉威爾|impression|印象/.test(lower)) {
+        return findById("class_impressionist") || presets[0];
+      }
+      if (/waltz|圓舞曲|strauss|史特勞斯/.test(lower)) {
+        return findById("class_waltz") || presets[0];
+      }
+      if (/requiem|安魂曲|choir|合唱/.test(lower)) {
+        return findById("class_requiem_choir") || presets[0];
+      }
+      if (/opera|歌劇|aria|詠嘆|puccini|普契尼/.test(lower)) {
+        return findById("class_belcanto_opera") || presets[0];
+      }
+      if (/guitar|吉他|aranjuez/.test(lower)) {
+        return findById("class_spanish_guitar") || presets[0];
+      }
+      if (/organ|管風琴|toccata|觸技曲/.test(lower)) {
+        return findById("class_organ_toccata") || presets[0];
+      }
+      if (/harp|豎琴|flute|長笛/.test(lower)) {
+        return findById("class_harp_flute") || presets[0];
+      }
+      // Acoustic-driven matching: never blindly force piano concerto!
+      if (bpm >= 96) {
+        return findById("class_baroque") || findById("class_classical_symphony") || presets[0];
+      }
+      if (bpm >= 76) {
+        return findById("class_violin_concerto") || findById("class_string_quartet") || presets[0];
+      }
+      return presets[0];
+    }
+
+    // For mandopop / kpop / uspop: match closest BPM subgenre
+    let best = presets[0];
+    let bestDiff = Infinity;
+    presets.forEach(p => {
+      const diff = Math.abs((p.bpm || 100) - bpm);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        best = p;
+      }
+    });
+    return best;
   }
 
   function drawWaveformCanvas() {
@@ -3306,23 +3382,40 @@
     const m = uploadedAudio.metrics;
     const sys = GENRE_SYSTEMS[m.suggestedSystemId] || GENRE_SYSTEMS.mandopop;
     state.systemId = sys.id;
-    const preset = sys.presets[0];
+    const preset = matchBestPresetForAudio(
+      sys,
+      Number(m.bpm),
+      Number(m.dynamicRangeDb),
+      Number(m.brightnessHz) * 2,
+      uploadedAudio.fileName
+    );
 
     loadGenrePreset(sys.id, false, preset.id);
-    state.sourceLabel = `音檔聲學提取：${uploadedAudio.fileName.slice(0, 14)}`;
+    state.sourceLabel = `${preset.label.split("（")[0]}（提取自：${uploadedAudio.fileName.slice(0, 18)}）`;
     state.bpm = m.bpm;
     state.reverbLevel = Math.min(92, Math.max(30, Math.round(Number(m.dynamicRangeDb) * 5)));
+
+    // Refine instrumentation when Vivaldi / Four Seasons / Baroque strings detected
+    const lowerName = (uploadedAudio.fileName || "").toLowerCase();
+    if (/vivaldi|four\s*seasons|四季/.test(lowerName)) {
+      state.eraAesthetics = "18世紀義大利巴洛克小提琴協奏曲（韋瓦第《四季》式生動描繪）";
+      state.leadInstrument = "巴洛克獨奏小提琴（Solo Baroque Violin）＆ 弦樂合奏團";
+      state.instruments = ["巴洛克獨奏小提琴", "室內弦樂團（第一／第二小提琴、中提琴）", "大提琴數字低音", "大鍵琴（Harpsichord）"];
+      state.playingArticulation = "快速分弓跳音（Spiccato / Détaché）、顫音與戲劇性強弱對比";
+      state.counterMelody = "大提琴與大鍵琴執行數字低音（Basso Continuo），弦樂聲部緊密對位競奏";
+    }
+
     uploadedAudio.lastAppliedReport = null;
     uploadedAudio.geminiAppliedTitle = null;
     uploadedAudio.geminiAppliedKeywords = null;
 
-    if (sys.id === "classical" && Number(m.dynamicRangeDb) > 15) {
+    if (sys.id === "classical") {
       setMode("inst_adv");
     } else {
       renderPanel();
       drawWaveformCanvas();
     }
-    showToast(`⚡ 已套用離線聲學分析（${sys.name} · ${m.bpm} BPM）！`);
+    showToast(`⚡ 已依上傳音檔匹配「${sys.name} · ${preset.label.split("（")[0]}」（主奏：${state.leadInstrument.split("（")[0]}）！`);
   }
 
   async function runGeminiDeepAnalysis() {
@@ -3375,7 +3468,7 @@
     "vocalTechniques": "細部唱腔技巧（如氣聲起音、句尾延遲顫音、R&B轉音、Belting爆發）",
     "vocalDiction": "咬字發音與語氣表情（如母音拉長共鳴、戲曲韻味、美式連讀切分）",
     "backingVocals": "和聲編排與疊錄層次（如副歌三度/六度合音、八度齊唱、Ad-lib即興）",
-    "leadInstrument": "核心主奏樂器與音色型號（如史坦威鋼琴、獨奏小提琴、Juno-106合成器）",
+    "leadInstrument": "【最關鍵要求】必須100%忠實反映音檔實際聽到的核心主奏樂器（例如弦樂協奏曲如韋瓦第四季必須填『巴洛克獨奏小提琴與室內弦樂團』，絕對不可在沒有鋼琴主奏的曲目中誤填鋼琴）",
     "playingArticulation": "主奏樂器演奏技法與觸鍵/運弓表情（如滑音、輪指、斷奏、延音踏板）",
     "counterMelody": "副旋律與聲部對位設計（如木管/弦樂在主旋律句尾的對位應答）",
     "instruments": ["樂器1", "樂器2", "樂器3", "樂器4", "樂器5", "樂器6"],
@@ -4397,7 +4490,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             ${isAdvMode() ? `
               <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 演唱技巧：</span><strong>${escapeHtml(state.vocalTechniques)}</strong></div>
               <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 和聲合音：</span><strong>${escapeHtml(state.backingVocals)}</strong></div>
-              <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 咬字語言細節：</span><strong>${escapeHtml(state.lyricDiction)}</strong></div>
+              <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 咬字語言細節：</span><strong>${escapeHtml(state.vocalDiction)}</strong></div>
             ` : ''}
           ` : `
             <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 核心主奏樂器：</span><strong>${escapeHtml(state.leadInstrument)}</strong></div>
@@ -4486,7 +4579,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             ${isAdvMode() ? `
               <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 演唱技巧：</span><strong>${escapeHtml(state.vocalTechniques)}</strong></div>
               <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 和聲合音：</span><strong>${escapeHtml(state.backingVocals)}</strong></div>
-              <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 咬字語言細節：</span><strong>${escapeHtml(state.lyricDiction)}</strong></div>
+              <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 咬字語言細節：</span><strong>${escapeHtml(state.vocalDiction)}</strong></div>
             ` : ''}
           ` : `
             <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[3] 核心主奏樂器：</span><strong>${escapeHtml(state.leadInstrument)}</strong></div>
@@ -4895,31 +4988,51 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
           </div>
 
           <div class="section-block info-card">
-            <h4>🎹 調性色彩、和弦進行級數與旋律跳進</h4>
+            <h4>🎹 歌曲的「情緒轉折、和弦陪伴感」與旋律起伏</h4>
+            <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px; line-height:1.45;">
+              不用懂樂理也能選：<strong>調性色彩</strong>是整首歌的底色（明亮或憂傷）；<strong>和弦進行</strong>是背後樂器托住旋律的氣氛；<strong>旋律跳進</strong>是歌聲或主奏音高跨度大不大。
+            </div>
             ${renderOptionAiBadge([11, 12, 13])}
             <div class="two-col">
               <div>
-                <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('主調性與調式色彩', 11)}</div>
+                <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('歌曲底色（主調性與色彩，例如：明亮、溫暖、帶點憂傷）', 11)}</div>
                 <input type="text" class="text-input" value="${escapeHtml(state.keyHarmony)}"
+                       placeholder="例如：明亮溫暖帶點淡淡憂傷"
                        oninput="state.keyHarmony=this.value; updateSummaryBox();" />
               </div>
               ${isAdvMode() ? `
                 <div>
-                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('核心和弦進行級數（Chord Progression）', 12)}</div>
+                  <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('和弦走向（可填寫和弦級數或白話氣氛）', 12)}</div>
                   <input type="text" class="text-input" value="${escapeHtml(state.chordProgression)}"
+                         placeholder="例如：順耳耐聽 → 副歌推高情緒"
                          oninput="state.chordProgression=this.value;" />
                 </div>
               ` : '<div></div>'}
             </div>
+            <div class="section-label subgenre-select-label" style="font-size:12.5px; margin-bottom:8px;">
+              點選下方「白話和弦氣氛標籤」（可複選，會同步寫入設定與 Suno 風格）：
+            </div>
             <div class="pill-group" style="margin-bottom:12px;">
               ${allHarmony.map(h => {
                 const active = state.harmonyTags.includes(h);
-                return `<button class="pill-btn ${active ? 'active' : ''}" onclick="toggleArrayItem('harmonyTags', '${h}')">${h}</button>`;
+                const friendlyLabelMap = {
+                  "大調底色轉關係小調": "晴天轉微雨（明亮轉淡淡憂傷）",
+                  "弗里吉亞異國半音張力": "異國神秘張力（神祕／戲劇感）",
+                  "Maj9 / Min9 夢幻爵士和弦": "深夜爵士微醺（溫暖／浪漫高級感）",
+                  "I-V-vi-IV 冠軍四和弦": "順耳好記流行（耐聽／容易跟著哼）",
+                  "半音階和聲遊走": "步步堆疊張力（懸疑／情緒往上推）",
+                  "卡農與賦格對位": "聲部輪流接力（古典／層層交織）",
+                  "中國五聲音階旋律": "東方國風韻味（古典詩意／山水感）"
+                };
+                const displayText = friendlyLabelMap[h] || h;
+                return `<button type="button" class="pill-btn ${active ? 'active' : ''}" title="原始樂理：${escapeAttr(h)}" onclick="toggleArrayItem('harmonyTags', '${escapeAttr(h)}')">${active ? '✓ ' : ''}${escapeHtml(displayText)}</button>`;
               }).join("")}
             </div>
             ${isAdvMode() ? `
-              <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('旋律線條輪廓與音程跳進（Melody Contour & Intervals）', 13)}</div>
-              <input type="text" class="text-input" value="${escapeHtml(state.melodyContour)}" oninput="state.melodyContour=this.value;" />
+              <div class="section-label" style="font-size:13px;">${renderAppliedFieldLabel('歌聲或主奏的音高起伏（旋律線條與跳進）', 13)}</div>
+              <input type="text" class="text-input" value="${escapeHtml(state.melodyContour)}"
+                     placeholder="例如：主歌平穩敘事，副歌突然拉高很有爆發力"
+                     oninput="state.melodyContour=this.value;" />
             ` : ''}
           </div>
 
@@ -5246,13 +5359,27 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               <div class="code-box" id="sunoCleanTitleBox" style="max-height:none; padding:10px 12px;">${escapeHtml(state.songTitle)}</div>
             </div>
 
-            <!-- 2. Clean Style of Music Tags Row -->
+            <!-- 2. Clean Style of Music Tags Row (Full Customizable vs Compact) -->
             <div style="margin-bottom:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                <span class="section-label" style="margin:0; font-size:13px;">② Style of Music 純淨英文標籤（${buildSunoCleanStyleTags().length} / 1000 字元｜貼入 Suno 曲風欄）</span>
-                <button type="button" class="btn-miro-blue" style="padding:6px 12px; font-size:12.5px;" onclick="copyText('sunoCleanStyleBox')">📋 一鍵複製 Style 標籤</button>
+                <span class="section-label" style="margin:0; font-size:13px;">② Style of Music 英文標籤（${state.sunoStyleMode === 'compact' ? '精簡核心版' : '完整細節版'}｜${buildSunoCleanStyleTags().length} / 1000 字元）</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="pill-btn ${state.sunoStyleMode !== 'compact' ? 'active' : ''}" style="padding:4px 10px; font-size:12px;" onclick="setSunoStyleMode('full')">✨ 完整版 Style 標籤</button>
+                  <button type="button" class="pill-btn ${state.sunoStyleMode === 'compact' ? 'active' : ''}" style="padding:4px 10px; font-size:12px;" onclick="setSunoStyleMode('compact')">⚡ 精簡核心版</button>
+                  <button type="button" class="btn-miro-blue" style="padding:5px 12px; font-size:12.5px;" onclick="copyText('sunoCleanStyleBox')">📋 一鍵複製 Style 標籤</button>
+                </div>
               </div>
-              <div class="code-box" id="sunoCleanStyleBox" style="max-height:140px;">${escapeHtml(buildSunoCleanStyleTags())}</div>
+              ${state.sunoStyleMode !== 'compact' ? `
+                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                  <span style="font-size:12px; color:var(--text-secondary);">自選帶入英文細節：</span>
+                  <button type="button" class="pill-btn ${state.sunoStyleOpts.subgenre ? 'active' : ''}" style="padding:3px 9px; font-size:11.5px;" onclick="toggleSunoStyleOpt('subgenre')">${state.sunoStyleOpts.subgenre ? '✓' : '+'} 子流派/時代美學</button>
+                  <button type="button" class="pill-btn ${state.sunoStyleOpts.keywords ? 'active' : ''}" style="padding:3px 9px; font-size:11.5px;" onclick="toggleSunoStyleOpt('keywords')">${state.sunoStyleOpts.keywords ? '✓' : '+'} 風格關鍵詞</button>
+                  <button type="button" class="pill-btn ${state.sunoStyleOpts.harmony ? 'active' : ''}" style="padding:3px 9px; font-size:11.5px;" onclick="toggleSunoStyleOpt('harmony')">${state.sunoStyleOpts.harmony ? '✓' : '+'} 和聲/律動</button>
+                  <button type="button" class="pill-btn ${state.sunoStyleOpts.vocalOrLead ? 'active' : ''}" style="padding:3px 9px; font-size:11.5px;" onclick="toggleSunoStyleOpt('vocalOrLead')">${state.sunoStyleOpts.vocalOrLead ? '✓' : '+'} ${isLyricMode() ? '人聲唱腔/合音' : '主奏技法/對位'}</button>
+                  ${isAdvMode() ? `<button type="button" class="pill-btn ${state.sunoStyleOpts.production ? 'active' : ''}" style="padding:3px 9px; font-size:11.5px;" onclick="toggleSunoStyleOpt('production')">${state.sunoStyleOpts.production ? '✓' : '+'} 混音聲場/動態</button>` : ''}
+                </div>
+              ` : ''}
+              <div class="code-box" id="sunoCleanStyleBox" style="max-height:160px;">${escapeHtml(buildSunoCleanStyleTags())}</div>
             </div>
 
             <!-- 3. Clean Lyrics / Instrumental Structure Row -->
@@ -5490,8 +5617,83 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   }
 
 
-  function buildSunoCleanStyleTags() {
+  function translateStylePhraseToEn(raw) {
+    if (!raw) return [];
+    const s = String(raw);
+    const out = [];
+    // Extract any parenthesized or standalone English terms (e.g. Contralto, Melisma, Plate Reverb, Rubato, UK Garage, Bel Canto, Synth-Pop)
+    const enMatches = s.match(/[A-Za-z][A-Za-z0-9\s\-&\/']{1,28}/g);
+    if (enMatches) {
+      enMatches.forEach(m => {
+        const clean = m.trim().replace(/\s+/g, " ");
+        if (clean.length >= 2 && !/^(BPM|Intro|Verse|Chorus|Bridge|Outro|Modal Mixture|Stepwise|Legato|Morendo)$/i.test(clean)) {
+          out.push(clean);
+        }
+      });
+    }
+    const phraseDict = [
+      // Subgenres & Era
+      ["時代抒情大歌", "classic Mandopop power ballad, 90s cinematic ballad"],
+      ["R&B中國風", "C-Pop R&B, Chinese traditional fusion"],
+      ["都會情歌", "urban contemporary ballad, smooth pop"],
+      ["高能量舞曲", "high-energy K-Pop dance, club banger"],
+      ["Y2K NewJeans風", "Y2K K-Pop, UK Garage 2-step, dreamy"],
+      ["Girl Crush", "girl crush K-Pop, fierce hip-hop pop"],
+      ["戲劇化轉調", "dramatic key change, theatrical K-Pop"],
+      ["Billboard 冠軍流行", "Billboard chart-topping pop, anthemic"],
+      ["80s Synth-Pop", "80s synth-pop, retro analog synths"],
+      ["當代 R&B", "contemporary R&B, smooth alt-R&B"],
+      ["民謠流行", "indie folk-pop, warm acoustic"],
+      ["浪漫派協奏曲", "Romantic era concerto, virtuoso orchestral"],
+      ["巴洛克對位", "Baroque counterpoint, fugue"],
+      ["印象派鋼琴", "Impressionist solo piano, Debussy-inspired"],
+      ["美聲詠嘆調", "Bel Canto operatic aria, dramatic soprano"],
+      // Harmony & Rhythm
+      ["大調底色轉關係小調", "major-to-relative-minor modulation"],
+      ["弗里吉亞", "Phrygian exotic tension"],
+      ["爵士和弦", "lush Maj9/Min9 jazz chords"],
+      ["冠軍四和弦", "anthemic four-chord progression"],
+      ["半音階", "chromatic harmony"],
+      ["卡農與賦格", "canon and fugue counterpoint"],
+      ["五聲音階", "Chinese pentatonic scale"],
+      ["Rubato", "rubato expressive timing"],
+      ["搖擺", "laid-back swing groove"],
+      ["碎拍", "2-step breakbeat groove"],
+      // Vocal & Lead Solo details
+      ["女中低音", "rich alto / contralto vocal"],
+      ["女高音", "soaring soprano vocal"],
+      ["男中音", "warm baritone vocal"],
+      ["男高音", "emotive tenor vocal"],
+      ["絲絨胸聲", "velvety chest voice"],
+      ["延遲顫音", "delayed vibrato"],
+      ["氣聲", "breathy intimate vocal"],
+      ["轉音", "soulful melisma runs"],
+      ["真假音", "smooth falsetto transitions"],
+      ["合音", "lush vocal harmonies"],
+      ["揉弦", "expressive vibrato"],
+      ["連奏", "sweeping legato phrasing"],
+      ["對位應答", "counter-melody dialogue"],
+      // Production & Space
+      ["類比盤帶", "warm analog tape saturation"],
+      ["板式殘響", "lush plate reverb"],
+      ["音樂廳", "grand concert hall acoustics"],
+      ["寬動態", "wide dynamic range"],
+      ["重低音", "punchy sub-bass"],
+      ["電貝斯", "warm electric bass"],
+      ["吊鈸", "shimmering cymbal swells"]
+    ];
+    phraseDict.forEach(([zh, en]) => {
+      if (s.includes(zh)) out.push(en);
+    });
+    return out;
+  }
+
+  function buildSunoCleanStyleTags(forceMode = null) {
     const sys = currentSystem();
+    const mode = forceMode || state.sunoStyleMode || "full";
+    const opts = state.sunoStyleOpts || { subgenre: true, keywords: true, harmony: true, vocalOrLead: true, production: true };
+    const useFull = (mode === "full");
+
     const genreMap = {
       mandopop: "Mandopop, C-Pop",
       kpop: "K-Pop, Korean Pop",
@@ -5533,61 +5735,159 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       "靈動跳躍": "playful, agile, lively"
     };
     const instDict = {
-      "鋼琴": "grand piano", "平台鋼琴": "grand piano", "電鋼琴": "Rhodes electric piano",
-      "弦樂": "lush strings", "小提琴": "solo violin", "大提琴": "solo cello",
-      "木吉他": "acoustic guitar", "電吉他": "electric guitar", "尼龍弦": "nylon guitar",
+      "巴洛克獨奏小提琴": "solo baroque violin",
+      "獨奏小提琴": "solo violin",
+      "小提琴": "violin",
+      "室內弦樂團": "chamber string orchestra, baroque strings",
+      "弦樂合奏": "string ensemble, strings",
+      "交響弦樂": "symphonic string orchestra, lush strings",
+      "弦樂": "strings",
+      "大提琴": "cello",
+      "中提琴": "viola",
+      "大鍵琴": "harpsichord, basso continuo",
+      "數字低音": "basso continuo",
+      "史坦威平台鋼琴": "concert grand piano",
+      "平台鋼琴": "grand piano",
+      "電鋼琴": "Rhodes electric piano",
+      "鋼琴": "piano",
+      "木吉他": "acoustic guitar", "電吉他": "electric guitar", "尼龍弦": "classical nylon guitar",
       "薩克斯風": "saxophone", "二胡": "erhu", "古箏": "guzheng", "笛": "flute", "長笛": "flute",
+      "雙簧管": "oboe", "低音管": "bassoon",
       "合成器": "analog synth", "貝斯": "warm bass", "808": "808 sub bass",
       "爵士鼓": "acoustic drums", "鼓組": "crisp drums", "管風琴": "pipe organ",
       "豎琴": "harp", "法國號": "french horn", "銅管": "brass section", "定音鼓": "timpani"
     };
+    const kwDict = {
+      "霓虹": "neon night", "末班車": "midnight train", "雨夜": "rainy night", "咖啡": "midnight cafe",
+      "煙雨": "misty rain", "明月": "moonlight", "長安": "ancient palace", "古琴": "guqin",
+      "青春": "youthful", "初戀": "first love", "煙火": "fireworks", "星空": "starry night",
+      "賽博": "cyberpunk", "全息": "holographic", "皇冠": "royal anthem", "聚光燈": "spotlight",
+      "黑天鵝": "dark swan", "漢江": "Seoul night", "公路": "midnight highway", "復古": "retro",
+      "海潮": "ocean waves", "暴風雪": "winter storm", "神話": "mythic", "聖母": "sacred choral",
+      "教堂": "cathedral", "月光": "moonlight", "夜曲": "nocturne", "圓舞曲": "waltz"
+    };
 
-    const tags = [];
-    tags.push(genreMap[sys.id] || sys.enName);
-    tags.push(`${state.bpm} BPM`);
+    const rawPieces = [];
+    rawPieces.push(genreMap[sys.id] || sys.enName);
+
+    // 1. Subgenre / Era Aesthetics
+    if (useFull && opts.subgenre) {
+      rawPieces.push(...translateStylePhraseToEn(state.sourceLabel));
+      if (isAdvMode()) rawPieces.push(...translateStylePhraseToEn(state.eraAesthetics));
+    }
+
+    // 2. Tempo, Meter & Key
+    rawPieces.push(`${state.bpm} BPM`);
     const meterMatch = (state.timeSignature || "").match(/\d+\/\d+/);
-    if (meterMatch) tags.push(`${meterMatch[0]} time`);
-
-    // Map key root if recognizable
+    if (meterMatch) rawPieces.push(`${meterMatch[0]} time`);
     const keyMatch = (state.keyHarmony || "").match(/([A-G][#b]?)\s*(大調|小調|Major|Minor)/i);
     if (keyMatch) {
       const root = keyMatch[1];
       const modeEn = /小調|Minor/i.test(keyMatch[2]) ? "minor" : "major";
-      tags.push(`${root} ${modeEn}`);
+      rawPieces.push(`${root} ${modeEn}`);
     }
 
-    // Map moods to clean English Suno style descriptors
-    state.moods.forEach(m => {
-      if (moodDict[m]) tags.push(moodDict[m]);
-      else if (/^[A-Za-z0-9\s\-&]+$/.test(m)) tags.push(m.toLowerCase());
+    // 3. Harmony & Groove details
+    if (useFull && opts.harmony) {
+      rawPieces.push(...translateStylePhraseToEn(state.timeSignature));
+      rawPieces.push(...translateStylePhraseToEn(state.keyHarmony));
+      (state.harmonyTags || []).forEach(ht => rawPieces.push(...translateStylePhraseToEn(ht)));
+      if (isAdvMode()) rawPieces.push(...translateStylePhraseToEn(state.groovePocket));
+    }
+
+    // 4. Moods
+    (state.moods || []).forEach(m => {
+      if (moodDict[m]) rawPieces.push(moodDict[m]);
+      else if (/^[A-Za-z0-9\s\-&]+$/.test(m)) rawPieces.push(m.toLowerCase());
     });
 
-    // Map instruments to clean English descriptors
+    // 5. Selected English / Style Keywords
+    if (useFull && opts.keywords) {
+      (state.selectedKeywords || []).forEach(kw => {
+        if (/^[A-Za-z0-9\s\-&']+$/.test(kw)) {
+          rawPieces.push(kw.toLowerCase());
+        } else {
+          Object.keys(kwDict).forEach(zhK => {
+            if (kw.includes(zhK)) rawPieces.push(kwDict[zhK]);
+          });
+        }
+      });
+    }
+
+    // 6. Instruments
     const instSource = [state.leadInstrument || "", ...(state.instruments || [])].join(" ");
     Object.keys(instDict).forEach(zhKey => {
-      if (instSource.includes(zhKey) && !tags.includes(instDict[zhKey])) {
-        tags.push(instDict[zhKey]);
-      }
+      if (instSource.includes(zhKey)) rawPieces.push(instDict[zhKey]);
     });
 
+    // 7. Vocal or Instrumental Solo details
     if (isLyricMode()) {
       const v = state.vocalStyle || "";
-      if (v.includes("女")) tags.push("female vocal");
-      else if (v.includes("男")) tags.push("male vocal");
-      else if (v.includes("合唱")) tags.push("choir, layered vocals");
-      else tags.push("expressive vocal");
-      tags.push("studio master");
+      if (v.includes("女")) rawPieces.push("female vocal");
+      else if (v.includes("男")) rawPieces.push("male vocal");
+      else if (v.includes("合唱")) rawPieces.push("choir, layered vocals");
+      else rawPieces.push("expressive vocal");
+
+      if (useFull && opts.vocalOrLead) {
+        rawPieces.push(...translateStylePhraseToEn(state.vocalStyle));
+        if (isAdvMode()) {
+          rawPieces.push(...translateStylePhraseToEn(state.vocalTechniques));
+          rawPieces.push(...translateStylePhraseToEn(state.backingVocals));
+        }
+      }
     } else {
-      tags.push("instrumental only, no vocals, studio master");
+      if (useFull && opts.vocalOrLead) {
+        rawPieces.push(...translateStylePhraseToEn(state.leadInstrument));
+        if (isAdvMode()) {
+          rawPieces.push(...translateStylePhraseToEn(state.playingArticulation));
+          rawPieces.push(...translateStylePhraseToEn(state.counterMelody));
+        }
+      }
+      rawPieces.push("instrumental only, no vocals");
     }
 
-    // Deduplicate and keep within Suno's sweet spot (< 200 chars preferred, max 1000)
+    // 8. Production & Mixing details
+    if (useFull && opts.production && isAdvMode()) {
+      rawPieces.push(...translateStylePhraseToEn(state.bassAndPercussion));
+      rawPieces.push(...translateStylePhraseToEn(state.mixingStyle));
+      rawPieces.push(...translateStylePhraseToEn(state.dynamicContrast));
+    }
+
+    rawPieces.push("studio master");
+
+    // Flatten comma-separated pieces & deduplicate cleanly while preserving order
     const uniqueTags = [];
-    tags.forEach(t => {
-      const clean = t.trim();
-      if (clean && !uniqueTags.includes(clean)) uniqueTags.push(clean);
+    const seen = new Set();
+    rawPieces.forEach(chunk => {
+      String(chunk).split(",").forEach(part => {
+        const clean = part.trim();
+        const key = clean.toLowerCase();
+        if (clean && !seen.has(key)) {
+          seen.add(key);
+          uniqueTags.push(clean);
+        }
+      });
     });
-    return uniqueTags.join(", ");
+
+    let result = uniqueTags.join(", ");
+    if (result.length > 980) {
+      result = result.slice(0, 977).replace(/,\s*[^,]*$/, "");
+    }
+    return result;
+  }
+
+  function setSunoStyleMode(mode) {
+    state.sunoStyleMode = mode;
+    renderPanel();
+  }
+
+  function toggleSunoStyleOpt(optKey) {
+    if (!state.sunoStyleOpts) {
+      state.sunoStyleOpts = { subgenre: true, keywords: true, harmony: true, vocalOrLead: true, production: true };
+    }
+    state.sunoStyleOpts[optKey] = !state.sunoStyleOpts[optKey];
+    state.sunoStyleMode = "full";
+    renderPanel();
   }
 
   function buildSunoCleanLyricsOrStructure() {
