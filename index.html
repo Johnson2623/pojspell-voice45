@@ -4288,6 +4288,57 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     `;
   }
 
+
+  function renderStep1And2RecapCard(sys) {
+    const step1Title = state.mode === 'lyric_basic'
+      ? '1 構想與曲風元素(含歌詞初階)'
+      : (state.mode === 'inst_basic'
+        ? '1 選擇四大曲風資料庫(純音樂初階)'
+        : (state.mode === 'lyric_adv'
+          ? '1 音檔上傳與曲風元素(含歌詞高階)'
+          : '1 音檔上傳與曲風元素(純音樂高階)'));
+    const titleLabel = isLyricMode() ? '目標新歌名' : '目標新曲名稱';
+    const keywordsText = (state.selectedKeywords && state.selectedKeywords.length)
+      ? state.selectedKeywords.join('、')
+      : '（尚未選取）';
+    const moodsText = (state.moods && state.moods.length)
+      ? state.moods.join('、')
+      : '（尚未選取）';
+    const harmonyTagsText = (state.harmonyTags && state.harmonyTags.length)
+      ? state.harmonyTags.join('、')
+      : '（無）';
+
+    return `
+      <div class="section-block info-card" style="padding:8px 11px; border:1.5px solid var(--miro-blue);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:3px; line-height:1.1;">
+          <h4 style="margin:0; font-size:14px; line-height:1.1;">📌 已套用「${escapeHtml(step1Title)}」與「2 曲風情緒、旋律與和聲進行」已選項</h4>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" style="padding:2px 8px; font-size:11.5px; line-height:1.1;" onclick="goStep(1)">✏️ 改步驟 1</button>
+            <button type="button" class="btn-secondary" style="padding:2px 8px; font-size:11.5px; line-height:1.1;" onclick="goStep(2)">🎹 改步驟 2</button>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0 10px; font-size:12.5px; line-height:1.12;">
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[1] 音樂體系：</span><strong>${sys.icon} ${escapeHtml(sys.name)}</strong></div>
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[1] 編曲子流派：</span><strong>${escapeHtml(state.sourceLabel)}</strong></div>
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[1] ${titleLabel}：</span><strong>《${escapeHtml(state.songTitle)}》</strong></div>
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[1] 主題分類：</span><strong>${escapeHtml(state.themeCategory)}</strong></div>
+          <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[1] 已選關鍵詞：</span><strong>${escapeHtml(keywordsText)}</strong></div>
+          ${isAdvMode() ? `<div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[1] 時代美學：</span><strong>${escapeHtml(state.eraAesthetics)}</strong></div>` : ''}
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[2] 速度與拍號：</span><strong>${state.bpm} BPM ｜ ${escapeHtml(state.timeSignature)}</strong></div>
+          <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[2] 調性與和聲：</span><strong>${escapeHtml(state.keyHarmony)}</strong></div>
+          <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[2] 核心情緒氛圍：</span><strong>${escapeHtml(moodsText)}</strong></div>
+          <div style="grid-column:1 / -1; margin:0; padding:0;"><span style="color:var(--text-secondary);">[2] 和聲進行標籤：</span><strong>${escapeHtml(harmonyTagsText)}</strong></div>
+          ${isAdvMode() ? `
+            <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[2] 律動感：</span><strong>${escapeHtml(state.groovePocket)}</strong></div>
+            <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[2] 情緒曲線：</span><strong>${escapeHtml(state.emotionalArc)}</strong></div>
+            <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[2] 和弦級數：</span><strong>${escapeHtml(state.chordProgression)}</strong></div>
+            <div style="margin:0; padding:0;"><span style="color:var(--text-secondary);">[2] 旋律輪廓：</span><strong>${escapeHtml(state.melodyContour)}</strong></div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
   function renderGlobalAppliedBanner() {
     if (!uploadedAudio.lastAppliedReport) return "";
     const rowsHtml = uploadedAudio.lastAppliedReport.map(r => `
@@ -4720,7 +4771,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               : '專注於純音樂的核心主奏樂器、演奏技法、副旋律對位、織體密度與音樂廳聲場。'}</div>
           </div>
 
-          ${renderStep1RecapCard(sys, true)}
+          ${renderStep1And2RecapCard(sys)}
           ${renderGlobalAppliedBanner()}
           ${isLyricMode() ? `
             <div class="section-block info-card">
